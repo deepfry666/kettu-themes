@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "cozy",
+    "kawaii",
+    "island",
+    "light",
+    "dark"
+  ],
+  "locales": {
+    "en": {
+      "name": "Eastern Wu Isle",
+      "description": "Cozy theme with day and night scenery and hand-drawn icons."
+    },
+    "zh-CN": {
+      "name": "东吴孙友会 · Eastern Wu Isle",
+      "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和按键式控件。"
+    }
+  }
+}
