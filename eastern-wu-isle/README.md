@@ -2,10 +2,11 @@
 
 A cozy island theme: daytime in light mode, night in dark mode.
 
-- Three original sceneries: island, forest camp and snow cabin
+- Three original sceneries: island, forest camp and snow cabin, plus an indigo starry night for the island
 - Hand-drawn colored icons for light and dark
 - Chunky press-down buttons, wavy dividers and empty-state drawings
 - A little boat sails along the composer while an agent works (stops with Reduce motion)
+- Phone-style colored nav tiles, yellow choice menus and a folded ribbon title
 - Eight options: accent, pattern, pattern strength, scenery, corners, code colors, density and system font
 - Five mallet notification sounds
 
@@ -16,6 +17,7 @@ Tested on macOS only so far.
 Not affiliated with any game company. Scenery, illustrations, file icons and sounds were made for this theme.
 
 - Design language inspired by [animal-island-ui](https://github.com/guokaigdg/animal-island-ui) (MIT). No assets from it are included.
+- Further visual references: [animal_crossing_ui](https://github.com/sazardev/animal_crossing_ui) (MIT), [ac-site-template](https://github.com/yunxinz/ac-site-template) (MIT) and [NookPhone](https://github.com/IdreesInc/NookPhone) (MIT). No code or assets from them are included; navigation tiles and status icons were drawn for this theme.
 - Interface icons: recolored from [naive-icons](https://github.com/guokaigdg/naive-icons) (MIT)
 - Nunito (SIL OFL 1.1)
 - Noto Sans SC, subset (SIL OFL 1.1)

@@ -2,7 +2,7 @@
   "kettuTheme": 2,
   "name": "东吴孙友会 · Eastern Wu Isle",
   "author": "东吴孙友会",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "license": "MIT",
   "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和按键式控件。",
   "preview": "assets/preview.png",
@@ -719,6 +719,54 @@
           "label": {
             "zh-CN": "海岛",
             "en": "Island"
+          }
+        },
+        {
+          "value": "starry",
+          "label": {
+            "zh-CN": "星夜海岛",
+            "en": "Starry isle"
+          },
+          "patch": {
+            "dark": {
+              "colors": {
+                "bg-app": "#23283D",
+                "bg-sidebar": "#1E2234",
+                "bg-surface": "#2A2F49",
+                "bg-subtle": "#2F3552",
+                "bg-raised": "#2A2F49",
+                "queue-back": "#2F3552",
+                "bg-code-block": "#1C2031",
+                "border-default": "#424B72",
+                "border-strong": "#59659B",
+                "switch-off": "#59659B",
+                "track": "#424B72",
+                "scrim": "rgba(17, 19, 29, 0.58)",
+                "viewer-scrim": "rgba(30, 34, 52, 0.96)",
+                "toast": "#394164",
+                "terminal-background": "#1C2031",
+                "ansi-black": "#2F3552",
+                "code-block-header-bg": "#2F3552",
+                "code-block-border": "#424B72",
+                "composer-bg": "#2A2F49",
+                "composer-border": "#59659B",
+                "tab-active-bg": "#2A2F49",
+                "composer-tray-bg": "#262B42",
+                "tab-track-bg": "#1A1E2E",
+                "tab-hover-bg": "#2F3552",
+                "button-secondary-bg": "#363D5E",
+                "button-secondary-hover-bg": "#3F476D",
+                "button-outline-bg": "#2A2F49",
+                "button-outline-border": "#59659B",
+                "diagram-node-bg": "#2A2F49",
+                "diagram-node-border": "#59659B",
+                "diagram-cluster-bg": "#262B42",
+                "diagram-edge": "#848EB8",
+                "diagram-label-bg": "#23283D",
+                "onboarding-sky-top": "#1B2350",
+                "onboarding-sky-low": "#23283D"
+              }
+            }
           }
         },
         {

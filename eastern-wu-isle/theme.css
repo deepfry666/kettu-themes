@@ -153,15 +153,32 @@
 
 /* ===== 3. 新会话页：坐在海边 ===== */
 :root:root .kettu-start .ui-as-start__title {
+  position: relative;
+  isolation: isolate;
   width: fit-content;
   margin-inline: auto;
-  padding: 9px 46px 10px;
+  padding: 9px 34px 10px;
   color: var(--primary-foreground);
-  background: var(--primary-from);
   font-weight: 800 !important;
   font-size: 24px !important;
   letter-spacing: 0.03em;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%);
+}
+/* 立体飘带：前面一条正面，后面一条带折角的燕尾 */
+:root:root .kettu-start .ui-as-start__title::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--primary-from);
+}
+:root:root .kettu-start .ui-as-start__title::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 9px -22px -9px;
+  background: linear-gradient(90deg, var(--isl-ribbon-tail) 22px, var(--isl-edge) 22px calc(100% - 22px), var(--isl-ribbon-tail) calc(100% - 22px));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, calc(100% - 22px) 100%, calc(100% - 36px) calc(100% - 9px), 36px calc(100% - 9px), 22px 100%, 0 100%, 11px 50%);
 }
 
 /* ===== 4. 输入框 ===== */
@@ -685,9 +702,6 @@
 :root:root .ui-as-chat-folder:hover > .kettu-project-folder { transform: translateY(-1px) rotate(-6deg); }
 :root:root .kettu-draft-tag { background: #f7cd67; color: #4a3203; box-shadow: none; }
 :root:root :is(.kettu-overview-badge__pill, .kettu-ab-badge) { font-weight: 800; box-shadow: 0 0 0 2px var(--bg-sidebar); }
-:root:root .kettu-ab-btn { border-radius: calc(var(--radius) + 2px); transition: transform 0.2s var(--isl-spring); }
-:root:root .kettu-ab-btn:hover { transform: translateY(-1px) scale(1.06); }
-:root:root .kettu-ab-btn[aria-current='page'] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--primary-from) 45%, transparent); }
 :root:root .kettu-ab-view__head { font-weight: 800; }
 :root:root .kettu-host-bar { border-radius: calc(var(--radius) + 2px); font-weight: 700; }
 :root:root .kettu-plan-ring__button { transition: transform 0.3s var(--isl-spring); }
@@ -972,3 +986,165 @@
 }
 :root:root[data-reduce-motion='always'] :is(.ui-ccc, .ui-tcc__icon, .k-weekdots, .kettu-ab-btn, .mk4-railbtn, .ks-reply-pill),
 :root:root[data-reduce-motion='always'] .ui-ccc::before { animation: none !important; transition: none !important; }
+
+/* ===== 31. 活动栏：小岛手机的应用磁贴 =====
+ * 彩色圆角磁贴 + 奶白实心图形，不描边。只改活动栏，别处共用的小图标不受影响。
+ * 没有配图的按钮（账号、额度环等）保持 Kettu 原样。
+ */
+:root:root .kettu-ab-btn[data-ab-item='newSession'] { --isl-app: #2F9A76; --isl-app-art: url('assets/icons/rail/new-session.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='sessions'] { --isl-app: #1E93A0; --isl-app-art: url('assets/icons/rail/sessions.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='overview'] { --isl-app: #B5782A; --isl-app-art: url('assets/icons/rail/overview.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='artifacts'] { --isl-app: #CC6489; --isl-app-art: url('assets/icons/rail/artifacts.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='routines'] { --isl-app: #D2653F; --isl-app-art: url('assets/icons/rail/routines.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='marketplace'] { --isl-app: #4C8FCB; --isl-app-art: url('assets/icons/rail/marketplace.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='usage'] { --isl-app: #8A76C6; --isl-app-art: url('assets/icons/rail/usage.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='remoteDesktop'] { --isl-app: #3F8F58; --isl-app-art: url('assets/icons/rail/remote-desktop.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='more'] { --isl-app: #937A5C; --isl-app-art: url('assets/icons/rail/more.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='remoteAccess'] { --isl-app: #3E86A8; --isl-app-art: url('assets/icons/rail/remote-access.svg'); }
+:root:root .kettu-ab-btn[data-ab-item='settings'] { --isl-app: #7D8480; --isl-app-art: url('assets/icons/rail/settings.svg'); }
+:root:root .kettu-ab-btn { border-radius: calc(var(--radius) + 2px); }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) { background: transparent; box-shadow: none; }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > svg { opacity: 0; }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: var(--radius);
+  background: var(--isl-app-art) center / 27px 27px no-repeat var(--isl-app);
+  transition: transform 0.22s var(--isl-spring), box-shadow 0.15s var(--isl-ease);
+}
+:root:root[data-theme='dark'] .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { filter: brightness(0.9); }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):hover::before { transform: scale(1.08) rotate(-3deg); }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):active::before { transform: scale(0.94); }
+/* 当前页：磁贴外留一圈底色，再套主题色圆环 */
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):is([aria-current='page'], [data-open])::before { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--focus); }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):focus-visible::before { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--text-primary); }
+/* 角标挪到磁贴右上角外侧，不压图形；运行中标记始终垫底色 */
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-badge { top: -3px; right: -4px; }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-dot { top: 0; right: 0; }
+:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-run { top: -3px; right: -4px; border-radius: 50%; background: var(--bg-sidebar); }
+:root:root :is(.kettu-ab-bar__top, .kettu-ab-pages) { gap: 7px; }
+:root:root .kettu-ab-sep { width: 24px; height: 8px; margin: 2px 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
+@media (prefers-reduced-motion: reduce) {
+  :root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { transform: none !important; transition: none !important; }
+}
+:root:root[data-reduce-motion='always'] .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { transform: none !important; transition: none !important; }
+
+/* ===== 32. 项目文件夹与输入框状态条：实心小图标，不描边 ===== */
+:root:root {
+  --isl-i-folder: url('assets/icons/flat/folder-light.svg');
+  --isl-i-folder-repo: url('assets/icons/flat/folder-repo-light.svg');
+  --isl-i-branch: url('assets/icons/flat/branch-light.svg');
+  --isl-i-speed: url('assets/icons/flat/speed-light.svg');
+  --isl-i-timer: url('assets/icons/flat/timer-light.svg');
+}
+:root:root[data-theme='dark'] {
+  --isl-i-folder: url('assets/icons/flat/folder-dark.svg');
+  --isl-i-folder-repo: url('assets/icons/flat/folder-repo-dark.svg');
+  --isl-i-branch: url('assets/icons/flat/branch-dark.svg');
+  --isl-i-speed: url('assets/icons/flat/speed-dark.svg');
+  --isl-i-timer: url('assets/icons/flat/timer-dark.svg');
+}
+/* 文件夹：普通项目贴标签，git 项目长一棵小苗 */
+:root:root svg[data-project-folder] { background: var(--isl-i-folder) center / contain no-repeat; }
+:root:root svg[data-project-folder][data-repo] { background-image: var(--isl-i-folder-repo); }
+:root:root svg[data-project-folder] > * { display: none; }
+/* 状态条：分支、速度、缓存计时 */
+:root:root :is(.ui-as-tray-link:has(> .kettu-branch__name), .kettu-tray-link--branch) > svg[data-kettu-theme-icon]:first-child { background: var(--isl-i-branch) center / contain no-repeat; }
+:root:root .kettu-tray-link--speed svg[data-kettu-theme-icon].kettu-tray-speed__icon { background: var(--isl-i-speed) center / contain no-repeat; }
+:root:root .kettu-tray-link--cache .kettu-tray-cache__ttl > svg[data-kettu-theme-icon]:first-child { background: var(--isl-i-timer) center / contain no-repeat; }
+:root:root :is(.ui-as-tray-link:has(> .kettu-branch__name) > svg[data-kettu-theme-icon]:first-child, .kettu-tray-link--branch > svg[data-kettu-theme-icon]:first-child, .kettu-tray-speed__icon[data-kettu-theme-icon], .kettu-tray-link--cache .kettu-tray-cache__ttl > svg[data-kettu-theme-icon]:first-child) > image { display: none; }
+/* 额度条和上下文环：平时用绿色，告警色仍由 Kettu 决定 */
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--success); }
+:root:root .kettu-tray-quota__bar { width: 24px; height: 6px; }
+
+/* ===== 33. 智能体选择栏：圆形底牌 + 圆环 ===== */
+:root:root .kettu-agent-picker__agent[data-agent]::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--isl-ink) 10%, transparent);
+}
+:root:root .kettu-agent-picker__agent[data-agent] > :first-child { position: relative; }
+:root:root .kettu-agent-picker__agent[aria-disabled='true']::before { opacity: 0.5; }
+/* 角色入口是 Kettu 自己的图标，做成和活动栏一致的磁贴 */
+:root:root .kettu-agent-picker__agent[data-slot-id]:not([data-agent]) > svg[data-kettu-theme-icon]:first-child {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: url('assets/icons/rail/role.svg') center / 24px 24px no-repeat #b5782a;
+}
+:root:root .kettu-agent-picker__agent[data-slot-id]:not([data-agent]) > svg[data-kettu-theme-icon]:first-child > image { display: none; }
+:root:root .kettu-agent-picker__rail-sel { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 2.5px var(--focus); }
+:root:root .kettu-agent-picker__rail-hover { border-radius: 50%; }
+:root:root .kettu-agent-picker__agents:has([data-slot-id][aria-selected='true']:not([data-agent])) > .kettu-agent-picker__rail-sel { border-radius: 14px; }
+:root:root .kettu-agent-picker__rail-bar { display: none; }
+:root:root .kettu-agent-picker__alert { top: 3px; right: 3px; width: 8px; height: 8px; }
+
+/* ===== 34. 黄色选项气泡：淡黄底，选中项划荧光笔、左边冒出小三角 ===== */
+:root:root {
+  --isl-menu: #ffeea0;
+  --isl-menu-mark: #ffd23f;
+  --isl-menu-tip: #d9822b;
+  --isl-ribbon-tail: color-mix(in srgb, var(--primary-from) 80%, #17322e);
+}
+:root:root[data-theme='dark'] {
+  --isl-menu: #453a1c;
+  --isl-menu-mark: #5f4815;
+  --isl-menu-tip: #f7cd67;
+}
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: calc(var(--radius-card) + 2px) !important; }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { position: relative; isolation: isolate; }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; font-weight: 700; }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 46% 8px 5px;
+  border-radius: 99px;
+  background: var(--isl-menu-mark);
+}
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  left: -1px;
+  width: 7px;
+  height: 10px;
+  background: var(--isl-menu-tip);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: isl-tip 0.28s var(--isl-spring);
+}
+@keyframes isl-tip { from { opacity: 0; transform: translateX(-6px); } }
+
+/* ===== 35. 弹窗与气泡：不规则的圆润轮廓 ===== */
+:root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-kettu-slot='dialog']) {
+  border: 0;
+  border-radius: 38px 32px 40px 34px / 32px 38px 34px 40px !important;
+  box-shadow: 0 0 0 2px var(--border-default), 0 20px 50px -12px rgba(61, 52, 40, 0.4) !important;
+}
+:root:root [data-kettu-slot='message-user-bubble'] {
+  border-radius: calc(var(--message-user-radius) + 6px) calc(var(--message-user-radius) + 2px) 7px calc(var(--message-user-radius) + 4px) / var(--message-user-radius) calc(var(--message-user-radius) + 5px) 7px calc(var(--message-user-radius) + 7px);
+}
+
+/* ===== 36. 展开式侧栏：和活动栏同一套磁贴（按图标名认页面） ===== */
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='PencilEdit02Icon'] { --isl-app: #2F9A76; --isl-app-art: url('assets/icons/rail/new-session.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='KanbanIcon'] { --isl-app: #B5782A; --isl-app-art: url('assets/icons/rail/overview.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='StackStarIcon'] { --isl-app: #CC6489; --isl-app-art: url('assets/icons/rail/artifacts.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='TimeScheduleIcon'] { --isl-app: #D2653F; --isl-app-art: url('assets/icons/rail/routines.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='Store01Icon'] { --isl-app: #4C8FCB; --isl-app-art: url('assets/icons/rail/marketplace.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='PieChartIcon'] { --isl-app: #8A76C6; --isl-app-art: url('assets/icons/rail/usage.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='ComputerIcon'] { --isl-app: #3F8F58; --isl-app-art: url('assets/icons/rail/remote-desktop.svg'); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) {
+  width: 24px;
+  height: 24px;
+  margin-inline: -4px;
+  border-radius: 8px;
+  background: var(--isl-app-art) center / 19px 19px no-repeat var(--isl-app);
+}
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) > image { display: none; }
+:root:root[data-theme='dark'] .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) { filter: brightness(0.9); }
+
+@media (prefers-reduced-motion: reduce) { :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; } }
+:root:root[data-reduce-motion='always'] :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; }
