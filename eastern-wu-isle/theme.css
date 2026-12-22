@@ -76,8 +76,12 @@
 /* ===== 1. 侧边栏 ===== */
 :root:root [data-kettu-region='sidebar'] {
   border-right: 2px solid var(--border-default);
+  background: var(--bg-sidebar) !important;
+}
+/* 只有背后是本主题自己的风景时才透出来；换成别的背景（混搭或自选图片）一律用实底，保证看得清 */
+:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='sidebar'] {
   background-color: transparent !important;
-  background-image: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 190px), color-mix(in srgb, var(--bg-sidebar) 45%, transparent) calc(100% - 128px), color-mix(in srgb, var(--bg-sidebar) 45%, transparent) calc(100% - 62px), transparent calc(100% - 48px)) !important;
+  background-image: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 230px), color-mix(in srgb, var(--bg-sidebar) 88%, transparent) calc(100% - 190px), color-mix(in srgb, var(--bg-sidebar) 68%, transparent) calc(100% - 145px), color-mix(in srgb, var(--bg-sidebar) 54%, transparent) calc(100% - 95px), color-mix(in srgb, var(--bg-sidebar) 46%, transparent) 100%) !important;
 }
 :root:root .ui-as.ui-as .ui-as-side__item {
   font-weight: 600;
@@ -124,17 +128,17 @@
 :root:root[data-theme='dark']:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='forest-']) { --isl-scene: url('assets/scene/forest-dark.svg'); }
 :root:root[data-theme='dark']:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='snow-']) { --isl-scene: url('assets/scene/snow-dark.svg'); }
 /* 海岛风景：选项打开时才存在这一层；文字下方另有实底或罩色，不直接压在画上 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window'] {
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(:is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) {
   background: var(--isl-scene) no-repeat bottom center / 100% auto;
 }
 
 /* ===== 2. 工作台纸张 ===== */
 :root:root [data-kettu-region='sheet'] { border-radius: var(--radius-card); }
-:root:root [data-kettu-region='sheet']:has([data-kettu-region='new']) {
+:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='sheet']:has([data-kettu-region='new']) {
   background: linear-gradient(to bottom, var(--onboarding-sky-top) 0, color-mix(in srgb, var(--onboarding-sky-low) 70%, transparent) 48%, transparent 66%) !important;
 }
-:root:root [data-kettu-region='new'],
-:root:root [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
+:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='new'],
+:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
 /* 接着上次继续：一张浮在风景上的便签 */
 :root:root .kettu-start__notes:not(:empty),
 :root:root .kettu-pickup__body {
@@ -855,7 +859,10 @@
 :root:root .k-rex__badges .ui-ss-badge { border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
 
 /* ===== 32. 主机、账号与额度 ===== */
-:root:root .kettu-host-foot { border-top-color: transparent; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
+/* 电脑切换栏：和账号栏一样是块实底木牌 */
+:root:root .kettu-host-foot { border-top-color: transparent; background: none; }
+:root:root .kettu-host-bar { background-color: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--isl-line), 0 3px 0 0 var(--isl-sand); color: var(--text-primary); }
+:root:root .kettu-host-bar:hover { background-color: var(--bg-raised); box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand); }
 :root:root .kettu-host-bar__chev { transition: transform 0.24s var(--isl-spring); }
 :root:root .kettu-host-bar:hover .kettu-host-bar__chev { transform: translateY(2px); }
 :root:root .kettu-plan-group { border-radius: var(--radius-card); }
