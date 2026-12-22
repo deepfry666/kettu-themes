@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "aqua",
+    "retro",
+    "tiger",
+    "light",
+    "dark"
+  ],
+  "locales": {
+    "en": {
+      "name": "Tiger Aqua",
+      "description": "Brushed metal toolbars, glossy Aqua controls and three conversation tints inspired by Mac OS X Tiger."
+    },
+    "zh-CN": {
+      "name": "Tiger Aqua",
+      "description": "灵感来自 Mac OS X Tiger，配拉丝金属工具栏、水晶控件和三种会话底色。"
+    }
+  }
+}
