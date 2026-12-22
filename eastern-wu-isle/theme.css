@@ -1,5 +1,5 @@
 /* 东吴孙友会 · Eastern Wu Isle
- * 西文 Nunito（圆体，OFL）；中文 macOS 用苹方，Windows 用随附的思源黑体子集（OFL）。
+ * 西文 Nunito，中文资源圆体的常用字子集，两者都是 SIL OFL 授权。
  */
 @font-face {
   font-family: 'Island Nunito';
@@ -17,8 +17,8 @@
 }
 @font-face {
   font-family: 'Island CJK';
-  src: url('assets/fonts/island-cjk.woff2') format('woff2');
-  font-weight: 100 900;
+  src: url('assets/fonts/island-round-cjk.woff2') format('woff2');
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
   unicode-range: U+2E80-2FDF, U+3000-303F, U+3040-30FF, U+3200-32FF, U+3400-4DBF, U+4E00-9FFF,
@@ -26,7 +26,8 @@
 }
 
 :root:root {
-  --face-inter: 'Island Nunito', 'PingFang SC', 'Island CJK', 'Microsoft YaHei', system-ui, sans-serif;
+  --face-inter: 'Island Nunito', 'Island CJK', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --face-jetbrains-mono: 'JetBrains Mono Variable', 'Island CJK', 'PingFang SC', ui-monospace, monospace;
 }
 :root:root[data-platform='win32'] {
   --face-inter: 'Island Nunito', 'Island CJK', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui,
@@ -36,8 +37,1420 @@
 }
 
 
+
+
+
+
+
+/* ===== 自动归档：把 Kettu 自带样式里零散的圆角和控件高度压到同一把尺子 =====
+ * 由脚本按用途归类生成；圆角只有 xs / sm / 中 / card / dialog 五档，控件高度只有 24 / 28 / 34 / 40。
+ */
+:root .k-art__open,
+:root .k-bot-import-dialog.kettu-sd.ui-as,
+:root .kettu-search .ui-cmc__card,
+:root .kettu-settings.ui-as[data-settings-dialog],
+:root .kettu-sd.ui-as,
+:root .ui-ccc__write[data-artifact-drop]:after,
+:root .ks-bar,
+:root :where(.ks-tray[data-alone]),
+:root .ks-tray[data-alone][data-open] .ks-tray__stack,
+:root .ks-dec-modal,
+:root .kb-desktop-trash,
+:root .kb-trash__icon--lg,
+:root .kb-mobile-composer-ring,
+:root .kb-desktop-composer-ring,
+:root .mx-me,
+:root .kob-stage,
+:root .kob-pic,
+:root .kob-pic__box,
+:root .kob-pic--menu,
+:root .kfc-capsule { border-radius: var(--isl-r-xl); corner-shape: squircle; }
+:root .k-art__chk,
+:root .k-art__kmark,
+:root .k-art__sheet,
+:root .k-art__frame-pic,
+:root .k-art__frame-more,
+:root .k-art__blank,
+:root .k-th__page,
+:root .k-th__slide,
+:root .k-th__cards i,
+:root .k-th__frame,
+:root .k-present__thumb,
+:root .k-vs-skel__icon,
+:root .k-ce-open__frame,
+:root .k-pages__foot kbd,
+:root .k-pages__mark,
+:root .adk-grid__pick,
+:root .adk-rail__th,
+:root .adk-rail[data-layout=strip] .adk-rail__th,
+:root .adk-rail__add,
+:root .awb-swatch,
+:root .k-bone,
+:root .k-arts__chip button,
+:root .k-arts__link,
+:root .kb-proj__scope,
+:root .kb-proj__branch,
+:root .kb-sec-grip,
+:root .kb-git-tree,
+:root .kb-st-label,
+:root .kb-sub-code,
+:root .kb-trail-btn,
+:root .kb-stop-btn,
+:root .kb-st-subother,
+:root .kb-detail__toggle,
+:root .kb-end__open,
+:root .kl-mini-icon,
+:root .kl-log-path,
+:root .kl-kbd,
+:root .ks-botback__name,
+:root .kbg-check,
+:root .kbg-pop__link,
+:root .kbm-chip__x,
+:root .kbw-chat__action,
+:root .kbp-link-act,
+:root .kbp-dock__bar-act,
+:root .kbp-dock__bar-x,
+:root .kbp-err__copy,
+:root .kbp-search__clear,
+:root .kbm-layer-item__rank,
+:root .kbh-code,
+:root .kbs-crumb,
+:root .kbp-mem-source__link,
+:root .kbp-browser__tab-close,
+:root .kp-office__mark,
+:root .kettu-activity-section__action,
+:root .kettu-activity-interrupted-actions__btn,
+:root .kettu-side-label.ui-as-side__label,
+:root .kettu-filter-bar__clear,
+:root .kettu-bot-fold__more,
+:root .kettu-bot-row__expand,
+:root .kp-stab__x,
+:root .kp-tsearch__toggle,
+:root .kp-tsearch__btn,
+:root .kp-cert-bar__code,
+:root .kp-note-pop__lines,
+:root .kp-find__modes,
+:root .kp-find__mode,
+:root .kp-ftab__close,
+:root .kp-review-pop__mode,
+:root :is(.kettu-settings,.kettu-sd) .k-link,
+:root :is(.kettu-settings,.kettu-sd) .k-code,
+:root :is(.kettu-settings,.kettu-sd) .k-font-clear,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-sim__slot,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-app-mini,
+:root :is(.kettu-settings,.kettu-sd) .k-relay-node__check,
+:root .kettu-queue__report-link,
+:root .kettu-tray-limit,
+:root .kettu-speed__info,
+:root .kettu-ctx__model,
+:root .kettu-ctx__details-toggle,
+:root .kettu-ctx__part,
+:root .kettu-ctx__mcp-use,
+:root .kettu-ctx__mcp-manage,
+:root .kettu-ctx__mcp-project,
+:root .kettu-ctx__def,
+:root .kettu-ctx__plan-thumb,
+:root .kettu-ctx__tier,
+:root :is(.kettu-settings,.kettu-sd) .k-mem-search__clear,
+:root .ui-ss-select.k-select>.k-select__meta,
+:root .kettu-agent-picker__head-link,
+:root .kettu-ab-run,
+:root :is(.kettu-settings,.kettu-sd) .kettu-sidebar-preview__main,
+:root :is(.kettu-settings,.kettu-sd) .kettu-sidebar-preview__composer,
+:root .kettu-filter-chip__clear,
+:root .ks-reply-foot__cost,
+:root .ks-thread .ui-tcc .ui-tcc__icon,
+:root .ks-thread .ui-tcc[data-status=error] .ui-tcc__time,
+:root .ks-permission__review-mode,
+:root .ks-bot-access__prod,
+:root .ks-settings-line__toggle,
+:root .ks-thread .ui-apc.ks-bot-reply .ui-apc__kbd,
+:root .ks-workspace-script-act,
+:root .ks-family__finished-clear,
+:root .ks-comments__quote:focus-visible,
+:root .ks-comments__text:focus-visible,
+:root .ks-genui-action__btn,
+:root .ks-dec__rec,
+:root .ks-dec__key,
+:root .ks-dec__kbd,
+:root .ks-dec-settled__thumb,
+:root .kettu-imp__search-kbd,
+:root .kettu-imp__search-clear,
+:root .kettu-imp__inline-code,
+:root .kettu-imp__continue-link,
+:root .ksi-profile,
+:root .ksi-tile,
+:root .ksi-kc__field span,
+:root .ksi-kc__btn,
+:root .ksi-chip .ksi-tile,
+:root .ksw-av[data-size="16"],
+:root .kd-prose ul[data-type=taskList] input[type=checkbox],
+:root .k-toc__chev,
+:root .k-toc__link,
+:root .k-toc-panel__foot kbd,
+:root .k-mkt-link,
+:root .k-flow__label,
+:root .k-flow-legend .k-flow__who,
+:root .k-plug-required,
+:root .mx-finding__rule,
+:root .mx-tweak-preset-btn,
+:root .mx-chk,
+:root .k-mkt-listing .mx-hero__pub--btn:focus-visible,
+:root .mx-tprev__text code,
+:root .mx-swatches i,
+:root .mx-tc__cd,
+:root .mx-oncomp,
+:root .mk4-rail__fox,
+:root .mk4-prof__link:focus-visible,
+:root .mk4-cmp-chip__x,
+:root .k-ov-inline-code,
+:root .k-ov-kbd,
+:root .k-ov-q-row__check,
+:root .k-ov-opt__num,
+:root .k-ov-history-row__note,
+:root .kfc-sel-btn,
+:root .kfc-capsule__expand-link,
+:root .kfc-attn-bar__btn,
+:root .kfc-chip__remove,
+:root .pf-link:focus-visible,
+:root .pp-state,
+:root .pp-src,
+:root .pp-ed__pen,
+:root .pp-use__r code,
+:root .k-pub-open,
+:root .rn-scroll code,
+:root .kr-more,
+:root .k-rstrip__bars:focus-visible,
+:root .k-rstrip__bars>i.k-rstrip__slot:before,
+:root .kmp-m3-tabs button,
+:root .kmp-routes__btn,
+:root .k-av-link,
+:root .k-av-color__empty,
+:root .kc-qi__img,
+:root .k-al-search__clear,
+:root .k-al-mark,
+:root .kettu-settings__body .ss-code,
+:root [data-slot=dialog-content] .ss-code,
+:root .ss-mi-x,
+:root .tray-card-link,
+:root .tray-skel,
+:root .tray-edit-remove,
+:root .tray-edit-resize,
+:root .k-u-tile__skfoot,
+:root .k-u-bone,
+:root .k-u-qtier,
+:root .k-u-qsk i,
+:root .k-u-bd__table tbody tr,
+:root .k-u-bd__row-btn:focus-visible,
+:root .topo-zone,
+:root .aps-pill__then,
+:root .k-vt-ask__clear,
+:root .k-vt-chip__x,
+:root .k-vt-path__up,
+:root .k-vt-color__empty,
+:root .k-vt-run__toggle { border-radius: var(--radius-sm); }
+:root .k-art__panel,
+:root .k-present__bar,
+:root .k-vs-note__sketch,
+:root .k-ce-fbar,
+:root .adk-notes,
+:root .awb-cellcard,
+:root .k-arts__bin-strip,
+:root .kl-empty-meta,
+:root .kbn-ident__avatar,
+:root .kbb-banner,
+:root .kbp-facts-card,
+:root .kbs-preview__notice,
+:root .kbs-preview__image-btn,
+:root .kbs-preview__video,
+:root .kbmd-body-box,
+:root .kbmd-preview,
+:root .kbp-it__tile,
+:root .kp-cstage,
+:root .k-ext-privacy,
+:root .k-ext-profiles,
+:root .k-bi-pkg-card,
+:root .k-bi-empty__icon,
+:root .k-bi-card,
+:root .k-bi-safety,
+:root .kettu-plan-pop__well,
+:root .kp-origin,
+:root .kp-hw,
+:root :is(.kettu-settings,.kettu-sd) .k-inset,
+:root :is(.kettu-settings,.kettu-sd) .k-notice,
+:root :is(.kettu-settings,.kettu-sd) .k-notify__mock,
+:root :is(.kettu-settings,.kettu-sd) .k-app-icon,
+:root :is(.kettu-settings,.kettu-sd) .k-app-icon__preview,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-warn-banner,
+:root .kettu-settings .k-relay-preview,
+:root .kettu-sd .kettu-sd__qr,
+:root :is(.kettu-settings,.kettu-sd) .k-beta-callout,
+:root .kettu-ctx__mcp-notice,
+:root .kettu-limit,
+:root .kettu-guide,
+:root .kettu-credit,
+:root .kettu-switch,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-selbar,
+:root .k-ar-dlg-list,
+:root .k-ar-dlg-bots,
+:root .ui-as-anchor.k-select-anchor--full>.ui-as-menu,
+:root .kettu-sd .k-agy-card,
+:root .kettu-sd .k-agy-slot,
+:root .kettu-settings .k-agy-slot,
+:root .kettu-sd .k-agy-aux-panel,
+:root .kettu-wf-zoom-island,
+:root [data-menu-look=kettu],
+:root .ks-user__sent,
+:root .ks-thread .ui-tcc__head,
+:root .ks-thread .ui-tcc[data-open]>.ui-tcc__top>.ui-tcc__head,
+:root .ks-thread .ui-tcc__top[data-has-actions],
+:root .ks-thread .ui-tcc:after,
+:root .kbh-nb__id,
+:root .ks-plan-pop,
+:root .ks-comments,
+:root .ks-undo__banner,
+:root .ks-undo__file,
+:root .ks-thread .ks-notice,
+:root .ks-recovered-notice,
+:root .ks-pub-line,
+:root .ks-pub-dl,
+:root .ks-ext-widget,
+:root .ks-genui,
+:root .ks-genui-settled,
+:root .ks-genui-metric,
+:root .ks-genui-callout,
+:root .ks-genui-radio-card,
+:root .ks-genui-html-wrap,
+:root .ks-dec,
+:root .ks-dec__history-banner,
+:root .ks-dec__pair-menu,
+:root .ks-dec__swipe,
+:root .ks-dec__flip,
+:root .ks-dec__result,
+:root .ks-dec__picked-preview,
+:root .ks-dec-settled,
+:root .ks-boundary-box,
+:root .ks-gate-card,
+:root .ks-key-box,
+:root .ks-handoff-box,
+:root .ks-snap-list,
+:root .ks-empty-note,
+:root .kettu-imp__notice-card,
+:root .kb-trash__icon,
+:root .kb-mobile-trash,
+:root .ksi-list,
+:root .ksi-alt-guide,
+:root .ksi-kc,
+:root .mx-ap-card,
+:root .mx-ap-bot-card,
+:root .k-mkt-tile:not([data-size]),
+:root .k-mkt-tile[data-size=big],
+:root .k-mkt-tile[data-size=big] .k-mkt-tile__logo,
+:root .k-mkt-skeleton__tile,
+:root .k-mkt-skeleton__big,
+:root .k-mkt-stale,
+:root .k-mkt-agents,
+:root .k-mkt-install__runs,
+:root .k-mkt-connect__code,
+:root .k-mkt-kettu-tile,
+:root .k-mkt-problem-note,
+:root .k-workflow-approve__diff,
+:root .k-workflow-diff-summary,
+:root .k-workflow-file,
+:root .k-workflow-file__skeleton,
+:root .k-workflow-problems,
+:root .k-flow-card,
+:root .k-flow-skeleton,
+:root .k-flow-fallback__note,
+:root .k-v2-seg,
+:root .k-v2-attn,
+:root .k-v2-conflict-col,
+:root .k-plug-note,
+:root .mx-card,
+:root .mx-prompt,
+:root .mx-step,
+:root .mx-code,
+:root .mx-info,
+:root .mx-icon-tile,
+:root .mx-empty,
+:root .mx-agent,
+:root .mx-theme-tile,
+:root .mx-mock__card,
+:root .mx-tweak-controls,
+:root .mx-theme-home__banner,
+:root .mx-publish-callout,
+:root .mx-quiet-banner,
+:root .mx-drop-zone,
+:root .mx-host-group__empty,
+:root .mx-conn-stage,
+:root .mx-menu,
+:root .mx-sheet,
+:root .mk4-fc,
+:root .mk4-fc__tile,
+:root .mk4-fc__tile .k-mkt-tile,
+:root .mk4-fc__tile .k-native-tile,
+:root .mk4-fc__tile .k-mkt-kettu-tile,
+:root .mk4-fc__tile .mx-theme-tile,
+:root .mk4-fc__tile .k-mkt-skeleton__tile,
+:root .mx-get,
+:root .mk4-themes--gallery .mk4-tc__bb,
+:root .mk4-themes--gallery .mk4-tc__cp,
+:root .mk4-tc,
+:root .mx-hit,
+:root .k-mkt-listing .mx-hero .k-mkt-tile[data-size=big],
+:root .mx-cardlist,
+:root .mx-pubcard,
+:root .mx-md-card,
+:root .k-mkt-listing .mx-flow,
+:root .mx-tprev,
+:root .mx-tprev__bubble,
+:root .kettu-sd.mx-sheet-dialog,
+:root .mx-sheet-list,
+:root .mx-acard,
+:root .mx-codepanel,
+:root .mx-install-done__tile .k-mkt-tile,
+:root .mx-errbox,
+:root .mx-happens,
+:root .mx-shots__img,
+:root .mx-readme,
+:root .mx-hint,
+:root .mx-ic,
+:root .mx-tc,
+:root .mx-iempty__ic,
+:root .mx-bi-card,
+:root .mx-ctx,
+:root .mk5-needs,
+:root .mk5-needs__card,
+:root .mk5-table__body,
+:root .mk5-inuse,
+:root .mk5-findtheme,
+:root .mx-pcard,
+:root .mx-pick,
+:root .mx-onlist,
+:root .mx-mx,
+:root .mx-cell .mx-cell__add,
+:root .mx-setup,
+:root .mk4-card,
+:root .mk4-kc,
+:root .mk4-hint,
+:root .mk4-grp,
+:root .mk4-acct,
+:root .mk4-step,
+:root .mk4-catalog,
+:root .mk4-hostmenu[data-slot=popover-content],
+:root .mk4-offline-bar,
+:root .mk4-cmp-pick,
+:root .k-mig-wizard__shield,
+:root .k-mig-skipped-list,
+:root .k-mig-strip,
+:root .kbe-origami-btn,
+:root .kbe-origami-btn__img,
+:root .kob-panel,
+:root .kob-notice,
+:root .kob-gt[data-size=lg],
+:root .kob-card,
+:root .kob-pic__tile,
+:root .kob-node,
+:root .k-ov-link-card,
+:root .k-ov-pulse-card,
+:root .k-ov-surface-card,
+:root .k-ov-art-card,
+:root .kfc-panel,
+:root .kfc-msg--notice,
+:root .pf-box,
+:root .pf-err,
+:root .pf-lcard,
+:root .pf-need,
+:root .pf-empty__cards>div,
+:root .pf-card,
+:root .pf-asked,
+:root .pf-vis__card,
+:root .pf-closed,
+:root .kettu-sd.pf-live,
+:root .pf-live__mark .k-mkt-tile[data-size=big],
+:root .pp-bar,
+:root .pp-use,
+:root .pp-readme,
+:root .pp-diff,
+:root .k-pub-me,
+:root .k-pub-skeleton__card,
+:root .k-pub-skeleton__files,
+:root .k-pub-alert,
+:root .k-pub-kettu,
+:root .k-pub-tools,
+:root .k-ext-mcp__block,
+:root .k-pub-server,
+:root .k-pub-presets,
+:root .fa-file,
+:root .fa-away,
+:root .fa-drag,
+:root .rn-hl,
+:root .rn-sk-hl,
+:root .kmp-note,
+:root .kmp-m5-import,
+:root .k-user-cr__tile,
+:root .k-user-cr__list,
+:root .k-av-compose,
+:root .k-av-present,
+:root .k-av-present__exit,
+:root .kc-box,
+:root .kc-img,
+:root .kc-drop__frame,
+:root .k-al-ghost,
+:root .ss-undo,
+:root .ss-loading,
+:root .ss-summary-card,
+:root .ss-card,
+:root .k-native-tile[data-size=big],
+:root .k-native-tile[data-size=row],
+:root .k-u-tile,
+:root .k-u-qcard,
+:root .k-u-qsec__banner,
+:root .k-u-qempty,
+:root .k-u-qempty__ic,
+:root .k-u-figs,
+:root .topo-cloud,
+:root .topo-stage[data-layout=compact] .topo-cloud,
+:root .topo-node,
+:root .topo-node[data-kind=host],
+:root .topo-stage[data-layout=compact] .topo-node[data-kind=host],
+:root .topo-node[data-tile],
+:root .topo-sheet,
+:root .topo-chaincard,
+:root .avs-pill__in,
+:root .avs-dock,
+:root .ads-selbar,
+:root .k-vt-notice { border-radius: var(--radius-card); }
+:root .k-art__more-btn,
+:root .k-pchip-btn,
+:root .kco-float__btn--icon,
+:root .kettu-queue__actions button,
+:root .ks-ibtn,
+:root .ks-genui__icon-btn,
+:root .kd-diagram-btn,
+:root .k-toc-panel__icon-btn,
+:root .k-mkt-icon-btn,
+:root .k-flow__zoom>button,
+:root .mx-key-input__eye,
+:root .kfc-icon-btn,
+:root .ss-fp .ui-buttonc,
+:root .ss-raw-error .ui-buttonc,
+:root .topo-iconbtn { height: 28px; width: 28px; }
+:root .k-art__chip,
+:root .k-arts__chip,
+:root .kb-git-repo-row__tag,
+:root .kb-git-repo-pill,
+:root .kb-sub-tag,
+:root .kl-status-pill,
+:root .kl-fpill,
+:root .ks-botchip,
+:root .kbm-chip,
+:root .kbp-chip,
+:root .kbp-branch-pill,
+:root .ctl-pill,
+:root .kettu-draft-tag,
+:root .kettu-host-pill,
+:root .kettu-bot-fold__badge[data-tone=running],
+:root .kp-cert-chip,
+:root .kp-badge,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-tile__badge,
+:root :is(.kettu-settings,.kettu-sd) .k-multi-pill,
+:root .kettu-ctx__tag,
+:root .kettu-model-picker .ui-mdpc__badge,
+:root .kettu-model-tag,
+:root :is(.kettu-settings,.kettu-sd) .k-model-id-tag,
+:root .kettu-host-tag,
+:root :is(.kettu-settings,.kettu-sd) .kettu-sidebar-styles__tag,
+:root .kettu-filter-chip,
+:root .ks-run-chip,
+:root .ks-permission__review-badge,
+:root .ks-question-review__badge,
+:root .ks-chip,
+:root .ks-workspace-pop__tag,
+:root .ks-undo__repo-pill,
+:root .ks-qtag,
+:root .ks-qpill,
+:root .kmp-tag,
+:root .ks-dec__swipe-tag,
+:root .ks-mono-chip,
+:root .kettu-imp__chip,
+:root .kettu-imp__auto-add-pill,
+:root .kettu-imp__pill,
+:root .kettu-imp__batch-badge,
+:root .ksi-chip,
+:root .ksi-addr-chip,
+:root .k-native-tag,
+:root .k-native-badge,
+:root .k-v2-tag,
+:root .k-plug-tag,
+:root .mx-seg__pill,
+:root .mx-chip,
+:root .mx-pill,
+:root .mx-vis-tag,
+:root .mx-theme-card--skeleton__pill,
+:root .mx-mock__badge,
+:root .mx-tweak-asset-chip,
+:root .mx-tweak-mock__code-pill,
+:root .mx-theme-choice-pill,
+:root .mx-theme-ic-pill,
+:root .mx-tag,
+:root .mx-fmt-chip,
+:root .mk4-fc__tag,
+:root .mx-fchip,
+:root .mx-state-pill,
+:root .mx-readme__tag,
+:root .mk5-inuse__tag,
+:root .mx-where-pill,
+:root .mk4-cmp-chip,
+:root .k-mcp-tag,
+:root .kob-badge,
+:root .kob-chip,
+:root .k-ov-filter-pill,
+:root .k-ov-branch-chip,
+:root .k-ov-pill,
+:root .k-ov-quick-chip,
+:root .k-ov-ctx-chip,
+:root .k-ov-host-tag,
+:root .k-ov-live-row__tag,
+:root .k-ov-kind-tag,
+:root .kfc-chip,
+:root .pf-pill,
+:root .pf-chip,
+:root .pp-chip,
+:root .fa-chip,
+:root .k-rd-back-pill,
+:root .k-rk__pill,
+:root .kmp-cat-ad__badge,
+:root .kmp-chip,
+:root .k-av-ver__tag,
+:root .tray-pill,
+:root .k-u-achip,
+:root .k-u-chip,
+:root .avs-ctx__chip,
+:root .aps-pill[data-later],
+:root .k-vt-tag,
+:root .k-vt-chip,
+:root .k-vt-before__tag { border-radius: var(--radius-pill); }
+:root .k-th,
+:root .k-present__tab,
+:root .k-present__item,
+:root .k-vs-warn,
+:root .k-vs-fault__small,
+:root .k-ce-tool,
+:root .k-ce-field,
+:root .k-ce-fbar__btn,
+:root .k-pages__find,
+:root .adk-rail__item,
+:root .awb-tab,
+:root .k-pchip-btn,
+:root .k-arts__bin,
+:root .k-arts__make-mark,
+:root .k-arts__group-head,
+:root .k-arts__bulk-btn,
+:root .kb-git-trigger,
+:root .kb-git-btn,
+:root .kb-git-repo-row,
+:root .kb-mark,
+:root .kb-item,
+:root .kb-status-row,
+:root .kb-hit,
+:root .kb-sec-more,
+:root .kb-end,
+:root .kb-art,
+:root .kb-log-box,
+:root .kb-end-row,
+:root .kl-seg,
+:root .kl-run-item,
+:root .kl-cmd-strip,
+:root .kl-search,
+:root .kl-earlier-bar,
+:root .ks-botnotice__mark,
+:root .ks-botdl__icon,
+:root .ks-botfile,
+:root .kbg-level,
+:root .kbg-add__row:before,
+:root .kbg-pop__search,
+:root .kbg-pick,
+:root .kbg-folder__form input,
+:root .kbw-ident,
+:root .kbc-mi,
+:root .kbw-chat,
+:root .kbw-chats__end,
+:root .kbd__list,
+:root .kbp-row,
+:root .kbp-dock__sheet-list .kbp-row,
+:root .kbp-err,
+:root .kbp-search,
+:root .kbm-error-bar,
+:root .kbm-layer-item,
+:root .kbm-layers-pop__link,
+:root .kbh-example__code,
+:root .kbs-preview__image-zoom,
+:root .kbs-preview__doc-stage,
+:root .kbs-preview__code,
+:root .kbs-crumb-back,
+:root .kbp-grp-v__toggle,
+:root .kbp-it,
+:root .kbp-trow,
+:root .kbp-trow__tile,
+:root .kbp-mem-more,
+:root .kbp-subhead__back,
+:root .kbp-browser__tab,
+:root .ctl-pill__mark,
+:root .ctl-pill__asks,
+:root .ctl-action,
+:root .kco-float__btn,
+:root .k-ext-url-box,
+:root .k-ext-switcher,
+:root .k-ext-card__icon,
+:root .k-bi-bot-row,
+:root .k-bi-rail__status,
+:root .k-bi-pkg-card__icon,
+:root .k-bi-access-btn,
+:root .kettu-filter-bar,
+:root .ui-as.ui-as .ui-as-side__item.kettu-bot-row__item,
+:root .kettu-bot-subchat,
+:root .kettu-plan-pop__row,
+:root .kettu-search-archived-toggle,
+:root .kp-head--tabs :is(.kp-head__main,.kp-head__tools)>.kp-tool,
+:root .kp-head--tabs .kp-head__tools>.kp-tabcount,
+:root .kp-tool,
+:root .kp-tool--sm,
+:root .kp-btn,
+:root .kp-tsearch,
+:root .kp-ask,
+:root .kp-addr,
+:root .kp-ctx .kp-addr,
+:root .kp-cert-bar__details,
+:root .kp-jsdialog__input,
+:root .kp-devrow,
+:root .kp-find,
+:root .kp-node,
+:root .kp-node__input,
+:root .kp-lines,
+:root .kp-note-pop__excerpt,
+:root .kp-find--rail,
+:root .kp-ftab,
+:root .kp-file-drag-ghost,
+:root .kp-review-pop__field,
+:root .kp-review-dock__row,
+:root .kp-review-dock__toggle,
+:root .kettu-settings .kettu-settings__search,
+:root .kettu-settings [data-section=harnesses] .ui-sg-card>.k-row,
+:root :is(.kettu-settings,.kettu-sd) .k-sort-row[data-dragging],
+:root :is(.kettu-settings,.kettu-sd) .k-sort-row.k-agent-sort-row:is([data-dragging],[data-dnd-dragging]),
+:root :is(.kettu-settings,.kettu-sd) .k-tb-preview,
+:root :is(.kettu-settings,.kettu-sd) .k-flash,
+:root :is(.kettu-settings,.kettu-sd) .k-item>.k-hit,
+:root .k-numfield-menu__item,
+:root :is(.kettu-settings,.kettu-sd) .k-result:before,
+:root :is(.kettu-settings,.kettu-sd) .k-term,
+:root :is(.kettu-settings,.kettu-sd) .k-sound-row,
+:root .k-catalog-mark,
+:root :is(.kettu-settings,.kettu-sd) .k-theme__swatch,
+:root :is(.kettu-settings,.kettu-sd) .k-theme__swatch>span,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-sim,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-tile__stage,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-color-wheel,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-hex-input,
+:root :is(.kettu-settings,.kettu-sd) .k-cmd,
+:root :is(.kettu-settings,.kettu-sd) .k-log,
+:root :is(.kettu-settings,.kettu-sd) .k-add-row:before,
+:root .kettu-settings .k-sc-filter,
+:root .kettu-settings .k-sc-btn,
+:root :is(.kettu-settings,.kettu-sd) .k-relay-node,
+:root .kettu-sd .kettu-sd__output,
+:root .kettu-queue__n,
+:root .kettu-queue__actions button,
+:root .kettu-ctx__part-row,
+:root .k-mkt-tile[data-size=compact],
+:root .kettu-ctx__mcp-row,
+:root .kettu-ctx__plan-opt,
+:root .kettu-model-picker .ui-mdpc__effort--own .ui-mdpc__segmented,
+:root .kettu-guide__row,
+:root .kettu-guide__tile,
+:root .kettu-pickup__row,
+:root :is(.kettu-settings,.kettu-sd) .k-mem__field,
+:root :is(.kettu-settings,.kettu-sd) .k-mem-search,
+:root :is(.kettu-settings,.kettu-sd) .k-mem-layer-row__icon,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-proj__head,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-search,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-fb,
+:root .k-ar-mi,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-row,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-hit,
+:root .k-ar-dlg-bot,
+:root .ui-as-anchor.k-select-anchor--full .ui-as-menu__item,
+:root .kettu-sd .ui-ss-select.k-select.k-select--full,
+:root .kettu-sd .k-agy-input.ui-sg-input,
+:root .kettu-sd .k-agy-url,
+:root .kettu-sd .k-agy-input-wrap>.ui-sg-input,
+:root .k-agy-remove-safe,
+:root .kettu-agent-picker__rail-sel,
+:root .kettu-agent-picker__rail-hover,
+:root .kettu-agent-picker__agent,
+:root .kettu-agent-picker__rtip,
+:root .kettu-agent-picker__roles-empty-icon,
+:root .kettu-agent-picker__roles-exit-btn,
+:root .kettu-agent-picker__state-btn,
+:root .ui-mdpc .kettu-assign-mode-row,
+:root .ui-mdpc .kettu-assign-confirm,
+:root .kettu-assign-mode-panel__fill,
+:root .kettu-assign-mode-panel__item,
+:root .kettu-host-menu__item,
+:root .kettu-ab-btn,
+:root .kettu-ab-view__head,
+:root .kettu-ab-view__toggle,
+:root .kettu-ab-tool,
+:root .kettu-ab-view__tools>.kettu-add-project,
+:root [data-menu-look=kettu] :is([data-slot$=menu-item],[data-slot$=sub-trigger],[data-slot$=checkbox-item],[data-slot$=radio-item]),
+:root .ks-user__edit,
+:root .ks-turn-usage__stat,
+:root .ks-thread .ui-tcc-group__foot-btn,
+:root .ks-thread .ui-prc.ks-permission .ui-prc__btn,
+:root .ks-settings-rows,
+:root .ks-settings-rows__warn,
+:root .kbh-wider,
+:root .kbh-idle__row,
+:root .ks-bot-access__levelbtn,
+:root .ks-settings-line--hit,
+:root .ks-thread .ui-xcc.ks-question[data-kind=choice] .ui-xcc__row,
+:root .ks-question-review__row,
+:root .ks-suggest__revoke,
+:root .ks-plan__note,
+:root .ks-thread .ui-apc.ks-bot-reply .ui-apc__icon,
+:root .ks-thread .ui-apc.ks-bot-reply .ui-apc__btn,
+:root .ks-link,
+:root .ks-overflow-row,
+:root .ks-workspace-pop__warn,
+:root .ks-workspace-pop__note,
+:root .ks-workspace-pop__row,
+:root .ks-workspace-open-split,
+:root .ks-workspace-open-list,
+:root .ks-workspace-scripts-empty,
+:root .ks-workspace-script-row,
+:root .ks-workspace-script-row__run,
+:root .ks-family__row,
+:root .ks-family__finished-toggle,
+:root .ks-family__finished-archive,
+:root .ks-family__finished-search,
+:root .ks-family__show-more,
+:root .ks-branch__row,
+:root .ks-comments__row,
+:root .ks-changes__toggle,
+:root .ks-btn,
+:root .ks-file,
+:root .ks-file-row,
+:root .ks-pub-tile,
+:root .ks-pub-review-note,
+:root .ks-pub-notes textarea,
+:root .ks-pub-input,
+:root .kettu-rewound__back,
+:root .ks-row,
+:root .ks-tray-btn,
+:root .ks-ibtn,
+:root .ks-more,
+:root .ks-subitem,
+:root .ks-isq__item,
+:root .ks-stash-item,
+:root .ks-stash-trigger,
+:root .kmp-via,
+:root .kmp-adv__models,
+:root .kmp-add,
+:root .ks-genui__icon-btn,
+:root .ks-genui__error,
+:root .ks-genui-action__row,
+:root .ks-genui-action__payload,
+:root .ks-genui-tabs__bar,
+:root .ks-genui-tabs__tab,
+:root .ks-genui-table__search,
+:root .ks-genui-chart__legend-row,
+:root .ks-genui-chart__note,
+:root .ks-genui-input,
+:root .ks-genui-select,
+:root .ks-genui-textarea,
+:root .ks-genui-number__step,
+:root .ks-genui-segmented,
+:root .ks-genui-segmented__btn,
+:root .ks-genui-check,
+:root .ks-genui-btn,
+:root .ks-genui__promote-btn,
+:root .ks-dec__version-nav,
+:root .ks-dec__seg,
+:root .ks-dec__pair,
+:root .ks-dec__pair-item,
+:root .ks-dec__icon-btn,
+:root .ks-dec__col-media,
+:root .ks-dec__flip-tabs,
+:root .ks-dec__opt,
+:root .ks-dec__note,
+:root .ks-dec__btn,
+:root .ks-dec-thread__thumb-img,
+:root .ks-dec-settled__row,
+:root .ks-onboard__icon,
+:root .ks-gate-card__cmd,
+:root .ks-key-input,
+:root .ks-sas-code,
+:root .ks-peer-row,
+:root .ks-diff-col,
+:root .kettu-imp__search,
+:root .kettu-imp__refresh,
+:root .kettu-imp__row,
+:root .kettu-imp__inline-preview,
+:root .kettu-imp__facts,
+:root .kettu-imp__bubble,
+:root .kettu-imp__icon-tile,
+:root .kettu-imp__batch-list,
+:root .rn-prose pre,
+:root .ksi-search,
+:root .ksi-site,
+:root .ksi-more,
+:root .ksi-tile--lg,
+:root .ksi-onesite,
+:root .ksi-kc__icon,
+:root .ksi-kc__btn[data-pick]:after,
+:root .ksi-offer,
+:root .kstar-onb__mark,
+:root .ksw-lanes-collapse,
+:root .ksw-av,
+:root .ksw-approval-open,
+:root .kettu-composer .ksw-model-trigger,
+:root .k-back,
+:root .k-routine__name,
+:root .k-prompt__btn,
+:root .k-prompt__toggle,
+:root .k-prompt__textarea,
+:root .k-frame,
+:root .k-days button,
+:root .k-runs__next,
+:root .k-perm-select,
+:root .k-roots__add,
+:root .k-roots__item,
+:root .k-toc-trigger[data-variant=float],
+:root .mx-ap-stage,
+:root .mx-ap-char,
+:root .k-mkt-tile__logo,
+:root .k-mkt-agents__agent,
+:root .k-mkt-back,
+:root .k-mkt-icon-btn,
+:root .k-workflow-node,
+:root .k-workflow-pick,
+:root .k-mkt-report,
+:root .k-flow__who,
+:root .k-flow__zoom,
+:root .k-flow__zoom>button,
+:root .k-mcp-search,
+:root .k-v2-seg__btn,
+:root .k-v2-mgmt-row,
+:root .k-v2-preview-files,
+:root .k-v2-batch-skills,
+:root .k-plug-from,
+:root .k-plug-go,
+:root .k-plug-select,
+:root .k-plug-diag__seg,
+:root .k-plug-diag__box,
+:root .mx-seg,
+:root .mx-seg .mx-count,
+:root .mx-finding,
+:root .mx-opt,
+:root .mx-sel,
+:root .mx-icon-tile--sm,
+:root .mx-tool-search,
+:root .mx-chooser-item,
+:root .mx-chooser-item__icon,
+:root .mx-pub--btn,
+:root .mx-theme-card__stage,
+:root .mx-theme-hero-tile,
+:root .mx-done--hero,
+:root .mx-theme-seg,
+:root .mx-theme-seg__btn,
+:root .mx-theme-stage,
+:root .mx-mock__sb-item,
+:root .mx-mock__bubble-user,
+:root .mx-mock__inline-code,
+:root .mx-mock__composer,
+:root .mx-mock__code,
+:root .mx-mock__cta,
+:root .mx-theme-include-row,
+:root .mx-theme-include-row__icon,
+:root .mx-theme-row__swatch,
+:root .mx-tweak-mode-lock,
+:root .mx-tweak-seg,
+:root .mx-tweak-seg__btn,
+:root .mx-tweak-error,
+:root .mx-tweak-tab,
+:root .mx-tweak-hint,
+:root .mx-tweak-row,
+:root .mx-tweak-swatch,
+:root .mx-tweak-icon-btn,
+:root .mx-tweak-shadow-row,
+:root .mx-tweak-inline-warn,
+:root .mx-tweak-contrast,
+:root .mx-theme-home__swatch,
+:root .mx-theme-bg-sub,
+:root .mx-source-tab,
+:root .mx-inspect-list,
+:root .mx-inspect-swatch,
+:root .mx-format-guide,
+:root .mx-check-cell,
+:root .mx-conn-device__well,
+:root .mx-mi,
+:root .mx-sheet__ic,
+:root .mx-drow,
+:root .mx-drow>.k-mkt-tile:not([data-size]),
+:root .mx-drow>.k-native-tile[data-size=row],
+:root .mx-drow>.k-native-tile,
+:root .mx-drow>.k-mkt-kettu-tile,
+:root .mx-drow>.mx-theme-tile,
+:root .mx-drow>.k-mkt-skeleton__tile,
+:root .mx-drow>.k-mkt-tile:not([data-image]):not([data-size]) .k-mkt-tile__logo,
+:root .mx-drop,
+:root .mk4-themes--gallery .mk4-tc__cd,
+:root .mk4-tc__bb,
+:root .mk4-tc__cd,
+:root .mk4-tc__cp,
+:root .mx-pager-error,
+:root .mx-pager__btn,
+:root .mx-crumb__btn,
+:root .k-mkt-listing .mx-prompt,
+:root .mx-prompt__copy,
+:root .mx-pubcard__head--btn,
+:root .mx-pubcard__av,
+:root .mx-pubcard__av .k-mkt-tile,
+:root .k-mkt-listing .mx-step,
+:root .mx-tprev-mode,
+:root .mx-tprev-mode__btn,
+:root .mx-tprev__side-item,
+:root .mx-tprev__code,
+:root .mx-tprev__composer,
+:root .mx-sheet-head__close,
+:root .mx-key-input,
+:root .mx-key-input__eye,
+:root .mx-lang-btn,
+:root .mx-tprev__setting,
+:root .mx-tprev__switch,
+:root .mx-tprev__button,
+:root .mx-stage__image,
+:root .mx-isum__refresh,
+:root .mx-ic .k-mkt-tile:not([data-size]),
+:root .mx-ic .k-native-tile,
+:root .mx-ic .k-mkt-kettu-tile,
+:root .mx-ic .mx-ic__tile,
+:root .mx-tc__bb,
+:root .mx-bi-drop,
+:root .mx-bi-gic,
+:root .mx-bi-tool,
+:root .mk5-needs__card>.k-mkt-tile,
+:root .mk5-needs__card>.k-native-tile,
+:root .mk5-needs__card>.k-mkt-kettu-tile,
+:root .mk5-needs__uptile,
+:root .mk5-ktab:focus-visible,
+:root .mk5-row__name>.k-mkt-tile:not([data-size]),
+:root .mk5-row__name>.k-native-tile,
+:root .mk5-row__name>.k-mkt-kettu-tile,
+:root .mk5-row__name>.ui-as-int-logo,
+:root .mx-where,
+:root .mx-htile,
+:root .mx-htile[data-size=sm],
+:root .mx-htile[data-size=xs],
+:root .mx-pcards[data-cols="3"] .mx-htile,
+:root .mx-iconbtn,
+:root .mx-mx__item:focus-visible,
+:root .mx-sheet-head__mark,
+:root .mk4-rail__add,
+:root .mk4-search,
+:root .mk4-railbtn,
+:root .mk4-search-pop[data-slot=popover-content],
+:root .mk4-search-pop .mk4-search,
+:root .mk4-rail-toggle,
+:root .mk4-iconbtn,
+:root .mk4-r .k-mkt-tile:not([data-size]),
+:root .mk4-r .k-native-tile,
+:root .mk4-r .k-mkt-kettu-tile,
+:root .mk4-updates-empty__ic,
+:root .mk4-tab,
+:root .mk4-stack .k-mkt-tile,
+:root .mk4-stack .k-mkt-kettu-tile,
+:root .mk4-stack .k-native-tile,
+:root .mk4-stack__more,
+:root .mk4-find,
+:root .mk4-grp__h .mk4-stack .k-mkt-tile,
+:root .mk4-sr .k-mkt-tile,
+:root .mk4-sr .k-mkt-kettu-tile,
+:root .mk4-sr__lbl,
+:root .mk4-step__ic,
+:root .mk4-catalog__ic,
+:root .mk4-footbtn,
+:root .mk4-footbtn--compact,
+:root .mk4-hostmenu__search,
+:root .mk4-hostmenu__item,
+:root .mk4-cmp-add,
+:root .k-mig-tile,
+:root .kob-agent,
+:root .kob-agent__tile,
+:root .kob-gt,
+:root .kob-opt,
+:root .kob-pic__row,
+:root .k-ov-host-btn,
+:root .k-ov-seg-count--blocking,
+:root .k-ov-q-row,
+:root .k-ov-nonblocking-hint,
+:root .k-ov-callout-danger,
+:root .k-ov-cmd,
+:root .k-ov-plan-diff,
+:root .k-ov-plan-body,
+:root .k-ov-card-fallback,
+:root .k-ov-card-skeleton,
+:root .k-ov-opt,
+:root .k-ov-variant,
+:root .k-ov-variant__thumb,
+:root .k-ov-note-area,
+:root .k-ov-batch-list,
+:root .k-ov-note-input,
+:root .k-ov-sent,
+:root .k-ov-next,
+:root .k-ov-empty-center__icon,
+:root .k-ov-drawer__tab,
+:root .k-ov-surface-box,
+:root .k-ov-diff-file,
+:root .k-ov-drawer__viewer,
+:root .k-ov-art-thumb,
+:root .kpv-arow,
+:root .kfc-sel-pop,
+:root .kfc-icon-btn,
+:root .kfc-msg--user,
+:root .pf-lcard .k-mkt-tile,
+:root .pf-need__main:focus-visible,
+:root .pf-need__main .k-mkt-tile,
+:root .pf-sheet__mark,
+:root .pf-card__tile .k-mkt-tile,
+:root .pf-card__tile .mx-inspect-swatch,
+:root .pf-url input,
+:root .pf-input,
+:root .pf-live__link,
+:root .pf-live__link button,
+:root .pp-left,
+:root .pp-pop__r,
+:root .pp-ed,
+:root .pp-name-input,
+:root .pp-ie,
+:root .pp-drop,
+:root .pp-why,
+:root .pp-pvrow,
+:root .pp-vis__c,
+:root .pp-checks,
+:root .pp-row__main:focus-visible,
+:root .pp-shot,
+:root .k-pub-chart__tip,
+:root .k-ext-mcp__btn,
+:root .k-ext-mcp__code,
+:root .k-ext-mcp__input,
+:root .fa-file__icon,
+:root .fa-opt,
+:root .fa-drag__grip i,
+:root .fa-hint__icon,
+:root .fa-btn,
+:root .rn-sk i,
+:root .rn-md pre,
+:root .k-rd-hub__tile,
+:root .kr-row,
+:root .k-rk__mark,
+:root .k-rk__cd,
+:root .k-rk__last-open,
+:root .k-rstrip__tip,
+:root .kmp-cat-tile,
+:root .kmp-cat-ad,
+:root .kmp-m3-search,
+:root .kmp-m3-tabs,
+:root .kmp-routes,
+:root .kmp-tip,
+:root .k-av-ver,
+:root .k-av-thread__anchor,
+:root .k-av-anchor,
+:root .k-av-text,
+:root .k-share__target,
+:root .k-share__code,
+:root .kc-q__img,
+:root .k-al-search,
+:root .k-al-row,
+:root .k-al-acts .kp-tool,
+:root .ss-fp,
+:root .ss-ro,
+:root .ss-raw-error,
+:root .ss-secret__eye,
+:root .ss-textarea,
+:root .ss-shared,
+:root .ss-firstkey,
+:root .k-native-tile[data-size=small],
+:root .tray-empty-btn,
+:root .tray-limit-cell,
+:root .tray-limit-mini,
+:root .tray-page-cell,
+:root .tray-restart-btn,
+:root .tray-drawer-row,
+:root .tray-drawer-add,
+:root .tray-footer-btn,
+:root .tray-footer-add,
+:root .tray-footer-done,
+:root .tray-tip,
+:root .k-u-ibtn,
+:root .k-u-tile__go,
+:root .k-u-tile__sknum,
+:root .k-u-qpick,
+:root .k-u-achip__x,
+:root .k-u-qsec__toggle,
+:root .k-u-qsec__link,
+:root .k-u-qcard__go,
+:root .k-u-qrow,
+:root .k-u-qbtn,
+:root .k-u-qbtn--lg,
+:root .k-u-fig,
+:root .topo-node__icon,
+:root .topo-node[data-kind=host] .topo-node__icon,
+:root .topo-node[data-kind=relay],
+:root .topo-node[data-kind=relay] .topo-node__icon,
+:root .topo-stage[data-layout=compact] .topo-node,
+:root .topo-stage[data-layout=compact] .topo-node__icon,
+:root .topo-stage[data-layout=compact] .topo-node[data-kind=host] .topo-node__icon,
+:root .topo-tip,
+:root .topo-iconbtn,
+:root .topo-zoom,
+:root .topo-toast,
+:root .topo-insp__head .topo-node__icon,
+:root .topo-kv,
+:root .avs-mode__n,
+:root .aps-errpop__code,
+:root .k-vt-head__tile,
+:root .k-vt-row__reply,
+:root .k-vt-to,
+:root .k-vt-pop__dock,
+:root .k-vt-lost,
+:root .k-vt-reply__send,
+:root .k-vt-num,
+:root .k-vt-color,
+:root .k-vt-input,
+:root .k-vt-select,
+:root .k-vt-askrow,
+:root .k-vt-ver { border-radius: var(--radius); }
+:root .k-th__btn,
+:root .k-art__hit,
+:root .k-tile-frames__frame,
+:root .k-tile-deck__slide,
+:root .k-ce-sticky,
+:root .adk-slide[data-flash]:after,
+:root .k-agf-box,
+:root .kbp-from img,
+:root .kp-sitemark,
+:root :is(.kettu-settings,.kettu-sd) .k-hl,
+:root :is(.kettu-settings,.kettu-sd) .k-tray-sim__ime-box,
+:root .k-mkt-tile[data-size=small] .k-mkt-tile__logo,
+:root .k-mkt-tile[data-size=compact] .k-mkt-tile__logo,
+:root :is(.kettu-settings,.kettu-sd) .k-ar mark,
+:root .ks-outline__item mark,
+:root .k-rs__link:focus-visible,
+:root .mx-legend__items i,
+:root .k-pub-link,
+:root .k-u-swatch,
+:root .k-u-act__grid { border-radius: var(--radius-xs); }
+:root .k-agf-chip,
+:root .kettu-settings .kettu-settings__search,
+:root :is(.kettu-settings,.kettu-sd) .k-input--full.ui-sg-input,
+:root :is(.kettu-settings,.kettu-sd) .k-numfield .k-input.ui-sg-input,
+:root .kettu-sd .kettu-sd__input.ui-sg-input,
+:root :is(.kettu-settings,.kettu-sd) .k-ar-search,
+:root .k-ar-pop__search,
+:root .kettu-sd .ui-ss-select.k-select.k-select--full,
+:root .kettu-sd .k-agy-input.ui-sg-input,
+:root .kettu-sd .k-agy-input-wrap>.ui-sg-input,
+:root .kettu-imp__search,
+:root .k-days button,
+:root .mk4-search,
+:root .mk4-search-pop .mk4-search,
+:root .mk4-hostmenu__search,
+:root :is(.kettu-settings,.kettu-sd) .k-input.kbe-monogram-input,
+:root .kbe-monogram-input.ui-sg-input,
+:root .kmp-m5-keyrow>.ui-buttonc,
+:root .kmp-m4-link__input,
+:root .k-al-search,
+:root .avs-dock__btn,
+:root .ads-capsule .avs-dock__btn,
+:root .k-vt-input,
+:root .k-vt-select { height: 34px; }
+:root .k-pchip,
+:root .k-arts__chip,
+:root .kl-search,
+:root .kbg-pop__search,
+:root .kbm-chip,
+:root .kbp-search,
+:root .kbp-browser__tab,
+:root .k-bi-access-btn,
+:root .kettu-search-archived-toggle,
+:root .kp-btn,
+:root .kp-tsearch,
+:root :is(.kettu-settings,.kettu-sd) .k-input.ui-sg-input,
+:root :is(.kettu-settings,.kettu-sd) .k-sound-select,
+:root .kettu-agent-picker .ui-mdpc__more-btn,
+:root .ks-thread .ui-prc.ks-permission .ui-prc__btn,
+:root .ks-chip,
+:root .ks-btn,
+:root .ks-pub-input,
+:root .ks-genui-table__search,
+:root .ks-genui-table__chip,
+:root .ks-genui-btn,
+:root .ks-dec__btn,
+:root .ks-dec__btn--sm,
+:root .kettu-imp__chip,
+:root .command-run-button,
+:root .command-run-button>button,
+:root [data-table-modal-search] input,
+:root .ksi-chip,
+:root .k-prompt__btn,
+:root .k-perm-select,
+:root .k-toc-trigger[data-variant=float],
+:root .k-plug-select,
+:root .mx-chip,
+:root .mx-tool-search,
+:root .mx-theme-seg__btn,
+:root .mx-tweak-color-input,
+:root .mx-tweak-shadow-input,
+:root .mx-tweak-pill-btn,
+:root .mx-tprev-mode__btn,
+:root .kob-pic__chip,
+:root .kob-pic__field,
+:root .k-ov-host-btn,
+:root .k-ov-quick-chip,
+:root .k-ov-ctx-chip,
+:root .k-ov-drawer__tab,
+:root .kfc-sel-btn,
+:root .pp-chip,
+:root .k-ext-mcp__btn,
+:root .k-ext-mcp__input,
+:root .kmp-sec__h .ui-buttonc,
+:root .k-av-input.ui-sg-input,
+:root .tray-empty-btn,
+:root .tray-restart-btn,
+:root .tray-footer-btn,
+:root .k-u-qbtn--lg,
+:root .topo-zoom button,
+:root .avs-bar__btn,
+:root .avs-bar__share .k-share>.ui-buttonc,
+:root .avs[data-where=panel] .avs-dock__btn,
+:root .ads-room[data-compact] .ads-capsule .avs-dock__btn,
+:root .k-vt-chip { height: 28px; }
+:root .kl-tool-btn,
+:root .kp-cdisplay-btn,
+:root .kp-tsearch__input,
+:root .kp-node__input,
+:root .ks-btn--repo,
+:root .ks-page-btn,
+:root .ks-dec__flip-tabs button,
+:root .ksi-addr-chip,
+:root .mx-tweak-preset-btn,
+:root .kfc-chip,
+:root .k-pub-preset-btn,
+:root .kmp-m5-key__btn,
+:root .tray-preset-btn,
+:root .k-u-qbtn { height: 24px; }
+:root .kbc-icon,
+:root .kbf-mark--run,
+:root .k-host-mark,
+:root .kmp-brand--tile,
+:root .kpv-tile { border-radius: 42%; }
+@media (hover:none) {
+:root .kbp-trow__touch-detail { border-radius: var(--radius); }
+}
+:root .kco-tuck { border-radius: 0 0 var(--radius) var(--radius); }
+@layer utilities {
+:root .rounded { border-radius: var(--radius-xs); }
+}
+@layer utilities {
+:root .rounded-\[4px\],
+:root .rounded-\[5px\],
+:root .\[\&_code\]\:rounded-\[5px\] code { border-radius: var(--radius-sm); }
+}
+@layer utilities {
+:root .rounded-\[4px\]\! { border-radius: var(--radius-sm) !important; }
+}
+@layer utilities {
+:root .rounded-\[6px\],
+:root .rounded-\[7px\],
+:root .rounded-\[8px\],
+:root .rounded-\[9px\],
+:root .rounded-\[10px\] { border-radius: var(--radius); }
+}
+@layer utilities {
+:root .rounded-\[10px\]\! { border-radius: var(--radius) !important; }
+}
+@layer utilities {
+:root .rounded-\[12px\],
+:root .rounded-\[13px\],
+:root .rounded-\[14px\],
+:root .rounded-\[calc\(var\(--radius\)\*5\/3\)\],
+:root .rounded-\[calc\(var\(--radius-card\)-1px\)\] { border-radius: var(--radius-card); }
+}
+@layer utilities {
+:root .rounded-\[24\%\],
+:root .rounded-\[26\%\] { border-radius: 42%; }
+}
+@layer utilities {
+:root .rounded-\[calc\(var\(--radius\)\*3\.5\)\],
+:root .rounded-dialog { border-radius: var(--isl-r-xl); corner-shape: squircle; }
+}
+@layer utilities {
+:root .rounded-l-\[9px\] { border-top-left-radius: var(--radius); }
+}
+@layer utilities {
+:root .rounded-l-\[9px\] { border-bottom-left-radius: var(--radius); }
+}
+@layer utilities {
+:root .rounded-b-dialog { border-bottom-right-radius: var(--isl-r-xl); corner-shape: squircle; }
+}
+@layer utilities {
+:root .rounded-b-dialog { border-bottom-left-radius: var(--isl-r-xl); corner-shape: squircle; }
+}
+@layer utilities {
+:root .rounded-bl-\[4px\] { border-bottom-left-radius: var(--radius-sm); }
+}
+:root :is(.kettu-settings,.kettu-sd) .k-tray-sim__notch { border-bottom-left-radius: var(--radius); }
+:root :is(.kettu-settings,.kettu-sd) .k-tray-sim__notch { border-bottom-right-radius: var(--radius); }
+:root :is(.kettu-settings,.kettu-sd) .k-title-input { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+:root .kettu-queue__card,
+:root .ks-thread .ui-tcc[data-open][data-sticky]>.ui-tcc__top { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+:root .kettu-wf-bp-head,
+:root .ks-tray[data-open] .ks-tray__stack { border-radius: var(--isl-r-xl) var(--isl-r-xl) 0 0; corner-shape: squircle; }
+:root .kettu-ab-btn { height: 34px; width: 34px; }
+:root .ks-thread .ui-tcc__foot-btn { border-radius: 0 0 var(--radius-card) var(--radius-card); }
+:root .ks-row .ks-ibtn,
+:root .kc-qi__btn { height: 24px; width: 24px; }
+:root .rn-prose blockquote { border-radius: 0 var(--radius) var(--radius) 0; }
+:root .mx-chart span,
+:root .k-pub-chart__col i,
+:root .k-u-tod__bar>i { border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
+:root .mk4-tc__sd-on { border-radius: var(--radius-sm) !important; }
+:root .mx-icard .k-mkt-tile,
+:root .mx-icard .k-native-tile,
+:root .mx-icard .k-mkt-kettu-tile,
+:root .mx-mx__item .k-mkt-tile,
+:root .mx-mx__item .k-native-tile,
+:root .mx-mx__item .k-mkt-kettu-tile { border-radius: var(--radius) !important; }
+:root .kob-bubble { border-radius: var(--isl-r-xl) var(--isl-r-xl) var(--isl-r-xl) var(--radius-sm); corner-shape: squircle; }
+@media (width<=719px) {
+:root .k-ov-note-input { height: 34px; }
+}
+:root .rn-hl__img img,
+:root .rn-sk-img { border-radius: var(--radius) var(--radius) 0 0; }
+:root .k-u-achip__main { border-radius: var(--radius) 0 0 var(--radius); }
+:root .avs[data-where=main] .avs-body { border-bottom-right-radius: var(--radius-card); }
+:root .avs[data-where=main] .avs-body { border-bottom-left-radius: var(--radius-card); }
+:root .ads-pin { border-radius: 999px 999px 999px var(--radius-sm); }
+/* ===== 自动归档结束 ===== */
+
 /* ===== 0. 变量：全部从主题色推导，换配色时一起变 ===== */
 :root:root {
+  /* 超椭圆角：弹窗一档，浮层与主面板一档；数值大但切角小，边是鼓的 */
+  --isl-r-xl: calc(var(--radius-dialog) * 2);
+  --isl-r-panel: calc(var(--radius-card) * 2.2);
+  --sheet-inside-radius: var(--isl-r-panel);
   --isl-edge: color-mix(in srgb, var(--primary-from) 68%, #17322e);
   --isl-ink: #5a3a1c;
   --isl-line: var(--border-strong);
@@ -117,10 +1530,10 @@
   border-radius: var(--radius-card);
   box-shadow: 0 3px 0 0 var(--isl-sand);
 }
-:root:root .ui-as-icon-btn { border-radius: calc(var(--radius) + 0.5px); transition: background 0.15s, transform 0.2s var(--isl-spring); }
+:root:root .ui-as-icon-btn { border-radius: var(--radius); transition: background 0.15s, transform 0.2s var(--isl-spring); }
 :root:root .ui-as-icon-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.06); }
 :root:root .ui-as-icon-btn:active:not(:disabled) { transform: scale(0.94); }
-:root:root .ui-as-chat-row__tool { border-radius: 9px; }
+:root:root .ui-as-chat-row__tool { border-radius: var(--radius); }
 
 /* 三套风景：选项换图，样式跟着换 */
 :root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='forest-']) { --isl-scene: url('assets/scene/forest-light.svg'); }
@@ -169,7 +1582,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--primary-from);
 }
 :root:root .kettu-start .ui-as-start__title::before {
@@ -193,7 +1606,7 @@
 }
 :root:root .ui-ccc__approval,
 :root:root .ui-ccc__icon-btn,
-:root:root .ui-as-tray-link { border-radius: calc(var(--radius) + 2px) !important; font-weight: 600; }
+:root:root .ui-as-tray-link { border-radius: var(--radius) !important; font-weight: 600; }
 :root:root [data-kettu-slot='composer-send'] {
   border-radius: 50% !important;
   background: var(--primary-from) !important;
@@ -215,7 +1628,7 @@
 :root:root [data-kettu-slot='message-user-bubble'] {
   position: relative;
   border-style: solid;
-  border-bottom-right-radius: 6px;
+  border-bottom-right-radius: var(--radius-sm);
   font-weight: 600;
 }
 :root:root [data-kettu-slot='message-agent'] h1,
@@ -230,12 +1643,12 @@
   border: 0;
   border-left: 5px solid var(--primary-from) !important;
   box-shadow: none !important;
-  border-radius: 6px 16px 16px 6px;
+  border-radius: var(--radius-xs) var(--radius-card) var(--radius-card) var(--radius-xs);
   background: var(--message-user-bg);
   padding: 10px 16px;
 }
 :root:root [data-kettu-slot='message-agent'] li::marker { color: var(--control-on); font-weight: 800; }
-:root:root [data-streamdown='inline-code'] { border-radius: 8px; font-weight: 600; }
+:root:root [data-streamdown='inline-code'] { border-radius: var(--radius-sm); font-weight: 600; }
 :root:root [data-streamdown='horizontal-rule'] { height: 8px; border: 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
 /* 表格：圆角小黑板 */
 :root:root [data-table-scroll] {
@@ -261,9 +1674,9 @@
   font-weight: 700;
 }
 /* 工具步骤与改动卡片 */
-:root:root .ui-tcc-group__head { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
-:root:root .ui-tcc__icon { border: 1.5px solid var(--border-default); border-radius: 10px; background: var(--bg-surface); box-shadow: 0 2px 0 0 var(--isl-sand); }
-:root:root .ui-ansc__action { border-radius: 10px; }
+:root:root .ui-tcc-group__head { border-radius: var(--radius); font-weight: 600; }
+:root:root .ui-tcc__icon { border: 2px solid var(--border-default); border-radius: var(--radius); background: var(--bg-surface); box-shadow: 0 2px 0 0 var(--isl-sand); }
+:root:root .ui-ansc__action { border-radius: var(--radius); }
 :root:root .ui-ansc__action:hover { background: var(--bg-selected); }
 :root:root [data-kettu-slot='subagent-result'] { border: 2px solid var(--border-default); }
 
@@ -282,19 +1695,19 @@
 :root:root [data-kettu-slot='switch']:is([data-checked], [aria-checked='true']) { background: #6fba2c !important; box-shadow: inset 0 2px 4px rgba(50, 90, 15, 0.32) !important; }
 :root:root [data-kettu-slot='switch-thumb'] { border: 2px solid rgba(121, 96, 58, 0.42); background: #fffdf4; }
 :root:root [data-kettu-slot='switch']:is([data-checked], [aria-checked='true']) [data-kettu-slot='switch-thumb'] { border-color: #4c8518; }
-:root:root [data-kettu-slot='checkbox'] { border-width: 2px; border-radius: 7px; }
-:root:root [data-kettu-slot='radio']:not([data-variant='tile']) { border-width: 2px; border-radius: 8px; }
-:root:root .ui-segc__track { border-radius: 16px !important; background: var(--tab-track-bg) !important; box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.14) !important; }
-:root:root .ui-segc__pill { border-radius: calc(var(--radius) + 1px) !important; background: var(--bg-surface) !important; box-shadow: inset 0 0 0 2px var(--primary-from) !important; }
+:root:root [data-kettu-slot='checkbox'] { border-width: 2px; border-radius: var(--radius-xs); }
+:root:root [data-kettu-slot='radio']:not([data-variant='tile']) { border-width: 2px; border-radius: var(--radius-sm); }
+:root:root .ui-segc__track { border-radius: var(--radius) !important; background: var(--tab-track-bg) !important; box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.14) !important; }
+:root:root .ui-segc__pill { border-radius: var(--radius) !important; background: var(--bg-surface) !important; box-shadow: inset 0 0 0 2px var(--primary-from) !important; }
 :root:root .ui-segc.ui-segc { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-segc.ui-segc .ui-segc__scroller { padding: 2px; border-radius: var(--radius-card); }
-:root:root .ui-segc__opt { border-radius: calc(var(--radius) + 1px) !important; font-weight: 600; }
+:root:root .ui-segc__opt { border-radius: var(--radius) !important; font-weight: 600; }
 :root:root .ui-segc__opt[data-active] { font-weight: 800; }
 :root:root [data-kettu-slot='tab'] { font-weight: 600; }
 :root:root [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { font-weight: 800; }
 
 /* ===== 8. 输入控件：黄色焦点 ===== */
-:root:root :is([data-kettu-slot='input'], [data-kettu-slot='textarea'], [data-kettu-slot='select'], .ui-ss-select, .kettu-settings__search):not([data-slot='input-group-control']) { border-radius: calc(var(--radius) + 2px); }
+:root:root :is([data-kettu-slot='input'], [data-kettu-slot='textarea'], [data-kettu-slot='select'], .ui-ss-select, .kettu-settings__search):not([data-slot='input-group-control']) { border-radius: var(--radius); }
 :root:root .ui-ss-select,
 :root:root .kettu-settings__search { box-shadow: inset 0 0 0 2px var(--border-default), 0 2px 0 0 var(--isl-sand) !important; border-color: transparent !important; font-weight: 600; }
 :root:root .ui-ss-select:is(:hover, [aria-expanded='true']) { box-shadow: inset 0 0 0 2px var(--primary-from), 0 2px 0 0 var(--isl-sand) !important; }
@@ -310,17 +1723,17 @@
 }
 :root:root [data-kettu-slot='menu-item'],
 :root:root .ui-as-menu__item,
-:root:root .ui-ccc__option { border-radius: calc(var(--radius) + 1px) !important; font-weight: 600; }
-:root:root .ui-ccc__menu-fill { border-radius: calc(var(--radius) + 1px) !important; background: var(--bg-selected) !important; }
+:root:root .ui-ccc__option { border-radius: var(--radius) !important; font-weight: 600; }
+:root:root .ui-ccc__menu-fill { border-radius: var(--radius) !important; background: var(--bg-selected) !important; }
 :root:root [data-kettu-slot='menu-item'][data-highlighted]:not([data-variant='destructive']) { background: var(--bg-selected); }
-:root:root [data-kettu-slot='dialog'] { border: 3px solid var(--isl-line); border-radius: 28px; }
-:root:root [data-kettu-slot='tooltip'] { border-radius: calc(var(--radius) + 2px); font-weight: 700; padding: 6px 13px; }
+:root:root [data-kettu-slot='dialog'] { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl); corner-shape: squircle; }
+:root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: 700; padding: 6px 13px; }
 :root:root [data-kettu-slot='kbd'],
-:root:root kbd { border-radius: 8px; font-weight: 700; }
+:root:root kbd { border-radius: var(--radius-sm); font-weight: 700; }
 :root:root [data-kettu-slot='badge'] { font-weight: 700; }
 
 /* ===== 10. 设置 ===== */
-:root:root .kettu-settings.ui-as[data-settings-dialog] { border: 3px solid var(--isl-line); border-radius: 30px; }
+:root:root .kettu-settings.ui-as[data-settings-dialog] { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root .kettu-settings .kettu-settings__nav { background: var(--bg-sidebar) !important; }
 :root:root .kettu-settings .kettu-settings__title { font-weight: 800; }
 :root:root .kettu-settings .k-page-head .ui-as-page-title { width: fit-content; padding-bottom: 11px; font-weight: 800; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
@@ -340,17 +1753,17 @@
 :root:root .kettu-settings .kettu-settings__close:hover { background: #fc736d; color: #4a1010; }
 
 /* 数字框与下拉框同一副模样 */
-:root:root .k-numfield .k-input.ui-sg-input { border-radius: calc(var(--radius) + 2px); border-color: transparent; box-shadow: inset 0 0 0 2px var(--border-default), 0 2px 0 0 var(--isl-sand) !important; font-weight: 600; }
+:root:root .k-numfield .k-input.ui-sg-input { border-radius: var(--radius); border-color: transparent; box-shadow: inset 0 0 0 2px var(--border-default), 0 2px 0 0 var(--isl-sand) !important; font-weight: 600; }
 :root:root .k-numfield .k-input.ui-sg-input:focus { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important; }
 /* 模型选择器 */
 :root:root .ui-mdpc__pop { border: 2px solid var(--isl-line) !important; border-radius: var(--radius-card) !important; box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important; }
-:root:root .ui-mdpc__trigger { border-radius: calc(var(--radius) + 2px); font-weight: 700; }
+:root:root .ui-mdpc__trigger { border-radius: var(--radius); font-weight: 700; }
 :root:root .ui-mdpc__option,
 :root:root .ui-mdpc__fill,
-:root:root .ui-mdpc__toggle { border-radius: calc(var(--radius) + 2px); }
+:root:root .ui-mdpc__toggle { border-radius: var(--radius); }
 :root:root .ui-mdpc__title-name { font-weight: 700; }
-:root:root .ui-mdpc__switch { border-radius: 99px !important; box-shadow: inset 0 1px 3px rgba(90, 60, 25, 0.24); }
-:root:root .ui-mdpc__switch::after { border-radius: 99px !important; }
+:root:root .ui-mdpc__switch { border-radius: var(--radius-pill) !important; box-shadow: inset 0 1px 3px rgba(90, 60, 25, 0.24); }
+:root:root .ui-mdpc__switch::after { border-radius: var(--radius-pill) !important; }
 :root:root .ui-mdpc__toggle[aria-checked='true'] .ui-mdpc__switch { background: #6fba2c; }
 :root:root .kettu-mode-switch { border-radius: var(--radius-card); }
 :root:root .kettu-mode-switch [data-active='true'] { font-weight: 800; }
@@ -361,11 +1774,11 @@
 :root:root :is([data-kettu-slot='marketplace-card'], [data-kettu-slot='artifact-card']):hover { transform: translateY(-3px); }
 :root:root [data-kettu-slot='callout'] { border-width: 2px; border-radius: var(--radius-card); font-weight: 600; }
 :root:root [data-kettu-slot='file-tree-row'],
-:root:root [data-kettu-slot='git-change-row'] { border-radius: calc(var(--radius) + 0.5px); }
+:root:root [data-kettu-slot='git-change-row'] { border-radius: var(--radius); }
 :root:root .ui-as-page-title { font-weight: 800; }
 :root:root :is([data-kettu-slot='overview-card'], [data-kettu-slot='usage-chart']) { box-shadow: 0 0 0 2px var(--border-default), 0 4px 0 1px var(--isl-sand) !important; border-color: transparent; }
 :root:root [data-kettu-slot='tabs'] [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { box-shadow: inset 0 0 0 2px var(--primary-from); }
-:root:root :is(.ui-buttonc, .mx-get) { border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--button-outline-border), 0 2px 0 0 var(--isl-sand); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
+:root:root :is(.ui-buttonc, .mx-get) { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px var(--button-outline-border), 0 2px 0 0 var(--isl-sand); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
 :root:root :is(.ui-buttonc, .mx-get):hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand); }
 
 /* ===== 12. 图标：彩色手绘图标在彩底上保持清楚 ===== */
@@ -396,7 +1809,7 @@
   .ui-sg-input, .ui-sg-url, .ui-sm-search
 ) {
   border-color: transparent !important;
-  border-radius: calc(var(--radius) + 2px) !important;
+  border-radius: var(--radius) !important;
   box-shadow: inset 0 0 0 2px var(--border-default), inset 0 3px 0 0 var(--isl-dip) !important;
   transition: box-shadow 0.18s var(--isl-ease);
 }
@@ -478,7 +1891,7 @@
   .mx-iconbtn, .ks-workspace-icon-btn, .kp-tool, .ui-as-tool, .ctl-action, .k-art__more-btn,
   .mk4-rail-toggle, .kp-head__toggle, .ks-title-more, .k-ov-topbar__btn
 ) {
-  border-radius: calc(var(--radius) + 0.5px) !important;
+  border-radius: var(--radius) !important;
   transition: transform 0.2s var(--isl-spring), background-color 0.15s;
 }
 :root:root :is(
@@ -518,7 +1931,7 @@
   .ks-genui-callout, .ks-limit-notice, .ks-recovered-notice, .mx-conn-device__well, .mx-errbox, .mx-publish-callout,
   .mx-quiet-banner, .mx-theme-home__banner
 ) {
-  border-radius: 16px !important;
+  border-radius: var(--radius-card) !important;
   font-weight: 600;
   box-shadow: inset 5px 0 0 0 color-mix(in srgb, currentColor 40%, transparent);
 }
@@ -562,7 +1975,7 @@
   .topo-badge, .topo-chip, .topo-pill, .ui-cmc__scope, .ui-mdpc__badge, .ui-mdpc__tag
 ) {
   border-color: transparent !important;
-  border-radius: 99px !important;
+  border-radius: var(--radius-pill) !important;
   font-weight: 700;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent);
 }
@@ -571,7 +1984,7 @@
   .k-ce-acts__kbd, .k-ov-kbd, .kettu-imp__search-kbd, .kl-kbd, .ks-dec__kbd, .ks-dec__key,
   .ui-as-menu__kbd, .ui-ccc__option-key, .ui-cmc__keys kbd
 ) {
-  border-radius: 8px !important;
+  border-radius: var(--radius-sm) !important;
   font-weight: 700;
   box-shadow: inset 0 0 0 1.5px var(--border-default), 0 1.5px 0 0 var(--isl-sand) !important;
 }
@@ -591,7 +2004,7 @@
   .mx-mi, .mx-opt, .mx-theme-include-row, .mx-tweak-row, .mx-tweak-shadow-row, .ui-as-menu__item,
   .ui-cmc__item, .ui-drpc__option, .ui-pmc__item, .ui-xcc__row
 ) {
-  border-radius: calc(var(--radius) + 1px) !important;
+  border-radius: var(--radius) !important;
 }
 :root:root :is(
   .fa-opt, .k-al-row, .k-ar-row, .k-bi-bot-row, .k-numfield-menu__item, .k-ov-bot-row,
@@ -629,14 +2042,14 @@
   .mx-tweak-seg, .ui-mdpc__segmented
 ) {
   border-color: transparent !important;
-  border-radius: 16px !important;
+  border-radius: var(--radius) !important;
   background-color: var(--tab-track-bg) !important;
   box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.16) !important;
 }
 :root:root :is(
   .kettu-ctx__plan-thumb, .mx-seg__pill, .ui-mdpc__thumb, [data-slot='segmented-thumb']
 ) {
-  border-radius: calc(var(--radius) + 1px) !important;
+  border-radius: var(--radius) !important;
   background-color: var(--bg-surface) !important;
   box-shadow: inset 0 0 0 2px var(--primary-from) !important;
 }
@@ -646,14 +2059,14 @@
   .k-u-import__bar, .k-u-qbar, .kb-meter, .kettu-ctx__bar, .ks-genui-progress__track, .ks-storage-track,
   .mx-conn-device__bar, .mx-ctxbar, .pf-meter
 ) {
-  border-radius: 99px !important;
+  border-radius: var(--radius-pill) !important;
   box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.28);
 }
 :root:root :is(
   .k-beta-fill, .k-mig-progress-fill, .k-ov-mini-bar__fill, .k-pub-storage__fill, .kb-meter__fill, .kettu-assign-mode-panel__fill,
   .kettu-imp__progress-fill, .kettu-limit__fill, .ks-genui-progress__fill, .ks-storage-fill, .mx-conn-device__fill, [data-slot='progress-indicator']
 ) {
-  border-radius: 99px !important;
+  border-radius: var(--radius-pill) !important;
   background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0 5px, transparent 5px 11px);
 }
 
@@ -663,7 +2076,7 @@
   border-radius: var(--radius-card) !important;
   box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
 }
-:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { border-radius: calc(var(--radius) + 1px) !important; font-weight: 600; }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { border-radius: var(--radius) !important; font-weight: 600; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] > svg { transform: rotate(-8deg) scale(1.12); }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) > svg { transition: transform 0.24s var(--isl-spring); }
 :root:root :is([data-slot='dropdown-menu-separator'], [data-slot='context-menu-separator'], [data-slot='combobox-separator'], .ui-as-menu__sep) {
@@ -673,37 +2086,37 @@
   background: var(--isl-squiggle) repeat-x center / 24px 8px !important;
 }
 :root:root [data-slot='select-trigger'],
-:root:root [data-slot='combobox-trigger'] { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
-:root:root [data-slot='input-group'] { border-radius: calc(var(--radius) + 2px); }
-:root:root [data-slot='combobox-chip'] { border-radius: 99px; font-weight: 700; }
-:root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) { border: 3px solid var(--isl-line); border-radius: 28px !important; }
+:root:root [data-slot='combobox-trigger'] { border-radius: var(--radius); font-weight: 600; }
+:root:root [data-slot='input-group'] { border-radius: var(--radius); }
+:root:root [data-slot='combobox-chip'] { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
 :root:root :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) { font-weight: 800; }
 :root:root [data-slot='alert-dialog-media'] { border-radius: 50% 50% 50% 14px; }
 :root:root [data-slot='alert'] { border-width: 2px; border-radius: var(--radius-card); }
-:root:root [data-slot='tooltip-content'] { border-radius: calc(var(--radius) + 2px); font-weight: 700; }
-:root:root [data-slot='toggle-group'] { border-radius: 16px; background-color: var(--tab-track-bg); box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.16); }
-:root:root [data-slot='toggle-group-item'] { border-radius: calc(var(--radius) + 1px); font-weight: 600; }
+:root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: 700; }
+:root:root [data-slot='toggle-group'] { border-radius: var(--radius-card); background-color: var(--tab-track-bg); box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.16); }
+:root:root [data-slot='toggle-group-item'] { border-radius: var(--radius); font-weight: 600; }
 :root:root [data-slot='checkbox'] { transition: transform 0.2s var(--isl-spring); }
 :root:root [data-slot='checkbox'][data-checked] { border-color: #5a9e1e; background: #6fba2c; color: #fffdf4; transform: scale(1.06); }
 :root:root [data-slot='radio-group-item'][data-checked] { border-color: var(--control-on); }
 :root:root [data-slot='radio-group-tile'] { border-width: 2px; border-radius: var(--radius-card); }
 :root:root [data-slot='radio-group-tile'][data-checked] { border-color: var(--primary-from); box-shadow: 0 3px 0 0 var(--isl-sand); }
-:root:root :is(.k-radio__mark, .fa-opt__radio, .k-arts__chk, .k-art__chk) { border-width: 2px; border-radius: 8px; }
-:root:root [data-slot='progress-track'] { border-radius: 99px; box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.28); }
+:root:root :is(.k-radio__mark, .fa-opt__radio, .k-arts__chk, .k-art__chk) { border-width: 2px; border-radius: var(--radius-sm); }
+:root:root [data-slot='progress-track'] { border-radius: var(--radius-pill); box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.28); }
 :root:root .ui-buttonc[data-variant='primary'] { background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 800; box-shadow: 0 3px 0 0 var(--isl-edge) !important; }
 :root:root .ui-buttonc[data-variant='primary']:hover:not(:disabled) { background: var(--primary-hover-from) !important; box-shadow: 0 4px 0 0 var(--isl-edge) !important; }
 :root:root .ui-buttonc[data-variant='primary']:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--isl-edge) !important; }
-:root:root .ui-sg-danger { border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--danger) 26%, transparent); }
+:root:root .ui-sg-danger { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--danger) 26%, transparent); }
 
 /* ===== 22. 侧边栏细节 ===== */
-:root:root .ui-as-search { border-radius: calc(var(--radius) + 2px); }
-:root:root .kettu-glide-fill { border-radius: calc(var(--radius) + 2px); }
+:root:root .ui-as-search { border-radius: var(--radius); }
+:root:root .kettu-glide-fill { border-radius: var(--radius); }
 :root:root .kettu-project-folder { transition: transform 0.24s var(--isl-spring); }
 :root:root .ui-as-chat-folder:hover > .kettu-project-folder { transform: translateY(-1px) rotate(-6deg); }
 :root:root .kettu-draft-tag { background: #f7cd67; color: #4a3203; box-shadow: none; }
 :root:root :is(.kettu-overview-badge__pill, .kettu-ab-badge) { font-weight: 800; box-shadow: 0 0 0 2px var(--bg-sidebar); }
 :root:root .kettu-ab-view__head { font-weight: 800; }
-:root:root .kettu-host-bar { border-radius: calc(var(--radius) + 2px); font-weight: 700; }
+:root:root .kettu-host-bar { border-radius: var(--radius); font-weight: 700; }
 :root:root .kettu-plan-ring__button { transition: transform 0.3s var(--isl-spring); }
 :root:root .kettu-plan-ring__button:hover { transform: rotate(18deg) scale(1.08); }
 
@@ -735,11 +2148,11 @@
 :root:root .ui-tcc-group__head { padding-inline: 8px; }
 :root:root .ui-tcc-group__head:hover { background: var(--bg-hover); }
 :root:root .ui-tcc-group__title { font-weight: 600; }
-:root:root .ui-tcc-group__list { border-radius: 16px; }
+:root:root .ui-tcc-group__list { border-radius: var(--radius-card); }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon { animation: isl-bob 1.8s ease-in-out infinite; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(2) { animation-delay: 0.2s; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(3) { animation-delay: 0.4s; }
-:root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: 99px; background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: 700; min-height: 30px; box-sizing: border-box; }
+:root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: var(--radius-pill); background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: 700; min-height: 30px; box-sizing: border-box; }
 :root:root .ks-jump { border-radius: 50% !important; background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--isl-line), 0 3px 0 0 var(--isl-sand) !important; }
 :root:root .ks-title { font-weight: 800; }
 :root:root .ks-reply-pill { transition: transform 0.18s var(--isl-ease); }
@@ -768,25 +2181,25 @@
 @keyframes isl-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 
 /* ===== 24. 搜索面板 ===== */
-:root:root .ui-cmc__card { border-width: 3px !important; border-radius: 28px !important; }
-:root:root .ui-cmc__pill { border-radius: calc(var(--radius) + 2px); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 50%, transparent); }
+:root:root .ui-cmc__card { border-width: 2px !important; border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
+:root:root .ui-cmc__pill { border-radius: var(--radius); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 50%, transparent); }
 :root:root .ui-cmc__name { font-weight: 600; }
 :root:root .ui-cmc__label { font-weight: 800; }
 :root:root .ui-cmc__scope { box-shadow: none; }
 :root:root .ui-cmc__scope:is([aria-selected='true'], [aria-checked='true'], [aria-pressed='true'], [data-active]) { background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--primary-from); }
 
 /* ===== 25. 右侧面板：文件、Git、终端、网页 ===== */
-:root:root .kp-stab { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
-:root:root .kp-ftab { border-radius: calc(var(--radius) + 0.5px); font-weight: 600; }
+:root:root .kp-stab { border-radius: var(--radius); font-weight: 600; }
+:root:root .kp-ftab { border-radius: var(--radius); font-weight: 600; }
 :root:root .kp-ftab:is([aria-selected='true'], [data-active='true']) { background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--primary-from); }
-:root:root .kp-addr { border-radius: 99px; box-shadow: inset 0 0 0 2px var(--border-default), inset 0 3px 0 0 var(--isl-dip) !important; }
+:root:root .kp-addr { border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--border-default), inset 0 3px 0 0 var(--isl-dip) !important; }
 :root:root .kp-addr:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important; }
-:root:root .kp-node { border-radius: calc(var(--radius) + 0.5px); font-weight: 600; }
+:root:root .kp-node { border-radius: var(--radius); font-weight: 600; }
 :root:root .kp-node > svg, :root:root .kp-node > img { transition: transform 0.22s var(--isl-spring); }
 :root:root .kp-node:hover > svg, :root:root .kp-node:hover > img { transform: scale(1.14) rotate(-5deg); }
-:root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 3px solid var(--isl-line); border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: inset 0 3px 0 0 var(--isl-dip); box-sizing: border-box; }
+:root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 2px solid var(--isl-line); border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: inset 0 3px 0 0 var(--isl-dip); box-sizing: border-box; }
 :root:root [data-kettu-region='bottom-dock'] { border-radius: var(--radius-card); }
-:root:root [data-kettu-slot='diff-view'] { border-radius: 16px; }
+:root:root [data-kettu-slot='diff-view'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='git-change-row'] { font-weight: 600; }
 
 /* ===== 26. 总览、用量、产物、定时任务、市场 ===== */
@@ -795,7 +2208,7 @@
 :root:root .k-ov-pulse-card__val { font-weight: 900; }
 :root:root .k-ov-live-row { font-weight: 600; }
 :root:root .k-u-tile { border-radius: var(--radius-card); }
-:root:root .k-u-cal { border-radius: calc(var(--radius) + 0.5px); }
+:root:root .k-u-cal { border-radius: var(--radius); }
 /* 产物卡片自带外框，插槽外层不再画第二层 */
 :root:root [data-kettu-slot='artifact-card']:has(> .k-art__open, > .k-art__panel, .k-art__panel) { box-shadow: none !important; }
 :root:root .k-art,
@@ -803,7 +2216,7 @@
 :root:root .k-art__open { border: 2px solid var(--border-default) !important; box-shadow: 0 4px 0 0 var(--isl-sand) !important; }
 :root:root .k-art:hover .k-art__open { border-color: var(--primary-from) !important; box-shadow: 0 6px 0 0 var(--isl-sand) !important; }
 :root:root .k-th { --t: var(--primary-from) !important; --sketch-on-accent: var(--primary-foreground) !important; }
-:root:root .k-art__panel { border-radius: 16px !important; }
+:root:root .k-art__panel { border-radius: var(--radius-card) !important; }
 :root:root .k-art__name { font-weight: 800; }
 :root:root .k-weekdots { animation: isl-sway 5s ease-in-out infinite; }
 :root:root .mk4-rail { background: var(--bg-sidebar); }
@@ -811,7 +2224,7 @@
 :root:root .mk4-railbtn:hover { transform: scale(1.08); }
 :root:root .mx-card { border-radius: var(--radius-card); transition: background-color 0.15s; }
 :root:root .mx-theme-card__stage { border-radius: var(--radius-card); }
-:root:root .mx-pager__btn--nav { border-radius: calc(var(--radius) + 2px) !important; }
+:root:root .mx-pager__btn--nav { border-radius: var(--radius) !important; }
 :root:root .kbg-access { border-radius: var(--radius-card); }
 :root:root :is(.k-avatar, [data-kettu-slot='avatar']) { transition: transform 0.28s var(--isl-spring); }
 :root:root :is(.k-avatar, [data-kettu-slot='avatar']):hover { transform: rotate(-5deg) scale(1.05); }
@@ -819,8 +2232,8 @@
 /* ===== 27. 提示条 ===== */
 :root:root .ui-ts__card { border: 2px solid color-mix(in srgb, var(--toast-foreground) 22%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 4px 0 0 rgba(40, 26, 12, 0.4), 0 14px 28px -10px rgba(40, 26, 12, 0.4) !important; }
 :root:root .ui-ts__title { font-weight: 800; }
-:root:root .ui-ts__action { border-radius: 99px; font-weight: 800; }
-:root:root .ui-ts__timer { border-radius: 99px; }
+:root:root .ui-ts__action { border-radius: var(--radius-pill); font-weight: 800; }
+:root:root .ui-ts__timer { border-radius: var(--radius-pill); }
 
 /* ===== 28. 空状态：换成手绘小景 ===== */
 :root:root :is(.k-ov-empty-center__icon, .kp-empty__icon, .k-bi-empty__icon, .k-ar-empty__ico, .mx-iempty__ic, .mk4-updates-empty__ic, .k-rd-hub__empty-icon, .k-rd-empty__icon, .k-pub-empty__mark, .kl-empty-icon, .k-u-qempty__ic) {
@@ -853,7 +2266,7 @@
 
 /* ===== 29. 加载 ===== */
 :root:root [data-kettu-slot='skeleton'],
-:root:root :is(.k-mkt-skeleton__tile, .k-mkt-skeleton__line, .k-mkt-skeleton__title, .kettu-search-skeleton__row, .k-pub-skeleton__card) { border-radius: calc(var(--radius) + 2px); background-image: var(--isl-squiggle); background-size: 24px 8px; background-repeat: repeat-x; background-position: left center; }
+:root:root :is(.k-mkt-skeleton__tile, .k-mkt-skeleton__line, .k-mkt-skeleton__title, .kettu-search-skeleton__row, .k-pub-skeleton__card) { border-radius: var(--radius); background-image: var(--isl-squiggle); background-size: 24px 8px; background-repeat: repeat-x; background-position: left center; }
 
 /* ===== 31. 小零件 ===== */
 /* 文字链接：波浪一样的粗下划线 */
@@ -870,7 +2283,7 @@
 :root:root :is(.ui-as-menu__heading, .kettu-plan-pop__head, .kettu-pickup__label, .kettu-sd__label, .ui-ss-head, .kettu-settings__head, .k-ov-drawer__head, .kr-section > header, .k-ov-history-day, .mx-sechead__end) { font-weight: 800; }
 :root:root :is(.k-ov-q-row__title, .kettu-pickup__title, .mx-drow__name, .mk4-r__n, .kp-node__name, .kettu-host-bar__name, .kettu-theme-row__label, .ui-drpc__trigger, .kettu-host-menu__name) { font-weight: 700; }
 
-:root:root .k-rex__badges .ui-ss-badge { border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
+:root:root .k-rex__badges .ui-ss-badge { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
 
 /* ===== 32. 主机、账号与额度 ===== */
 /* 电脑切换栏：和账号栏一样是块实底木牌 */
@@ -880,10 +2293,10 @@
 :root:root .kettu-host-bar__chev { transition: transform 0.24s var(--isl-spring); }
 :root:root .kettu-host-bar:hover .kettu-host-bar__chev { transform: translateY(2px); }
 :root:root .kettu-plan-group { border-radius: var(--radius-card); }
-:root:root .kettu-wave { border-radius: calc(var(--radius) + 2px); }
+:root:root .kettu-wave { border-radius: var(--radius); }
 :root:root .kettu-wave__glint { opacity: 0.75; }
-:root:root .kettu-limit { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
-:root:root :is(.kettu-ab-avatar, .kettu-ab-avatar-img, .ui-pmc__avatar) { border-radius: 42% 58% 55% 45%; }
+:root:root .kettu-limit { border-radius: var(--radius); font-weight: 600; }
+:root:root :is(.kettu-ab-avatar, .kettu-ab-avatar-img, .ui-pmc__avatar) { border-radius: 42%; }
 :root:root .kettu-pickup__row { transition: background-color 0.15s, transform 0.18s var(--isl-ease); }
 :root:root .kettu-pickup__row:hover { transform: translateX(3px); }
 
@@ -898,85 +2311,85 @@
 :root:root .ui-mdpc__toggle-icon { transition: transform 0.26s var(--isl-spring); }
 :root:root .ui-mdpc__toggle:hover .ui-mdpc__toggle-icon { transform: rotate(-12deg) scale(1.15); }
 :root:root .ui-mdpc__toggle-label { font-weight: 700; }
-:root:root .ui-mdpc__seg-btn { border-radius: calc(var(--radius) + 0.5px); font-weight: 700; }
-:root:root .ui-mdpc__fly-row { border-radius: calc(var(--radius) + 0.5px); }
+:root:root .ui-mdpc__seg-btn { border-radius: var(--radius); font-weight: 700; }
+:root:root .ui-mdpc__fly-row { border-radius: var(--radius); }
 :root:root .ui-mdpc__search { border-bottom-color: transparent; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
-:root:root .kettu-agent-picker__agent { border-radius: calc(var(--radius) + 2px); transition: transform 0.2s var(--isl-spring); }
+:root:root .kettu-agent-picker__agent { border-radius: var(--radius); transition: transform 0.2s var(--isl-spring); }
 :root:root .kettu-agent-picker__agent:hover { transform: scale(1.08); }
-:root:root .kettu-agent-picker__rail-sel { border-radius: calc(var(--radius) + 2px); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent); }
-:root:root .kettu-agent-picker__rail-hover { border-radius: calc(var(--radius) + 2px); }
-:root:root .kettu-agent-picker__rail-bar { width: 5px; border-radius: 99px; }
-:root:root .kettu-agent-picker__rtip { border-radius: calc(var(--radius) + 2px); font-weight: 700; }
+:root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent); }
+:root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
+:root:root .kettu-agent-picker__rail-bar { width: 5px; border-radius: var(--radius-pill); }
+:root:root .kettu-agent-picker__rtip { border-radius: var(--radius); font-weight: 700; }
 :root:root :is(.k-ef-classic__track, .k-ef-morph__capsule) { box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.2); }
 :root:root :is(.k-ef-classic__thumb, .k-ef-morph__thumb) { box-shadow: 0 0 0 2px var(--primary-from), 0 3px 0 1px var(--isl-sand); }
 :root:root .k-ef-set__card { transition: transform 0.2s var(--isl-ease); }
 :root:root .k-ef-set__card:hover { transform: translateY(-2px); }
 :root:root .kettu-ctx__tier { font-weight: 700; }
-:root:root .kettu-ctx__plan-view { border-radius: 16px; }
+:root:root .kettu-ctx__plan-view { border-radius: var(--radius-card); }
 
 /* ===== 34. 设置里的专用控件 ===== */
-:root:root :is(.k-select, .k-perm-select, .k-plug-select, .k-sound-select, .k-workflow-pick--button) { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
+:root:root :is(.k-select, .k-perm-select, .k-plug-select, .k-sound-select, .k-workflow-pick--button) { border-radius: var(--radius); font-weight: 600; }
 :root:root .k-hit { border-radius: var(--radius-card); }
 :root:root .k-row:hover > .ui-sg-row > .ui-sg-label { color: var(--text-primary); }
 :root:root .k-end .k-chevron { transition: transform 0.2s var(--isl-spring); }
 :root:root .k-row:hover .k-end .k-chevron { transform: translateX(3px); }
 :root:root .kettu-theme-row { border-radius: var(--radius-card); }
-:root:root .k-numfield__open { border-radius: 0 14px 14px 0; }
-:root:root .k-numfield-menu__range { border-radius: 99px; }
+:root:root .k-numfield__open { border-radius: 0 var(--radius) var(--radius) 0; }
+:root:root .k-numfield-menu__range { border-radius: var(--radius-pill); }
 :root:root .k-relay-node { border-radius: var(--radius-card); }
-:root:root .k-native-tile, :root:root .k-mkt-kettu-tile { border-radius: 30% !important; }
-:root:root .k-mem__field { border-radius: calc(var(--radius) + 2px); }
+:root:root .k-native-tile, :root:root .k-mkt-kettu-tile { border-radius: 42% !important; }
+:root:root .k-mem__field { border-radius: var(--radius); }
 :root:root .k-mem__savebar { border: 2px solid var(--isl-line); border-radius: var(--radius-card); box-shadow: 0 4px 0 0 var(--isl-sand); }
-:root:root .k-vt-color { border-radius: calc(var(--radius) + 0.5px); }
-:root:root .kettu-sd { border-radius: 28px; }
+:root:root .k-vt-color { border-radius: var(--radius); }
+:root:root .kettu-sd { border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root .kettu-sd__foot { border-top-color: transparent; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
 :root:root .kettu-settings-scrim { background: color-mix(in srgb, var(--scrim) 92%, var(--primary-from)); }
 
 /* ===== 35. 文件、评审与请求面板 ===== */
 :root:root .kp-node__chev { transition: transform 0.2s var(--isl-spring); }
-:root:root .kp-node__reviews { border-radius: 99px; font-weight: 700; }
+:root:root .kp-node__reviews { border-radius: var(--radius-pill); font-weight: 700; }
 :root:root .kp-tsearch__icon { color: var(--control-on); }
 :root:root .kp-rail--drawer { border-radius: var(--radius-card) 0 0 20px; }
-:root:root .kp-find__mode { border-radius: 10px; font-weight: 700; }
+:root:root .kp-find__mode { border-radius: var(--radius); font-weight: 700; }
 :root:root .kr-section { border-radius: var(--radius-card); }
-:root:root .kr-bar { border-radius: 99px; }
-:root:root .kr-raw { border: 2px solid var(--border-default); border-radius: calc(var(--radius) + 2px); }
+:root:root .kr-bar { border-radius: var(--radius-pill); }
+:root:root .kr-raw { border: 2px solid var(--border-default); border-radius: var(--radius); }
 :root:root .k-ov-drawer__viewer { border-radius: var(--radius-card); }
-:root:root .k-ov-drawer__tab { border-radius: calc(var(--radius) + 1px); font-weight: 700; }
+:root:root .k-ov-drawer__tab { border-radius: var(--radius); font-weight: 700; }
 :root:root .k-ov-drawer__tab:is([aria-selected='true'], [data-active='true']) { box-shadow: inset 0 0 0 2px var(--primary-from); }
-:root:root .k-ov-callout-danger { border-radius: 16px; box-shadow: inset 5px 0 0 0 var(--danger); }
-:root:root .k-ov-cmd { border-radius: calc(var(--radius) + 0.5px); box-shadow: inset 0 0 0 1.5px var(--border-default); }
-:root:root .k-ov-plan-diff, :root:root .k-ov-diff-file { border-radius: calc(var(--radius) + 2px); }
+:root:root .k-ov-callout-danger { border-radius: var(--radius-card); box-shadow: inset 5px 0 0 0 var(--danger); }
+:root:root .k-ov-cmd { border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border-default); }
+:root:root .k-ov-plan-diff, :root:root .k-ov-diff-file { border-radius: var(--radius); }
 :root:root .k-ov-variant { border-radius: var(--radius-card); transition: transform 0.2s var(--isl-ease); }
 :root:root .k-ov-variant:hover { transform: translateY(-3px); }
-:root:root .k-ov-q-row__check { border-width: 2px; border-radius: 7px; }
+:root:root .k-ov-q-row__check { border-width: 2px; border-radius: var(--radius-sm); }
 
 /* ===== 36. 会话里的其余零件 ===== */
-:root:root .ks-crumb { border-radius: calc(var(--radius) + 0.5px); font-weight: 600; }
-:root:root .ks-answer { border-radius: 16px; }
-:root:root .ks-bot-access__levelbtn { border-radius: calc(var(--radius) + 1px); font-weight: 700; }
-:root:root :is(.block-frame-header) { border-radius: calc(var(--radius) + 2px) 14px 0 0; background: var(--code-block-header-bg); font-weight: 700; }
-:root:root .block-frame-more { border-radius: 99px; font-weight: 700; }
+:root:root .ks-crumb { border-radius: var(--radius); font-weight: 600; }
+:root:root .ks-answer { border-radius: var(--radius-card); }
+:root:root .ks-bot-access__levelbtn { border-radius: var(--radius); font-weight: 700; }
+:root:root :is(.block-frame-header) { border-radius: var(--radius) var(--radius-card) 0 0; background: var(--code-block-header-bg); font-weight: 700; }
+:root:root .block-frame-more { border-radius: var(--radius-pill); font-weight: 700; }
 :root:root [data-slot='message-scroller-button'] { border-radius: 50%; }
 :root:root :is(.kc-box__send, .kbw-bar-btn) { border-radius: 50%; }
-:root:root .kc-fail { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
-:root:root .ui-prc__scopes { border-radius: calc(var(--radius) + 2px); }
-:root:root .ui-drpc__trigger { border-radius: calc(var(--radius) + 2px); }
+:root:root .kc-fail { border-radius: var(--radius); font-weight: 600; }
+:root:root .ui-prc__scopes { border-radius: var(--radius); }
+:root:root .ui-drpc__trigger { border-radius: var(--radius); }
 :root:root .ui-drpc__panel { border-radius: var(--radius-card); }
 
 /* ===== 37. 市场详情与主题商店 ===== */
 :root:root :is(.mx-theme-card, .mx-drow, .mk4-tc, .mk4-fc) { border-radius: var(--radius-card); transition: transform 0.22s var(--isl-ease), background-color 0.15s; }
 :root:root :is(.mx-theme-card, .mk4-tc, .mk4-fc):hover { transform: translateY(-3px); }
-:root:root :is(.mk4-fc__tile, .k-mkt-tile, .mx-theme-tile, .mk4-rail__ic) { border-radius: 28% !important; }
+:root:root :is(.mk4-fc__tile, .k-mkt-tile, .mx-theme-tile, .mk4-rail__ic) { border-radius: 42% !important; }
 :root:root .k-mkt-tile__logo { transition: transform 0.26s var(--isl-spring); }
 :root:root .k-mkt-tile:hover .k-mkt-tile__logo { transform: rotate(-6deg) scale(1.08); }
-:root:root .mk4-rail__add { border-radius: calc(var(--radius) + 2px); }
-:root:root .mk4-offline-bar { border-radius: 16px; font-weight: 700; }
+:root:root .mk4-rail__add { border-radius: var(--radius); }
+:root:root .mk4-offline-bar { border-radius: var(--radius-card); font-weight: 700; }
 :root:root .mk4-grp { border-top-color: transparent; }
-:root:root .mx-bi-drop, :root:root .mx-drop { border-width: 2.5px; border-style: dashed; border-color: var(--isl-line); border-radius: var(--radius-card); }
+:root:root .mx-bi-drop, :root:root .mx-drop { border-width: 2px; border-style: dashed; border-color: var(--isl-line); border-radius: var(--radius-card); }
 :root:root .k-arts__bin { border-radius: var(--radius-card); }
-:root:root .k-arts__bulk-bar { border: 2px solid var(--isl-line); border-radius: 99px; box-shadow: 0 4px 0 0 var(--isl-sand); }
-:root:root .k-u-qpick { border-radius: calc(var(--radius) + 2px); font-weight: 600; }
+:root:root .k-arts__bulk-bar { border: 2px solid var(--isl-line); border-radius: var(--radius-pill); box-shadow: 0 4px 0 0 var(--isl-sand); }
+:root:root .k-u-qpick { border-radius: var(--radius); font-weight: 600; }
 :root:root .k-u__sync { font-weight: 600; }
 
 /* ===== 30. 尊重「减弱动态效果」 ===== */
@@ -986,101 +2399,6 @@
 }
 :root:root[data-reduce-motion='always'] :is(.ui-ccc, .ui-tcc__icon, .k-weekdots, .kettu-ab-btn, .mk4-railbtn, .ks-reply-pill),
 :root:root[data-reduce-motion='always'] .ui-ccc::before { animation: none !important; transition: none !important; }
-
-/* ===== 31. 活动栏：小岛手机的应用磁贴 =====
- * 彩色圆角磁贴 + 奶白实心图形，不描边。只改活动栏，别处共用的小图标不受影响。
- * 没有配图的按钮（账号、额度环等）保持 Kettu 原样。
- */
-:root:root .kettu-ab-btn[data-ab-item='newSession'] { --isl-app: #2F9A76; --isl-app-art: url('assets/icons/rail/new-session.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='sessions'] { --isl-app: #1E93A0; --isl-app-art: url('assets/icons/rail/sessions.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='overview'] { --isl-app: #B5782A; --isl-app-art: url('assets/icons/rail/overview.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='artifacts'] { --isl-app: #CC6489; --isl-app-art: url('assets/icons/rail/artifacts.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='routines'] { --isl-app: #D2653F; --isl-app-art: url('assets/icons/rail/routines.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='marketplace'] { --isl-app: #4C8FCB; --isl-app-art: url('assets/icons/rail/marketplace.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='usage'] { --isl-app: #8A76C6; --isl-app-art: url('assets/icons/rail/usage.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='remoteDesktop'] { --isl-app: #3F8F58; --isl-app-art: url('assets/icons/rail/remote-desktop.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='more'] { --isl-app: #937A5C; --isl-app-art: url('assets/icons/rail/more.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='remoteAccess'] { --isl-app: #3E86A8; --isl-app-art: url('assets/icons/rail/remote-access.svg'); }
-:root:root .kettu-ab-btn[data-ab-item='settings'] { --isl-app: #7D8480; --isl-app-art: url('assets/icons/rail/settings.svg'); }
-:root:root .kettu-ab-btn { border-radius: calc(var(--radius) + 2px); }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) { background: transparent; box-shadow: none; }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > svg { opacity: 0; }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: var(--radius);
-  background: var(--isl-app-art) center / 27px 27px no-repeat var(--isl-app);
-  transition: transform 0.22s var(--isl-spring), box-shadow 0.15s var(--isl-ease);
-}
-:root:root[data-theme='dark'] .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { filter: brightness(0.9); }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):hover::before { transform: scale(1.08) rotate(-3deg); }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):active::before { transform: scale(0.94); }
-/* 当前页：磁贴外留一圈底色，再套主题色圆环 */
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):is([aria-current='page'], [data-open])::before { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--focus); }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']):focus-visible::before { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--text-primary); }
-/* 角标挪到磁贴右上角外侧，不压图形；运行中标记始终垫底色 */
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-badge { top: -3px; right: -4px; }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-dot { top: 0; right: 0; }
-:root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings']) > .kettu-ab-run { top: -3px; right: -4px; border-radius: 50%; background: var(--bg-sidebar); }
-:root:root :is(.kettu-ab-bar__top, .kettu-ab-pages) { gap: 7px; }
-:root:root .kettu-ab-sep { width: 24px; height: 8px; margin: 2px 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
-@media (prefers-reduced-motion: reduce) {
-  :root:root .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { transform: none !important; transition: none !important; }
-}
-:root:root[data-reduce-motion='always'] .kettu-ab-btn:is([data-ab-item='newSession'], [data-ab-item='sessions'], [data-ab-item='overview'], [data-ab-item='artifacts'], [data-ab-item='routines'], [data-ab-item='marketplace'], [data-ab-item='usage'], [data-ab-item='remoteDesktop'], [data-ab-item='more'], [data-ab-item='remoteAccess'], [data-ab-item='settings'])::before { transform: none !important; transition: none !important; }
-
-/* ===== 32. 项目文件夹与输入框状态条：实心小图标，不描边 ===== */
-:root:root {
-  --isl-i-folder: url('assets/icons/flat/folder-light.svg');
-  --isl-i-folder-repo: url('assets/icons/flat/folder-repo-light.svg');
-  --isl-i-branch: url('assets/icons/flat/branch-light.svg');
-  --isl-i-speed: url('assets/icons/flat/speed-light.svg');
-  --isl-i-timer: url('assets/icons/flat/timer-light.svg');
-}
-:root:root[data-theme='dark'] {
-  --isl-i-folder: url('assets/icons/flat/folder-dark.svg');
-  --isl-i-folder-repo: url('assets/icons/flat/folder-repo-dark.svg');
-  --isl-i-branch: url('assets/icons/flat/branch-dark.svg');
-  --isl-i-speed: url('assets/icons/flat/speed-dark.svg');
-  --isl-i-timer: url('assets/icons/flat/timer-dark.svg');
-}
-/* 文件夹：普通项目贴标签，git 项目长一棵小苗 */
-:root:root svg[data-project-folder] { background: var(--isl-i-folder) center / contain no-repeat; }
-:root:root svg[data-project-folder][data-repo] { background-image: var(--isl-i-folder-repo); }
-:root:root svg[data-project-folder] > * { display: none; }
-/* 状态条：分支、速度、缓存计时 */
-:root:root :is(.ui-as-tray-link:has(> .kettu-branch__name), .kettu-tray-link--branch) > svg[data-kettu-theme-icon]:first-child { background: var(--isl-i-branch) center / contain no-repeat; }
-:root:root .kettu-tray-link--speed svg[data-kettu-theme-icon].kettu-tray-speed__icon { background: var(--isl-i-speed) center / contain no-repeat; }
-:root:root .kettu-tray-link--cache .kettu-tray-cache__ttl > svg[data-kettu-theme-icon]:first-child { background: var(--isl-i-timer) center / contain no-repeat; }
-:root:root :is(.ui-as-tray-link:has(> .kettu-branch__name) > svg[data-kettu-theme-icon]:first-child, .kettu-tray-link--branch > svg[data-kettu-theme-icon]:first-child, .kettu-tray-speed__icon[data-kettu-theme-icon], .kettu-tray-link--cache .kettu-tray-cache__ttl > svg[data-kettu-theme-icon]:first-child) > image { display: none; }
-/* 额度条和上下文环：平时用绿色，告警色仍由 Kettu 决定 */
-:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--success); }
-:root:root .kettu-tray-quota__bar { width: 24px; height: 6px; }
-
-/* ===== 33. 智能体选择栏：圆形底牌 + 圆环 ===== */
-:root:root .kettu-agent-picker__agent[data-agent]::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--isl-ink) 10%, transparent);
-}
-:root:root .kettu-agent-picker__agent[data-agent] > :first-child { position: relative; }
-:root:root .kettu-agent-picker__agent[aria-disabled='true']::before { opacity: 0.5; }
-/* 角色入口是 Kettu 自己的图标，做成和活动栏一致的磁贴 */
-:root:root .kettu-agent-picker__agent[data-slot-id]:not([data-agent]) > svg[data-kettu-theme-icon]:first-child {
-  width: 28px;
-  height: 28px;
-  border-radius: 10px;
-  background: url('assets/icons/rail/role.svg') center / 24px 24px no-repeat #b5782a;
-}
-:root:root .kettu-agent-picker__agent[data-slot-id]:not([data-agent]) > svg[data-kettu-theme-icon]:first-child > image { display: none; }
-:root:root .kettu-agent-picker__rail-sel { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 2.5px var(--focus); }
-:root:root .kettu-agent-picker__rail-hover { border-radius: 50%; }
-:root:root .kettu-agent-picker__agents:has([data-slot-id][aria-selected='true']:not([data-agent])) > .kettu-agent-picker__rail-sel { border-radius: 14px; }
-:root:root .kettu-agent-picker__rail-bar { display: none; }
-:root:root .kettu-agent-picker__alert { top: 3px; right: 3px; width: 8px; height: 8px; }
 
 /* ===== 34. 黄色选项气泡：淡黄底，选中项划荧光笔、左边冒出小三角 ===== */
 :root:root {
@@ -1094,7 +2412,7 @@
   --isl-menu-mark: #5f4815;
   --isl-menu-tip: #f7cd67;
 }
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: calc(var(--radius-card) + 2px) !important; }
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { position: relative; isolation: isolate; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; font-weight: 700; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
@@ -1102,7 +2420,7 @@
   position: absolute;
   z-index: -1;
   inset: 46% 8px 5px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: var(--isl-menu-mark);
 }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after {
@@ -1121,30 +2439,505 @@
 /* ===== 35. 弹窗与气泡：不规则的圆润轮廓 ===== */
 :root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-kettu-slot='dialog']) {
   border: 0;
-  border-radius: 38px 32px 40px 34px / 32px 38px 34px 40px !important;
+  border-radius: var(--isl-r-xl) !important; corner-shape: squircle;
   box-shadow: 0 0 0 2px var(--border-default), 0 20px 50px -12px rgba(61, 52, 40, 0.4) !important;
 }
 :root:root [data-kettu-slot='message-user-bubble'] {
-  border-radius: calc(var(--message-user-radius) + 6px) calc(var(--message-user-radius) + 2px) 7px calc(var(--message-user-radius) + 4px) / var(--message-user-radius) calc(var(--message-user-radius) + 5px) 7px calc(var(--message-user-radius) + 7px);
+  border-radius: var(--message-user-radius) var(--message-user-radius) var(--radius-xs) var(--message-user-radius);
 }
-
-/* ===== 36. 展开式侧栏：和活动栏同一套磁贴（按图标名认页面） ===== */
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='PencilEdit02Icon'] { --isl-app: #2F9A76; --isl-app-art: url('assets/icons/rail/new-session.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='KanbanIcon'] { --isl-app: #B5782A; --isl-app-art: url('assets/icons/rail/overview.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='StackStarIcon'] { --isl-app: #CC6489; --isl-app-art: url('assets/icons/rail/artifacts.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='TimeScheduleIcon'] { --isl-app: #D2653F; --isl-app-art: url('assets/icons/rail/routines.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='Store01Icon'] { --isl-app: #4C8FCB; --isl-app-art: url('assets/icons/rail/marketplace.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='PieChartIcon'] { --isl-app: #8A76C6; --isl-app-art: url('assets/icons/rail/usage.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg[data-kettu-theme-icon='ComputerIcon'] { --isl-app: #3F8F58; --isl-app-art: url('assets/icons/rail/remote-desktop.svg'); }
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) {
-  width: 24px;
-  height: 24px;
-  margin-inline: -4px;
-  border-radius: 8px;
-  background: var(--isl-app-art) center / 19px 19px no-repeat var(--isl-app);
-}
-:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) > image { display: none; }
-:root:root[data-theme='dark'] .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg:is([data-kettu-theme-icon='PencilEdit02Icon'], [data-kettu-theme-icon='KanbanIcon'], [data-kettu-theme-icon='StackStarIcon'], [data-kettu-theme-icon='TimeScheduleIcon'], [data-kettu-theme-icon='Store01Icon'], [data-kettu-theme-icon='PieChartIcon'], [data-kettu-theme-icon='ComputerIcon']) { filter: brightness(0.9); }
 
 @media (prefers-reduced-motion: reduce) { :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; } }
 :root:root[data-reduce-motion='always'] :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; }
+
+/* ===== 36. 图标尺寸：磁贴画在图标文件里，不再往外扩，外层怎么裁都不缺边 ===== */
+:root:root svg[data-kettu-theme-icon]:is([width='10'], [width='11'], [width='12'], [width='13'], [width='14'], [width='15'], [width='17'], [width='18'], .size-3, .size-3\.5, .size-3\.75, .size-4, .size-4\.5) { width: 16px; height: 16px; }
+:root:root svg[data-kettu-theme-icon]:is([width='19'], [width='20'], [width='21'], [width='22'], [width='23'], .size-5, .size-5\.5, .size-6) { width: 24px; height: 24px; }
+:root:root svg[data-project-folder]:is([width='16'], [width='17'], [width='18']) { width: 18px; height: 18px; }
+:root:root .kettu-ab-btn { border-radius: var(--radius); background: transparent; box-shadow: none; transition: none; }
+:root:root .kettu-ab-btn > svg:first-child:not(.size-5) { width: 32px; height: 32px; border-radius: 42%; transition: transform 0.22s var(--isl-spring), box-shadow 0.15s var(--isl-ease); }
+:root:root :is(.ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg, .kettu-settings__group .ui-as-side__item > svg) { width: 24px; height: 24px; margin-inline: -4px; border-radius: 42%; box-sizing: border-box; }
+/* 导航里的线条图标（更多、更新、分享等）没有自带底，补一块同样的磁贴 */
+:root:root .kettu-ab-btn > svg:first-child:not([data-kettu-theme-icon], .size-5) { box-sizing: border-box; padding: 6px; background: #d0b988; color: #4f3b2c; }
+:root:root :is(.ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg, .kettu-settings__group .ui-as-side__item > svg):not([data-kettu-theme-icon]) { padding: 4px; background: #d0b988; color: #4f3b2c !important; }
+/* 操作类线条图标统一粗细和圆头 */
+:root:root svg[viewBox='0 0 24 24'][fill='none'][color]:not([data-kettu-theme-icon]) > [stroke-width] { stroke-width: 2.2px; stroke-linecap: round; stroke-linejoin: round; }
+:root:root svg[viewBox='0 0 24 24'][fill='none'][color]:not([data-kettu-theme-icon]) > [stroke-width='2.5'] { stroke-width: 3.6px; }
+
+/* ===== 37. 活动栏 ===== */
+:root:root .kettu-ab-btn:hover > svg:first-child:not(.size-5) { transform: scale(1.08) rotate(-3deg); }
+:root:root .kettu-ab-btn:active > svg:first-child:not(.size-5) { transform: scale(0.94); }
+:root:root .kettu-ab-btn:is([aria-current='page'], [data-open]) > svg:first-child:not(.size-5) { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--focus); }
+:root:root .kettu-ab-btn:focus-visible { box-shadow: 0 0 0 2px var(--text-primary); }
+:root:root .kettu-ab-btn > .kettu-ab-badge { top: -3px; right: -4px; }
+:root:root .kettu-ab-btn > .kettu-ab-dot { top: 0; right: 0; }
+:root:root .kettu-ab-btn > .kettu-ab-run { top: -3px; right: -4px; border-radius: 50%; background: var(--bg-sidebar); }
+:root:root :is(.kettu-ab-bar__top, .kettu-ab-pages) { gap: 7px; }
+:root:root .kettu-ab-sep { width: 24px; height: 8px; margin: 2px 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
+/* 额度环：同样大小的磁贴，圈改深棕；快用完时磁贴变色 */
+:root:root .kettu-ab-ring::before { content: ''; position: absolute; inset: 2px; border-radius: 42%; background: #9bd19b; }
+:root:root .kettu-ab-ring:has(svg > g[class*='warn'])::before { background: #f3d272; }
+:root:root .kettu-ab-ring:has(svg > g[class*='bad'])::before { background: #f59d80; }
+:root:root .kettu-ab-ring > * { position: relative; color: #4f3b2c; }
+:root:root .kettu-ab-ring > svg > g { color: #4f3b2c; }
+:root:root .kettu-ab-ring > svg circle:first-child { stroke: rgba(79, 59, 44, 0.2); }
+:root:root .kettu-ab-avatar { background: #f0ac7e; color: #4f3b2c; font-weight: 800; }
+:root:root :is(.kettu-ab-avatar, .kettu-ab-avatar-img) { width: 32px; height: 32px; border-radius: 42%; }
+
+/* ===== 38. 项目文件夹：同一个图形开合变形，git 项目带种子和小苗 ===== */
+:root:root svg[data-project-folder] { overflow: visible; }
+:root:root svg[data-project-folder] > path { transform: scale(0.5); transform-origin: 0 0; transition: d 0.32s var(--isl-spring); }
+:root:root svg[data-project-folder] > path:nth-of-type(1) { d: path('M4 14C4 10.7 6.7 8 10 8L18.5 8C20.2 8 21.9 8.8 23.1 10.2L26 13.5L38 13.5C41.3 13.5 44 16.2 44 19.5L44 36C44 39 41.5 41.5 38 41.5L10 41.5C6.7 41.5 4 39 4 36Z'); fill: #D9962F; }
+:root:root svg[data-project-folder] > path:nth-of-type(2) { d: path('M3 23C3 20 5.5 17.5 8.5 17.5L39.5 17.5C42.5 17.5 45 20 45 23L45 34.5C45 38.4 41.9 41.5 38 41.5L10 41.5C6.1 41.5 3 38.4 3 34.5ZM15.7 26.5L32.3 26.5C34.1 26.5 35 27.7 35 29.2C35 30.8 34.1 32 32.3 32L15.7 32C13.9 32 13 30.8 13 29.2C13 27.7 13.9 26.5 15.7 26.5Z'); fill: #F5C451; fill-rule: evenodd; }
+:root:root svg[data-project-folder][data-repo] > path:nth-of-type(2) { d: path('M3 23C3 20 5.5 17.5 8.5 17.5L39.5 17.5C42.5 17.5 45 20 45 23L45 34.5C45 38.4 41.9 41.5 38 41.5L10 41.5C6.1 41.5 3 38.4 3 34.5Z'); }
+:root:root [aria-expanded='true'] > svg[data-project-folder] > path:nth-of-type(1) { d: path('M3 13C3 9.7 5.7 7 9 7L17.5 7C19.2 7 20.9 7.8 22.1 9.2L25 12.5L35 12.5C38.3 12.5 41 15.2 41 18.5L41 36C41 39 38.5 41.5 35 41.5L9 41.5C5.7 41.5 3 39 3 35.5Z'); }
+:root:root [aria-expanded='true'] > svg[data-project-folder] > path:nth-of-type(2) { d: path('M8.2 27C9.1 24.5 11.3 23 13.9 23L43 23C45.5 23 47.1 25.2 46.4 27.5L42.8 38.1C42.2 40.1 40.2 41.6 38 41.6L6.8 41.6C4.4 41.6 2.7 39.3 3.5 37ZM19.2 29.5L34.4 29.5C36.2 29.5 36.9 30.6 36.4 32C35.9 33.500 34.7 34.5 32.9 34.5L17.7 34.5C15.9 34.5 15.200 33.500 15.700 32C16.2 30.600 17.4 29.5 19.2 29.5Z'); }
+:root:root [aria-expanded='true'] > svg[data-project-folder][data-repo] > path:nth-of-type(2) { d: path('M8.2 27C9.1 24.5 11.3 23 13.9 23L43 23C45.5 23 47.1 25.2 46.4 27.5L42.8 38.1C42.2 40.1 40.2 41.6 38 41.6L6.8 41.6C4.4 41.6 2.7 39.3 3.5 37Z'); }
+:root:root svg[data-project-folder] > [data-project-folder-branch] { transform: none; }
+:root:root svg[data-project-folder] > [data-project-folder-branch] > * { display: none; }
+/* 收起时是一粒棕色种子，打开时小苗从前盖后面长出来 */
+:root:root svg[data-project-folder] > [data-project-folder-branch] > path:nth-of-type(2) {
+  display: inline;
+  d: path('M0 -7C3.2 -3.8 5.2 -1 5.2 1.8C5.2 4.8 2.9 6.8 0 6.8C-2.9 6.8 -5.2 4.8 -5.2 1.8C-5.2 -1 -3.2 -3.8 0 -7Z');
+  fill: #7a4a24;
+  stroke: none;
+  transform-origin: 0 0;
+  transform: translate(12px, 14.8px) rotate(24deg) scale(0.5);
+  transition: transform 0.24s var(--isl-spring) 0.12s;
+}
+:root:root [aria-expanded='true'] > svg[data-project-folder] > [data-project-folder-branch] > path:nth-of-type(2) { transform: translate(12px, 14.8px) rotate(60deg) scale(0); transition: transform 0.14s var(--isl-ease); }
+:root:root svg[data-project-folder] > [data-project-folder-branch] > circle:first-of-type {
+  display: inline;
+  cx: 11.1px;
+  cy: 15.3px;
+  r: 0.75px;
+  fill: #c9935c;
+  stroke: none;
+  transition: r 0.16s var(--isl-ease) 0.2s;
+}
+:root:root [aria-expanded='true'] > svg[data-project-folder] > [data-project-folder-branch] > circle:first-of-type { r: 0; transition: r 0.1s var(--isl-ease); }
+:root:root svg[data-project-folder] > [data-project-folder-branch] > path:first-of-type {
+  display: inline;
+  d: path('M-1 -8C-9 -7 -13 -11 -13.3 -18.5C-5.3 -19 -1.200 -15.500 -1 -8ZM1 -8C9 -7 13 -11 13.300 -18.500C5.300 -19 1.200 -15.500 1 -8ZM-2 -9L2 -9L2 1L-2 1Z');
+  fill: #2c6e45;
+  stroke: none;
+  transform-origin: 0 0;
+  transform: translate(12.6px, 13.5px) rotate(-24deg) scale(0);
+  transition: transform 0.2s var(--isl-ease);
+}
+:root:root [aria-expanded='true'] > svg[data-project-folder] > [data-project-folder-branch] > path:first-of-type {
+  transform: translate(12.6px, 11.6px) rotate(0deg) scale(0.5);
+  transition: transform 0.42s var(--isl-spring) 0.08s;
+}
+
+:root:root[data-theme='dark'] svg[data-project-folder] > [data-project-folder-branch] > path:first-of-type { fill: #3f8f58; }
+
+/* ===== 39. 输入框状态条 ===== */
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--success); }
+:root:root .kettu-tray-quota__bar { width: 24px; height: 6px; }
+
+/* ===== 40. 智能体与系统标志：磁贴收在图标范围内 =====
+ * Kettu 没有给这些标志留主题接口，这里按图形开头认出是谁；认不出的保持原样。
+ */
+:root:root svg:has(> path[d^='M 233.959793']) { --isl-logo: #f59d80; }
+:root:root svg:has(> path[d^='M9.064 3.344']) { --isl-logo: #9dadf3; }
+:root:root svg:has(> path[d^='M457.43,125.']) { --isl-logo: #c5c3b6; }
+:root:root svg:has(> path[d^='M0.58392448,']) { --isl-logo: #d0b988; }
+:root:root svg:has(> path[d^='M48.8354 10.']) { --isl-logo: #90cce2; }
+:root:root svg:has(> g > path[d^='M130.06,43.6']) { --isl-logo: #c6a4ef; }
+:root:root svg:has(> path[d^='M21.7202 0.9']) { --isl-logo: #8cdbc6; }
+:root:root svg:has(> path[d^='M7.99816 14.']) { --isl-logo: #9bd19b; }
+:root:root svg:has(> path[d^='M622.037 192']) { --isl-logo: #f3d272; }
+:root:root svg:has(> path[d^='M14 16h36v8H']) { --isl-logo: #fbb0be; }
+:root:root svg:has(> path[d^='M419.776 0.0']) { --isl-logo: #90cce2; }
+:root:root svg:has(> path[d^='M384 416H128']) { --isl-logo: #c5c3b6; }
+:root:root svg:has(> path[d^='M165.29 165.']) { --isl-logo: #8cdbc6; }
+:root:root svg:has(> g > path[d^='M8.07 1.333L']) { --isl-logo: #9dadf3; }
+:root:root svg:has(> g > path[d^='M2250 5084 c']) { --isl-logo: #f0ac7e; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { --isl-logo: #d0b988; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])):has(> path[d^='M0,0H11']) { --isl-logo: #90cce2; }
+:root:root :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c']), svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c']))) {
+  box-sizing: border-box;
+  min-width: 16px;
+  min-height: 16px;
+  padding: 2.5px;
+  border-radius: 42%;
+  background: var(--isl-logo);
+}
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { padding: 1.5px; }
+:root:root :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c']), svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c']))) path { fill: #4f3b2c !important; }
+:root:root svg:has(> path[d^='M384 416H128']) > path:first-child { opacity: 0.45; }
+:root:root svg:has(> path[d^='M419.776 0.0']) > path:not([d^='M419.776']) { display: none; }
+
+/* ===== 41. 智能体选择栏：磁贴大小、选中环都和活动栏一致 ===== */
+:root:root .kettu-agent-picker__agents { padding-block: 5px; gap: 7px; }
+:root:root .kettu-agent-picker__agent { border-radius: var(--radius); }
+:root:root .kettu-agent-picker__agent[data-slot-id] svg { width: 32px; height: 32px; border-radius: 42% !important; }
+:root:root .kettu-agent-picker__agent[data-slot-id] :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c'])) { padding: 6px !important; }
+/* 选中环由 Kettu 的滑块来画，切换时会滑过去 */
+:root:root .kettu-agent-picker__rail-sel { border-radius: 42%; background: transparent; box-shadow: 0 0 0 2.5px var(--focus); }
+:root:root .kettu-agent-picker__rail-bar { display: none; }
+:root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
+:root:root .kettu-agent-picker__alert { top: 0; right: 0; width: 8px; height: 8px; }
+
+/* ===== 42. 提示框：不要箭头，直接悬浮 ===== */
+:root:root [data-slot='tooltip-content'] { min-height: 32px; border-radius: var(--radius-sm) !important; box-sizing: border-box; }
+:root:root [data-slot='tooltip-content'] > .rotate-45 { display: none !important; }
+
+/* ===== 43. 设置导航：选中项和主侧栏一致；未选中的标签图标保留原色 ===== */
+:root:root .kettu-settings .kettu-settings__group .ui-as-side__item[aria-current='page'] {
+  background: var(--sidebar-item-active-bg) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--primary-from) 45%, transparent);
+}
+
+:root:root .kp-stab[data-dim] :is(.kp-stab__icon, .kp-stab__name) { opacity: 0.72; filter: none; }
+:root:root .kp-stab__icon > :is(svg, img) { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) { :root:root .kettu-ab-btn > svg { transform: none !important; transition: none !important; } }
+:root:root[data-reduce-motion='always'] .kettu-ab-btn > svg { transform: none !important; transition: none !important; }
+
+/* ===== 44. 补漏：之前没照顾到的组件 ===== */
+:root:root [data-slot='hover-card-content'] { border: 2px solid var(--isl-line); border-radius: var(--radius-card); box-shadow: 0 4px 0 0 var(--isl-sand), var(--elevation-popover); }
+:root:root :is([data-slot='update-dialog'], [data-slot='release-notes-dialog']) { border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
+:root:root :is([data-slot='update-dialog-version-tabs'], [data-slot='release-notes-version-tabs'], [data-slot='tabs-list']) { border-radius: var(--radius); }
+:root:root [data-slot='tabs-trigger'] { border-radius: var(--radius); font-weight: 600; }
+:root:root [data-slot='tabs-trigger']:is([data-active], [data-state='active']) { font-weight: 800; }
+:root:root :is([data-slot='progress'], [data-slot='progress-track'], [data-kettu-slot='progress']) { border-radius: var(--radius-pill); }
+:root:root [data-kettu-slot='toast'] { border-radius: var(--radius-card); font-weight: 700; }
+:root:root :is([data-slot='kbd'], [data-kettu-slot='kbd'], kbd) { border-radius: var(--radius-sm); }
+:root:root :is([data-slot='avatar'], [data-slot='avatar-image'], [data-slot='avatar-fallback']) { border-radius: 42%; }
+:root:root [data-kettu-slot='row-badge'] { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root [data-kettu-slot='link-icon'] { border-radius: var(--radius-xs); }
+:root:root :is([data-slot='dropdown-menu-label'], [data-slot='context-menu-label'], [data-slot='combobox-label'], [data-slot='select-label'], [data-slot='field-label'], [data-slot='label'], [data-slot='empty-title'], [data-slot='popover-title'], [data-slot='alert-title']) { font-weight: 700; }
+:root:root :is([data-slot='worktree-repo-row'], [data-slot='existing-worktree-row']) { border-radius: var(--radius); }
+:root:root [data-slot='release-notes-highlight'] { border-radius: var(--radius-card); }
+:root:root .react-flow {
+  --xy-edge-stroke-default: var(--diagram-edge);
+  --xy-resize-background-color-default: var(--control-on);
+  --xy-background-color-default: var(--bg-app);
+}
+:root:root .xterm { --vscode-scrollbar-shadow: transparent; }
+:root:root [data-slot='calendar'] { --cell-radius: var(--radius-sm) !important; }
+:root:root .tray-root { --tray-tile-r: var(--radius-card) !important; }
+:root:root :is(.ks-dec-modal, .kettu-settings.ui-as[data-settings-dialog]) { border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
+:root:root :is(.kettu-limit, .k-pub-skeleton__card) { border-radius: var(--radius-card); }
+
+/* ===== 45. 鼓起来的浮层与主面板 ===== */
+:root:root:root:root :is([data-kettu-region='sheet'], [data-kettu-slot='popover'], [data-slot='popover-content'], [data-slot='hover-card-content'], [data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-popover, .ui-ccc__menu-panel, .ui-mdpc__pop, .ui-drpc__panel, .kettu-pop) {
+  border-radius: var(--isl-r-panel) !important;
+  corner-shape: squircle;
+}
+:root:root .kp-devtools__body { corner-shape: squircle; }
+
+/* ===== 46. 实测补漏：把仍不在档位上的组件归位 ===== */
+/* 文字按钮：胶囊；图标按钮：中档 */
+:root:root:root:root :is(.avs-ctx__btn, .fa-btn, .k-agy-link-btn, .k-arts__bulk-btn, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-host-btn, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-tray-scene-btn, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kbw-chat__btn, .kco-float__btn, .kettu-activity-interrupted-actions__btn, .kettu-agent-picker__roles-exit-btn, .kettu-agent-picker__state-btn, .kfc-attn-bar__btn, .kfc-sel-btn, .kmp-m5-key__btn, .kmp-routes__btn, .kp-btn, .kp-cdisplay-btn, .kp-tsearch__btn, .ks-btn, .ks-dec__btn, .ks-dec__version-btn, .ks-genui-action__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-tray-btn, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mk4-footbtn, .mx-crumb__btn, .mx-lang-btn, .mx-pager__btn, .mx-tprev__button, .mx-tweak-pill-btn, .mx-tweak-preset-btn, .tray-empty-btn, .tray-footer-btn, .tray-preset-btn, .tray-restart-btn, .ui-apc__btn, .ui-prc__btn) { border-radius: var(--button-radius); }
+:root:root:root:root :is(.avs-bar__btn, .k-art__more-btn, .k-ce-fbar__btn, .k-mkt-icon-btn, .k-pchip-btn, .k-rd-toggle-btn, .k-th__btn, .k-toc-panel__icon-btn, .k-u-ibtn, .k-vt-selbar__btn, .kb-trail-btn, .kc-qi__btn, .kd-diagram-btn, .kfc-icon-btn, .kl-tool-btn, .kp-ftab__btn, .kp-stab__btn, .ks-bot-access__levelbtn, .ks-dec__icon-btn, .ks-genui-segmented__btn, .ks-genui__icon-btn, .ks-ibtn, .ks-workspace-icon-btn, .mk4-iconbtn, .mk4-railbtn, .mx-iconbtn, .mx-pub--btn, .mx-pubcard__head--btn, .mx-row__chev-btn, .mx-tprev-mode__btn, .mx-tweak-icon-btn, .topo-iconbtn) { border-radius: var(--radius); }
+/* 浮层与浮动面板 */
+:root:root:root:root :is(.k-rd-hud-popover, .k-vt-pop, .kettu-plan-pop, .kfc-sel-pop, .kp-review-pop, .ks-dec__pair-menu, .ks-plan-pop, .mx-menu, .ui-as-menu, .kfc-panel, .kob-panel, .k-toc-panel, .kettu-assign-mode-panel, .k-tray-color-panel, .k-agy-aux-panel) { border-radius: var(--isl-r-panel) !important; corner-shape: squircle; }
+/* 抽屉与模态 */
+:root:root:root:root :is(.kl-modal, .topo-sheet, .mx-sheet) { border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
+/* 卡片、行、标签、图标底 */
+:root:root:root:root :is(.kettu-host-card, .k-ef-set__card, .kob-pic__device) { border-radius: var(--radius-card) !important; }
+:root:root:root:root :is(.kettu-only-host__all, .mx-drow, .k-ef-set__model-row, .k-ef-set__toggle, .kob-pic__field) { border-radius: var(--radius) !important; }
+:root:root:root:root :is(.ks-chip, .k-ef-set__trigger-pill, .kob-meter, .kob-meter i) { border-radius: var(--radius-pill) !important; }
+:root:root:root:root :is(.mx-ap-tile, .kmp-tile, [data-project-icon='image'], [data-kettu-slot='avatar'] > span:first-child, .kettu-bot-fold__av) { border-radius: 42% !important; }
+/* ===== 46 结束 ===== */
+
+/* ===== 47. 动画：保留 Kettu 自带的滑动 ===== */
+/* 菜单荧光条画在滑块上，跟着选中项滑动；有滑块时每项自己的荧光条让位 */
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden],
+:root:root .ui-as-menu .kettu-glide-fill { background: transparent !important; }
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden]::before,
+:root:root .ui-as-menu .kettu-glide-fill::before {
+  content: '';
+  position: absolute;
+  inset: 46% 8px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--isl-menu-mark);
+}
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) [data-highlighted]::before { display: none; }
+/* 活动栏拖动排序：抬起时有影子 */
+:root:root .kettu-ab-sortable[data-dragging] .kettu-ab-btn > svg:first-child { box-shadow: var(--elevation-float); transform: scale(1.08); }
+/* 侧面板展开、收起：过渡用的边角和主面板同一形状 */
+:root:root .kp-glide-wing-clip { left: calc(100% - var(--isl-r-panel)); width: calc(var(--kp-glide-w, 0px) + var(--sheet-gap) + var(--isl-r-panel)); }
+:root:root .kp-glide-wing { border-radius: 0 var(--isl-r-panel) var(--isl-r-panel) 0; corner-shape: squircle; }
+/* ===== 47 结束 ===== */
+
+/* ===== 48. 状态切换统一过渡 ===== */
+/* :where 权重为零：只给没有过渡的控件兜底，Kettu 自己写过的不受影响 */
+:where(button, a, label, [role='tab'], [role='button'], [role='option'], [role='radio'], [role='switch'], [role='checkbox'], [aria-selected], [aria-current]) {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+:root:root .ui-as.ui-as .ui-as-side__item { transition: transform 0.18s var(--isl-ease), color 0.15s, background-color 0.2s ease, box-shadow 0.2s ease; }
+:root:root :is(.k-ov-drawer__tab, .k-row, .kettu-settings__close, .kmp-cat-more, .ui-ansc__action, .ui-cmc__scope, .ui-ss-select, .ui-tcc-group__head) { transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s var(--isl-ease); }
+:root:root .kettu-ab-ring::before { transition: background-color 0.4s ease; }
+/* 按钮里的彩色图案：悬停时轻轻一歪 */
+:root:root :is(button, [role='button']) > svg[data-kettu-theme-icon] { transition: transform 0.24s var(--isl-spring), box-shadow 0.15s var(--isl-ease); }
+:root:root :is(button, [role='button']):not(:disabled, .kettu-ab-btn, .kettu-agent-picker__agent):hover > svg[data-kettu-theme-icon] { transform: scale(1.1) rotate(-5deg); }
+@media (prefers-reduced-motion: reduce) {
+  :root:root svg[data-project-folder] :is(path, circle), :root:root :is(button, [role='button']) > svg[data-kettu-theme-icon] { transition: none !important; }
+  :root:root :is(button, [role='button']):hover > svg[data-kettu-theme-icon] { transform: none !important; }
+}
+:root:root[data-reduce-motion='always'] :is(svg[data-project-folder] path, svg[data-project-folder] circle, button > svg[data-kettu-theme-icon], [role='button'] > svg[data-kettu-theme-icon]) { transition: none !important; }
+:root:root[data-reduce-motion='always'] :is(button, [role='button']):hover > svg[data-kettu-theme-icon] { transform: none !important; }
+/* ===== 48 结束 ===== */
+
+/* ===== 49. 凡是会切换的都有动画 ===== */
+@keyframes isl-page { from { opacity: 0; translate: 0 8px; } }
+@keyframes isl-fade { from { opacity: 0; } }
+@keyframes isl-drop { from { opacity: 0; translate: 0 -6px; } }
+@keyframes isl-pop { from { opacity: 0; scale: 0.4; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* 由实测清单生成：保留组件原有的过渡，只补切换时会硬跳的属性 */
+  :root:root:not([data-reduce-motion='always']) .k-art .k-art__open { transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-art .k-art__panel,
+  :root:root:not([data-reduce-motion='always']) .k-tile-flip__bar i,
+  :root:root:not([data-reduce-motion='always']) .kbg-dot,
+  :root:root:not([data-reduce-motion='always']) .ui-as-chat-row__link .kettu-host-pill--remote,
+  :root:root:not([data-reduce-motion='always']) .kettu-bot-row__item .kettu-host-pill--remote,
+  :root:root:not([data-reduce-motion='always']) .kettu-host-mark__dot,
+  :root:root:not([data-reduce-motion='always']) .kettu-host-switcher>.ui-as-side__workspace,
+  :root:root:not([data-reduce-motion='always']) .ui-as-anchor.k-select-anchor--full .ui-as-menu__item,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-ef-set__meter>i,
+  :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item,
+  :root:root:not([data-reduce-motion='always']) .ks-glide-zone :is(.ks-crumb,.ks-title-more,.ks-chip),
+  :root:root:not([data-reduce-motion='always']) .kmp-arow .kmp-arow__main,
+  :root:root:not([data-reduce-motion='always']) .ksi-profile,
+  :root:root:not([data-reduce-motion='always']) .kd-diagram,
+  :root:root:not([data-reduce-motion='always']) .k-mcp-state .k-mcp-state-dot,
+  :root:root:not([data-reduce-motion='always']) .mx .ui-ss-switch,
+  :root:root:not([data-reduce-motion='always']) .kob-pic__chip,
+  :root:root:not([data-reduce-motion='always']) .kob-pic__row,
+  :root:root:not([data-reduce-motion='always']) .pp-pop__r,
+  :root:root:not([data-reduce-motion='always']) .k-al-row,
+  :root:root:not([data-reduce-motion='always']) .k-u-achip__main,
+  :root:root:not([data-reduce-motion='always']) .topo-node .topo-status,
+  :root:root:not([data-reduce-motion='always']) .topo-node .topo-rdot { transition: background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-present__item .k-present__name,
+  :root:root:not([data-reduce-motion='always']) .k-ce-psec .k-ce-psec__frame,
+  :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label,
+  :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label>b,
+  :root:root:not([data-reduce-motion='always']) .adk-rail__item .adk-rail__n,
+  :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__mark,
+  :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__took,
+  :root:root:not([data-reduce-motion='always']) .kbm-layer-item .kbm-layer-item__rank,
+  :root:root:not([data-reduce-motion='always']) .ui-buttonc.k-ext-test-btn .ui-buttonc__icon,
+  :root:root:not([data-reduce-motion='always']) .kettu-bot-subchat .kettu-bot-subchat__icon,
+  :root:root:not([data-reduce-motion='always']) .kp-stab .kp-stab__icon,
+  :root:root:not([data-reduce-motion='always']) .kp-device-screen__status,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-app-icon .k-app-icon__name>b,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-tray-tile .k-tray-tile__name>b,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step .kettu-sd__step-mark,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step,
+  :root:root:not([data-reduce-motion='always']) .kettu-sd .kettu-sd__machine .kettu-sd__machine-mark,
+  :root:root:not([data-reduce-motion='always']) .kettu-tray-cache__ttl,
+  :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-share,
+  :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-value,
+  :root:root:not([data-reduce-motion='always']) .kettu-plan-group .kettu-plan-group__name,
+  :root:root:not([data-reduce-motion='always']) .ui-segc.ui-segc .ui-segc__opt .ui-segc__icon,
+  :root:root:not([data-reduce-motion='always']) .kettu-sd .k-agy-aux-btn .ui-buttonc__icon,
+  :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-ef-set__toggle .k-ef-set__toggle-icon,
+  :root:root:not([data-reduce-motion='always']) .ui-mdpc .kettu-assign-mode-row .kettu-assign-mode-row__icon--alert,
+  :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item .kettu-assign-mode-panel__name,
+  :root:root:not([data-reduce-motion='always']) .ks-find__count,
+  :root:root:not([data-reduce-motion='always']) .ks-outline__item,
+  :root:root:not([data-reduce-motion='always']) .ks-outline__item .ks-outline__time,
+  :root:root:not([data-reduce-motion='always']) .ks-genui-radio-card .ks-genui-radio-card__label,
+  :root:root:not([data-reduce-motion='always']) .kettu-imp__chip .kettu-imp__chip-count,
+  :root:root:not([data-reduce-motion='always']) .command-run .command-run-state,
+  :root:root:not([data-reduce-motion='always']) .command-run .command-run-state b,
+  :root:root:not([data-reduce-motion='always']) .command-run .command-run-tail,
+  :root:root:not([data-reduce-motion='always']) .ksi-steps,
+  :root:root:not([data-reduce-motion='always']) .k-native-run,
+  :root:root:not([data-reduce-motion='always']) .kd-prose ul[data-type=taskList] li>div,
+  :root:root:not([data-reduce-motion='always']) .km-find__count,
+  :root:root:not([data-reduce-motion='always']) .mx-ap-char .mx-ap-char__name,
+  :root:root:not([data-reduce-motion='always']) .k-mkt-conn,
+  :root:root:not([data-reduce-motion='always']) .k-mcp-state,
+  :root:root:not([data-reduce-motion='always']) .k-plug-status,
+  :root:root:not([data-reduce-motion='always']) .mx-ic .mx-ic__n,
+  :root:root:not([data-reduce-motion='always']) .mk5-ktab .mk5-ktab__n,
+  :root:root:not([data-reduce-motion='always']) .mx-pcard .mx-pcard__n,
+  :root:root:not([data-reduce-motion='always']) .mk4-tab .mk4-tab__n,
+  :root:root:not([data-reduce-motion='always']) .k-mig-step,
+  :root:root:not([data-reduce-motion='always']) .k-mig-step .k-mig-step__icon,
+  :root:root:not([data-reduce-motion='always']) .kbe-origami-btn .kbe-origami-btn__name,
+  :root:root:not([data-reduce-motion='always']) .k-ov-q-row .k-ov-q-row__title,
+  :root:root:not([data-reduce-motion='always']) .k-ov-drawer__step,
+  :root:root:not([data-reduce-motion='always']) .k-plug-state,
+  :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__tile,
+  :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__name>b,
+  :root:root:not([data-reduce-motion='always']) .pf-vis__card b,
+  :root:root:not([data-reduce-motion='always']) .pf-chk li .pf-chk__text>b,
+  :root:root:not([data-reduce-motion='always']) .pp-vis__c>b,
+  :root:root:not([data-reduce-motion='always']) .kmp-routes__btn small,
+  :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__head b,
+  :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__num,
+  :root:root:not([data-reduce-motion='always']) .k-u-qpick b,
+  :root:root:not([data-reduce-motion='always']) .k-u-fig .k-u-fig__name,
+  :root:root:not([data-reduce-motion='always']) .topo-node .topo-node__sub,
+  :root:root:not([data-reduce-motion='always']) .k-vt-save { transition: color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-ce-label { transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .awb-tab,
+  :root:root:not([data-reduce-motion='always']) .kl-fpill--danger,
+  :root:root:not([data-reduce-motion='always']) .kbn-ident__home,
+  :root:root:not([data-reduce-motion='always']) .kbn-quiet,
+  :root:root:not([data-reduce-motion='always']) .kbm-layer-item,
+  :root:root:not([data-reduce-motion='always']) .k-bi-pkg-card .k-bi-pkg-card__icon,
+  :root:root:not([data-reduce-motion='always']) .ui-as-tray-link,
+  :root:root:not([data-reduce-motion='always']) .kettu-sd .k-agy-aux-btn,
+  :root:root:not([data-reduce-motion='always']) .ks-bot-access__levelbtn,
+  :root:root:not([data-reduce-motion='always']) .ks-genui-chart__legend-row,
+  :root:root:not([data-reduce-motion='always']) .ks-dec__pair-item,
+  :root:root:not([data-reduce-motion='always']) .kettu-composer .ksw-model-trigger,
+  :root:root:not([data-reduce-motion='always']) .mx-tprev__side-item,
+  :root:root:not([data-reduce-motion='always']) .mk4-rail__add,
+  :root:root:not([data-reduce-motion='always']) .k-ov-opt .k-ov-opt__num,
+  :root:root:not([data-reduce-motion='always']) .k-ov-variant .k-ov-opt__num,
+  :root:root:not([data-reduce-motion='always']) .pf-chk__ic,
+  :root:root:not([data-reduce-motion='always']) .kr-row,
+  :root:root:not([data-reduce-motion='always']) .k-av-btn,
+  :root:root:not([data-reduce-motion='always']) .k-av-resolve,
+  :root:root:not([data-reduce-motion='always']) .avs-ctx__btn--primary,
+  :root:root:not([data-reduce-motion='always']) .k-vt-select-toggle { transition: background-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-pchip-btn,
+  :root:root:not([data-reduce-motion='always']) .kbw-chat,
+  :root:root:not([data-reduce-motion='always']) .kbp-browser__tab[data-control],
+  :root:root:not([data-reduce-motion='always']) .kp-find__mode,
+  :root:root:not([data-reduce-motion='always']) .kp-ftab { transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-arts__bin-action { transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kb-project-card .kb-proj__chev { transition: color 0.2s ease, transform 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .kb-sec .kb-sec-caret,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=whale] .kbf-spout,
+  :root:root:not([data-reduce-motion='always']) .k-ef-morph .k-ef-morph__compact { transition: opacity 0.2s ease, transform 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .kb-sec-more .kb-sec-more__chev,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=whale] .kbf-tail,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=fox] .kbf-head,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=fox] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=fox] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=fox] .kbf-tail,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=elephant] .kbf-trunk,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=elephant] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=elephant] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=penguin] .kbf-flipL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=penguin] .kbf-flipR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=rabbit] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=rabbit] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bear] .kbf-head,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bear] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bear] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=owl] .kbf-head,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=owl] .kbf-wingL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=owl] .kbf-wingR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lion] .kbf-head,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lion] .kbf-mane,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lion] .kbf-tail,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=turtle] .kbf-head,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=turtle] .kbf-flipFL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=turtle] .kbf-flipFR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=turtle] .kbf-flipBL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=snail] .kbf-neck,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bat] .kbf-wingL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bat] .kbf-wingR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bat] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=bat] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lamb] .kbf-earL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lamb] .kbf-earR,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lamb] .kbf-legL,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lamb] .kbf-legM,
+  :root:root:not([data-reduce-motion='always']) .kbf[data-fig=lamb] .kbf-legR { transition: transform 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .kl-seg-btn { transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kl-run-item { transition: background-color 0.15s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kbg-level { transition: background-color 0.15s ease-out, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kbg-check,
+  :root:root:not([data-reduce-motion='always']) .kettu-sd .kettu-sd__tile,
+  :root:root:not([data-reduce-motion='always']) .ks-thread .ui-xcc.ks-question[data-kind=choice] :is(.ui-xcc__row,.ui-xcc__other),
+  :root:root:not([data-reduce-motion='always']) .ks-dec__radio,
+  :root:root:not([data-reduce-motion='always']) .markdown [data-task-box],
+  :root:root:not([data-reduce-motion='always']) .k-rrow,
+  :root:root:not([data-reduce-motion='always']) .ss-card { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kbm-layer-item .kbm-layer-item__desc,
+  :root:root:not([data-reduce-motion='always']) .mx-source-tab small,
+  :root:root:not([data-reduce-motion='always']) .mx-fchip small { transition: color 0.2s ease, opacity 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kbp-seg .ui-segc__opt .ui-segc__count,
+  :root:root:not([data-reduce-motion='always']) :is(.ui-as-corner__tools,.kettu-side-head-actions,.kettu-band-actions)>[data-pin-window],
+  :root:root:not([data-reduce-motion='always']) .kp-tool--annotate,
+  :root:root:not([data-reduce-motion='always']) .kp-tool--browser-toggle,
+  :root:root:not([data-reduce-motion='always']) .ks-dec__version-btn,
+  :root:root:not([data-reduce-motion='always']) .ksi-steps i,
+  :root:root:not([data-reduce-motion='always']) .k-mkt-scroll .ui-as-int-add,
+  :root:root:not([data-reduce-motion='always']) .mx-theme-seg__btn,
+  :root:root:not([data-reduce-motion='always']) .mx-tweak-seg__btn,
+  :root:root:not([data-reduce-motion='always']) .mx-tprev-mode__btn,
+  :root:root:not([data-reduce-motion='always']) .kmp-routes__btn,
+  :root:root:not([data-reduce-motion='always']) .kc-ctrl--fast,
+  :root:root:not([data-reduce-motion='always']) .topo-node .topo-node__icon,
+  :root:root:not([data-reduce-motion='always']) .topo-chip { transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kp-cdisplay-btn,
+  :root:root:not([data-reduce-motion='always']) .mx-tweak-tab,
+  :root:root:not([data-reduce-motion='always']) .k-ov-q-row__check,
+  :root:root:not([data-reduce-motion='always']) .k-ov-quick-chip { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .ui-buttonc.k-ext-test-btn,
+  :root:root:not([data-reduce-motion='always']) .avs-bar__share .k-share>.ui-buttonc { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-bi-pkg-card { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-bi-access-btn { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) :is(.ui-as-corner__tools,.kettu-side-head-actions,.kettu-band-actions) .ui-as-icon-btn { transition: background-color 0.15s ease, transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kettu-host-row>.kettu-host-row__item .ui-as-chat-folder__arrow,
+  :root:root:not([data-reduce-motion='always']) .k-ef-morph .k-ef-morph__label,
+  :root:root:not([data-reduce-motion='always']) .ks-user__meta .ui-mac__item .ui-mac__tip,
+  :root:root:not([data-reduce-motion='always']) .mx-ic>:first-child,
+  :root:root:not([data-reduce-motion='always']) .k-pub-group--interactive .k-pub-group__title-btn,
+  :root:root:not([data-reduce-motion='always']) .k-pub-group--interactive .k-pub-group__cost,
+  :root:root:not([data-reduce-motion='always']) .avs-ctx .k-av-more .ui-as-menu__sub>.ui-as-menu__subpanel { transition: opacity 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kettu-bot-fold__av>.kettu-bot-card__avatar { transition: width 0.15s ease, height 0.15s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kettu-plan-ring__button { transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kp-head--tabs .kp-head__toggle,
+  :root:root:not([data-reduce-motion='always']) .kp-tool,
+  :root:root:not([data-reduce-motion='always']) .kp-ftabs__tools .kp-tool,
+  :root:root:not([data-reduce-motion='always']) .avs-ctx .kp-tool { transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.15s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kp-stab .kp-stab__x { transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.15s ease, opacity 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-ef-morph .k-ef-morph__capsule { transition: width 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .k-ef-vernier__leds>i { transition: background-color 0.2s ease, transform 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .ks-dec__seg button { transition: color 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .ksw-header-chip,
+  :root:root:not([data-reduce-motion='always']) .k-plug-diag__seg-btn { transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-days button { transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-ap-subpill { transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-ap-card .mx-ap-sdot { transition: background-color 0.12s ease, color 0.12s ease, width 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .mx-ap-char,
+  :root:root:not([data-reduce-motion='always']) .mx-chk { transition: background-color 0.2s ease, border-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-opt,
+  :root:root:not([data-reduce-motion='always']) .mx-opt .mx-radio,
+  :root:root:not([data-reduce-motion='always']) .mx-pcard .mx-htile>i,
+  :root:root:not([data-reduce-motion='always']) .kmp-m5-key { transition: box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-tweak-preset-btn,
+  :root:root:not([data-reduce-motion='always']) .mx-pager__btn,
+  :root:root:not([data-reduce-motion='always']) .mx-lang-btn { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-tweak-pill-btn,
+  :root:root:not([data-reduce-motion='always']) .k-pub-preset-btn { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-theme-choice-pill { transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-conn-step { transition: color 0.2s ease, background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-conn-step .mx-conn-step__badge { transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-get { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, background-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mx-acard { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mk4-railbtn { transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.2s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .mk4-grp>.mk4-grp__h { transition: background-color 0.12s ease, box-shadow 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .kob-steps i { transition: background-color 0.2s ease, width 0.28s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .k-ov-variant { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .pf-vis__card { transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) :is(.ksi-steps > *, .mx-ic__n) { transition: color 0.2s ease; }
+  /* 换页、换设置分区、换标签：新内容轻轻浮上来 */
+  :root:root:not([data-reduce-motion='always']) :is([data-kettu-region='overview'], [data-kettu-region='usage'], [data-kettu-region='marketplace'], [data-kettu-region='artifacts'], [data-kettu-region='routines'], [data-kettu-region='task']) { animation: isl-page 0.3s var(--isl-ease); }
+  :root:root:not([data-reduce-motion='always']) [data-kettu-region='settings-body'] section[aria-labelledby^='settings-'] { animation: isl-page 0.26s var(--isl-ease); }
+  :root:root:not([data-reduce-motion='always']) [role='tabpanel']:not(.mx-space-panel--enter) > * { animation: isl-fade 0.22s ease; }
+  /* 展开项目：会话列表落下来 */
+  :root:root:not([data-reduce-motion='always']) .ui-as-chat-folder__chats { animation: isl-drop 0.26s var(--isl-ease); }
+  /* 勾选、单选、菜单打勾：弹出来 */
+  :root:root:not([data-reduce-motion='always']) :is([data-slot='checkbox'], [data-kettu-slot='checkbox']):is([data-checked], [data-indeterminate]) [data-slot='checkbox-indicator'] > *,
+  :root:root:not([data-reduce-motion='always']) :is([data-slot='menu-check'], [data-slot='dropdown-menu-checkbox-item-indicator'], [data-slot='dropdown-menu-radio-item-indicator']) > svg { animation: isl-pop 0.26s var(--isl-spring); }
+  /* 原生折叠块 */
+  :root { interpolate-size: allow-keywords; }
+  :root:root:not([data-reduce-motion='always']) details::details-content { height: 0; overflow: clip; transition: height 0.26s var(--isl-ease), content-visibility 0.26s allow-discrete; }
+  :root:root:not([data-reduce-motion='always']) details[open]::details-content { height: auto; }
+}
+/* ===== 49 结束 ===== */

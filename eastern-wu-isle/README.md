@@ -3,11 +3,13 @@
 A cozy island theme: daytime in light mode, night in dark mode.
 
 - Three original sceneries: island, forest camp and snow cabin, plus an indigo starry night for the island
-- Hand-drawn colored icons for light and dark
+- 171 hand-drawn icons on pastel tiles, shared by light and dark
 - Chunky press-down buttons, wavy dividers and empty-state drawings
 - A little boat sails along the composer while an agent works (stops with Reduce motion)
 - Phone-style colored nav tiles, yellow choice menus and a folded ribbon title
 - Eight options: accent, pattern, pattern strength, scenery, corners, code colors, density and system font
+- Rounded Chinese type, puffy superellipse dialogs and panels, one corner scale throughout
+- Every toggle animates: folders open and sprout, selections slide, pages float in
 - Five mallet notification sounds
 
 Tested on macOS only so far.
@@ -18,35 +20,9 @@ Not affiliated with any game company. Scenery, illustrations, file icons and sou
 
 - Design language inspired by [animal-island-ui](https://github.com/guokaigdg/animal-island-ui) (MIT). No assets from it are included.
 - Further visual references: [animal_crossing_ui](https://github.com/sazardev/animal_crossing_ui) (MIT), [ac-site-template](https://github.com/yunxinz/ac-site-template) (MIT) and [NookPhone](https://github.com/IdreesInc/NookPhone) (MIT). No code or assets from them are included; navigation tiles and status icons were drawn for this theme.
-- Interface icons: recolored from [naive-icons](https://github.com/guokaigdg/naive-icons) (MIT)
+- Interface and file icons were drawn for this theme. Plain action icons (copy, arrows, close) are Kettu's own, drawn thicker
 - Nunito (SIL OFL 1.1)
-- Noto Sans SC, subset (SIL OFL 1.1)
-
-### naive-icons
-
-```
-MIT License
-
-Copyright (c) 2026 Naive Icons
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+- [Resource Han Rounded](https://github.com/CyanoHao/Resource-Han-Rounded) CN, subset and renamed (SIL OFL 1.1)
 
 ### Nunito
 
@@ -146,15 +122,17 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### Noto Sans SC
+### Resource Han Rounded
 
 ```
-Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+Copyright © 2018—2022 Cyano Hao.
+
+Portions © 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
 
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
@@ -169,7 +147,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -195,7 +173,7 @@ new environment.
 "Author" refers to any designer, engineer, programmer, technical
 writer or other person who contributed to the Font Software.
 
-PERMISSION & CONDITIONS
+PERMISSION AND CONDITIONS
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of the Font Software, to use, study, copy, merge, embed, modify,
 redistribute, and sell modified and unmodified copies of the Font
