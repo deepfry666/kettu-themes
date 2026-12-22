@@ -3,10 +3,10 @@
 A cozy island theme: daytime in light mode, night in dark mode.
 
 - Three original sceneries: island, forest camp and snow cabin, plus an indigo starry night for the island
-- 171 hand-drawn icons on pastel tiles, shared by light and dark
-- Chunky press-down buttons, wavy dividers and empty-state drawings
-- A little boat sails along the composer while an agent works (stops with Reduce motion)
-- Phone-style colored nav tiles, yellow choice menus and a folded ribbon title
+- 200 hand-drawn icons on pastel tiles, shared by light and dark
+- Matte surfaces with one set of soft shadows, wavy dividers and empty-state drawings
+- A boat sails along the composer while an agent works, and the thinking level picks which one: from a bottle and a paper boat to a liner and an airship (stops with Reduce motion)
+- Phone-style colored nav tiles, speech bubbles for the agent, yellow marker selection with a little hand, and a folded ribbon title
 - Eight options: accent, pattern, pattern strength, scenery, corners, code colors, density and system font
 - Rounded Chinese type, puffy superellipse dialogs and panels, one corner scale throughout
 - Every toggle animates: folders open and sprout, selections slide, pages float in
@@ -20,7 +20,7 @@ Not affiliated with any game company. Scenery, illustrations, file icons and sou
 
 - Design language inspired by [animal-island-ui](https://github.com/guokaigdg/animal-island-ui) (MIT). No assets from it are included.
 - Further visual references: [animal_crossing_ui](https://github.com/sazardev/animal_crossing_ui) (MIT), [ac-site-template](https://github.com/yunxinz/ac-site-template) (MIT) and [NookPhone](https://github.com/IdreesInc/NookPhone) (MIT). No code or assets from them are included; navigation tiles and status icons were drawn for this theme.
-- Interface and file icons were drawn for this theme. Plain action icons (copy, arrows, close) are Kettu's own, drawn thicker
+- Interface and file icons were drawn for this theme. Plain action icons (arrows, plus, close) are Kettu's own, drawn thicker
 - Nunito (SIL OFL 1.1)
 - [Resource Han Rounded](https://github.com/CyanoHao/Resource-Han-Rounded) CN, subset and renamed (SIL OFL 1.1)
 

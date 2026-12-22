@@ -1422,7 +1422,7 @@
 :root .ks-thread .ui-tcc__foot-btn { border-radius: 0 0 var(--radius-card) var(--radius-card); }
 :root .ks-row .ks-ibtn,
 :root .kc-qi__btn { height: 24px; width: 24px; }
-:root .rn-prose blockquote { border-radius: 0 var(--radius) var(--radius) 0; }
+:root .rn-prose blockquote { border-radius: var(--radius-card); }
 :root .mx-chart span,
 :root .k-pub-chart__col i,
 :root .k-u-tod__bar>i { border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
@@ -1455,12 +1455,19 @@
   --isl-ink: #5a3a1c;
   --isl-line: var(--border-strong);
   --isl-sand: rgba(150, 128, 92, 0.3);
-  --isl-focus: #ffcc00;
+  --isl-focus: #e9c876;
   --isl-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --isl-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --isl-scene: url('assets/scene/island-light.svg');
   --isl-squiggle: url('assets/scene/squiggle-light.svg');
-  --isl-dip: rgba(121, 79, 39, 0.07);
+  --isl-dip: rgba(121, 79, 39, 0.05);
+  --isl-puff: 0 2px 8px rgba(91, 58, 30, 0.11);
+  --isl-lift: 0 1px 3px rgba(91, 58, 30, 0.22);
+  --isl-lift-up: 0 3px 8px rgba(91, 58, 30, 0.2);
+  --isl-btn: #eadab4;
+  --isl-mark: #ffdc62;
+  --isl-ring: #efc65f;
+  --isl-hand: url('assets/scene/hand.svg');
   --isl-leaf: url('assets/scene/leaf-light.svg');
   --isl-boat: url('assets/scene/boat-light.svg');
   --isl-art-bottle: url('assets/scene/empty-bottle-light.svg');
@@ -1476,6 +1483,13 @@
   --isl-scene: url('assets/scene/island-dark.svg');
   --isl-squiggle: url('assets/scene/squiggle-dark.svg');
   --isl-dip: rgba(0, 0, 0, 0.26);
+  --isl-puff: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --isl-lift: 0 1px 3px rgba(0, 0, 0, 0.36);
+  --isl-lift-up: 0 3px 8px rgba(0, 0, 0, 0.36);
+  --isl-btn: #574839;
+  --isl-mark: #8a6a1c;
+  --isl-ring: #a9843a;
+  --isl-focus: #9c7c3c;
   --isl-leaf: url('assets/scene/leaf-dark.svg');
   --isl-boat: url('assets/scene/boat-dark.svg');
   --isl-art-bottle: url('assets/scene/empty-bottle-dark.svg');
@@ -1494,7 +1508,7 @@
 /* 只有背后是本主题自己的风景时才透出来；换成别的背景（混搭或自选图片）一律用实底，保证看得清 */
 :root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='sidebar'] {
   background-color: transparent !important;
-  background-image: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 230px), color-mix(in srgb, var(--bg-sidebar) 88%, transparent) calc(100% - 190px), color-mix(in srgb, var(--bg-sidebar) 68%, transparent) calc(100% - 145px), color-mix(in srgb, var(--bg-sidebar) 54%, transparent) calc(100% - 95px), color-mix(in srgb, var(--bg-sidebar) 46%, transparent) 100%) !important;
+  background-image: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 230px), color-mix(in srgb, var(--bg-sidebar) 82%, transparent) calc(100% - 195px), color-mix(in srgb, var(--bg-sidebar) 52%, transparent) calc(100% - 150px), color-mix(in srgb, var(--bg-sidebar) 34%, transparent) calc(100% - 100px), color-mix(in srgb, var(--bg-sidebar) 26%, transparent) 100%) !important;
 }
 :root:root .ui-as.ui-as .ui-as-side__item {
   font-weight: 600;
@@ -1505,7 +1519,6 @@
 :root:root .ui-as-side__item:hover > svg { transform: rotate(-9deg) scale(1.14); }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] {
   background: var(--sidebar-item-active-bg) !important;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--primary-from) 45%, transparent);
   font-weight: 700;
 }
 /* 分组标题 */
@@ -1526,9 +1539,9 @@
 /* 底部账号栏：立在沙滩上的木牌 */
 :root:root .ui-as-side__foot .ui-as-user-menu {
   background: var(--bg-surface);
-  border: 2px solid var(--isl-line);
+  border: 2px solid transparent;
   border-radius: var(--radius-card);
-  box-shadow: 0 3px 0 0 var(--isl-sand);
+  box-shadow: var(--isl-puff);
 }
 :root:root .ui-as-icon-btn { border-radius: var(--radius); transition: background 0.15s, transform 0.2s var(--isl-spring); }
 :root:root .ui-as-icon-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.06); }
@@ -1557,10 +1570,10 @@
 :root:root .kettu-pickup__body {
   margin-top: 18px;
   padding: 10px 12px;
-  border: 2px solid var(--border-default);
+  border: 2px solid transparent;
   border-radius: var(--radius-card);
   background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
-  box-shadow: 0 3px 0 0 var(--isl-sand);
+  box-shadow: var(--isl-puff);
   box-sizing: border-box;
 }
 
@@ -1597,12 +1610,12 @@
 /* ===== 4. 输入框 ===== */
 :root:root [data-kettu-region='composer'] .ui-ccc__body { border-radius: var(--composer-radius); }
 :root:root [data-kettu-region='composer'] .ui-ccc__write {
-  box-shadow: 0 0 0 2.5px var(--isl-line) !important;
+  box-shadow: 0 0 0 2px var(--border-default) !important;
   border-color: transparent !important;
   transition: box-shadow 0.2s var(--isl-ease);
 }
 :root:root [data-kettu-region='composer']:focus-within .ui-ccc__write {
-  box-shadow: 0 0 0 2.5px var(--isl-focus), 0 0 0 6px rgba(255, 204, 0, 0.2) !important;
+  box-shadow: 0 0 0 2px var(--isl-focus), 0 5px 16px -2px rgba(170, 125, 40, 0.16) !important;
 }
 :root:root .ui-ccc__approval,
 :root:root .ui-ccc__icon-btn,
@@ -1611,18 +1624,18 @@
   border-radius: 50% !important;
   background: var(--primary-from) !important;
   color: var(--primary-foreground) !important;
-  box-shadow: 0 3px 0 0 var(--isl-edge) !important;
+  box-shadow: var(--isl-lift) !important;
   opacity: 1 !important;
   transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease);
 }
-:root:root [data-kettu-slot='composer-send']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 0 0 var(--isl-edge) !important; }
-:root:root [data-kettu-slot='composer-send']:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--isl-edge) !important; }
+:root:root [data-kettu-slot='composer-send']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up) !important; }
+:root:root [data-kettu-slot='composer-send']:active:not(:disabled) { transform: translateY(2px); box-shadow: none !important; }
 :root:root [data-kettu-slot='composer-send']:disabled {
   background: var(--button-secondary-bg) !important;
   color: var(--text-tertiary) !important;
-  box-shadow: 0 2px 0 0 var(--isl-sand) !important;
+  box-shadow: var(--isl-lift) !important;
 }
-:root:root [data-kettu-slot='composer-send'][data-stop] { background: #fc736d !important; color: #4a1010 !important; box-shadow: 0 3px 0 0 #b8433e !important; }
+:root:root [data-kettu-slot='composer-send'][data-stop] { background: #fc736d !important; color: #4a1010 !important; box-shadow: var(--isl-lift) !important; }
 
 /* ===== 5. 消息 ===== */
 :root:root [data-kettu-slot='message-user-bubble'] {
@@ -1641,18 +1654,17 @@
 :root:root [data-kettu-slot='message-agent'] h3 { font-weight: 800; }
 :root:root [data-kettu-slot='message-agent'] blockquote {
   border: 0;
-  border-left: 5px solid var(--primary-from) !important;
   box-shadow: none !important;
-  border-radius: var(--radius-xs) var(--radius-card) var(--radius-card) var(--radius-xs);
-  background: var(--message-user-bg);
-  padding: 10px 16px;
+  border-radius: var(--radius-card) !important;
+  background: linear-gradient(var(--primary-from), var(--primary-from)) 10px center / 5px calc(100% - 20px) no-repeat, var(--message-user-bg);
+  padding: 10px 16px 10px 26px;
 }
 :root:root [data-kettu-slot='message-agent'] li::marker { color: var(--control-on); font-weight: 800; }
 :root:root [data-streamdown='inline-code'] { border-radius: var(--radius-sm); font-weight: 600; }
 :root:root [data-streamdown='horizontal-rule'] { height: 8px; border: 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
 /* 表格：圆角小黑板 */
 :root:root [data-table-scroll] {
-  border: 2px solid var(--border-default);
+  border: 2px solid transparent;
   border-radius: var(--radius-card);
   background: var(--bg-surface);
   box-sizing: border-box;
@@ -1664,8 +1676,8 @@
 :root:root [data-table-scroll] tbody tr:last-child :is(td) { border-bottom: 0; }
 /* 代码块：三颗彩豆 + 奶油标题栏 */
 :root:root [data-kettu-slot='code-block'] {
-  border: 2px solid var(--code-block-border);
-  box-shadow: 0 3px 0 0 var(--isl-sand);
+  border: 2px solid transparent;
+  box-shadow: var(--isl-puff);
 }
 :root:root [data-streamdown='code-block-header'] {
   background-image: radial-gradient(circle at 18px 50%, #fc736d 0 5px, transparent 5.6px), radial-gradient(circle at 34px 50%, #f7cd67 0 5px, transparent 5.6px), radial-gradient(circle at 50px 50%, #8ac68a 0 5px, transparent 5.6px);
@@ -1675,30 +1687,30 @@
 }
 /* 工具步骤与改动卡片 */
 :root:root .ui-tcc-group__head { border-radius: var(--radius); font-weight: 600; }
-:root:root .ui-tcc__icon { border: 2px solid var(--border-default); border-radius: var(--radius); background: var(--bg-surface); box-shadow: 0 2px 0 0 var(--isl-sand); }
+:root:root .ui-tcc__icon { border: 2px solid transparent; border-radius: var(--radius); background: var(--bg-surface); box-shadow: var(--isl-lift); }
 :root:root .ui-ansc__action { border-radius: var(--radius); }
 :root:root .ui-ansc__action:hover { background: var(--bg-selected); }
-:root:root [data-kettu-slot='subagent-result'] { border: 2px solid var(--border-default); }
+:root:root [data-kettu-slot='subagent-result'] { border: 2px solid transparent; }
 
 /* ===== 6. 按钮：游戏按键 ===== */
 :root:root [data-kettu-slot='button'] { transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease), background-color 0.15s; }
-:root:root [data-kettu-slot='button'][data-variant='default'] { box-shadow: 0 3px 0 0 var(--isl-edge); font-weight: 800; }
-:root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 0 0 var(--isl-edge); }
-:root:root [data-kettu-slot='button'][data-variant='default']:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--isl-edge); }
-:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']) { box-shadow: inset 0 0 0 2px var(--button-outline-border), 0 2px 0 0 var(--isl-sand); }
-:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand); }
+:root:root [data-kettu-slot='button'][data-variant='default'] { box-shadow: var(--isl-lift); font-weight: 800; }
+:root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
+:root:root [data-kettu-slot='button'][data-variant='default']:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']) { box-shadow: var(--isl-lift); }
+:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
 :root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):active:not(:disabled) { transform: translateY(1px); }
-:root:root [data-kettu-slot='button'][data-variant='destructive'] { box-shadow: 0 3px 0 0 color-mix(in srgb, var(--danger) 62%, #2a0c0c); }
+:root:root [data-kettu-slot='button'][data-variant='destructive'] { box-shadow: var(--isl-lift); }
 
 /* ===== 7. 开关、勾选、单选、分段 ===== */
-:root:root [data-kettu-slot='switch'] { box-shadow: inset 0 2px 4px rgba(90, 60, 25, 0.24) !important; }
-:root:root [data-kettu-slot='switch']:is([data-checked], [aria-checked='true']) { background: #6fba2c !important; box-shadow: inset 0 2px 4px rgba(50, 90, 15, 0.32) !important; }
+:root:root [data-kettu-slot='switch'] { box-shadow: none !important; }
+:root:root [data-kettu-slot='switch']:is([data-checked], [aria-checked='true']) { background: #6fba2c !important; box-shadow: none !important; }
 :root:root [data-kettu-slot='switch-thumb'] { border: 2px solid rgba(121, 96, 58, 0.42); background: #fffdf4; }
 :root:root [data-kettu-slot='switch']:is([data-checked], [aria-checked='true']) [data-kettu-slot='switch-thumb'] { border-color: #4c8518; }
 :root:root [data-kettu-slot='checkbox'] { border-width: 2px; border-radius: var(--radius-xs); }
 :root:root [data-kettu-slot='radio']:not([data-variant='tile']) { border-width: 2px; border-radius: var(--radius-sm); }
-:root:root .ui-segc__track { border-radius: var(--radius) !important; background: var(--tab-track-bg) !important; box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.14) !important; }
-:root:root .ui-segc__pill { border-radius: var(--radius) !important; background: var(--bg-surface) !important; box-shadow: inset 0 0 0 2px var(--primary-from) !important; }
+:root:root .ui-segc__track { border-radius: var(--radius) !important; background: var(--tab-track-bg) !important; box-shadow: none !important; }
+:root:root .ui-segc__pill { border-radius: var(--radius) !important; background: var(--isl-mark) !important; box-shadow: none !important; }
 :root:root .ui-segc.ui-segc { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-segc.ui-segc .ui-segc__scroller { padding: 2px; border-radius: var(--radius-card); }
 :root:root .ui-segc__opt { border-radius: var(--radius) !important; font-weight: 600; }
@@ -1709,31 +1721,31 @@
 /* ===== 8. 输入控件：黄色焦点 ===== */
 :root:root :is([data-kettu-slot='input'], [data-kettu-slot='textarea'], [data-kettu-slot='select'], .ui-ss-select, .kettu-settings__search):not([data-slot='input-group-control']) { border-radius: var(--radius); }
 :root:root .ui-ss-select,
-:root:root .kettu-settings__search { box-shadow: inset 0 0 0 2px var(--border-default), 0 2px 0 0 var(--isl-sand) !important; border-color: transparent !important; font-weight: 600; }
-:root:root .ui-ss-select:is(:hover, [aria-expanded='true']) { box-shadow: inset 0 0 0 2px var(--primary-from), 0 2px 0 0 var(--isl-sand) !important; }
-:root:root .kettu-settings__search:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important; }
+:root:root .kettu-settings__search { box-shadow: inset 0 0 0 1.5px var(--border-default) !important; border-color: transparent !important; font-weight: 600; }
+:root:root .ui-ss-select:is(:hover, [aria-expanded='true']) { box-shadow: inset 0 0 0 2px var(--isl-focus) !important; }
+:root:root .kettu-settings__search:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 
 /* ===== 9. 浮层：菜单、弹窗、提示 ===== */
 :root:root [data-kettu-slot='popover'],
 :root:root .ui-as-popover,
 :root:root .ui-ccc__menu-panel {
-  border: 2px solid var(--isl-line) !important;
+  border: 2px solid transparent !important;
   border-radius: var(--radius-card) !important;
-  box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important;
+  box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important;
 }
 :root:root [data-kettu-slot='menu-item'],
 :root:root .ui-as-menu__item,
 :root:root .ui-ccc__option { border-radius: var(--radius) !important; font-weight: 600; }
 :root:root .ui-ccc__menu-fill { border-radius: var(--radius) !important; background: var(--bg-selected) !important; }
 :root:root [data-kettu-slot='menu-item'][data-highlighted]:not([data-variant='destructive']) { background: var(--bg-selected); }
-:root:root [data-kettu-slot='dialog'] { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl); corner-shape: squircle; }
+:root:root [data-kettu-slot='dialog'] { border: 2px solid transparent; border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: 700; padding: 6px 13px; }
 :root:root [data-kettu-slot='kbd'],
 :root:root kbd { border-radius: var(--radius-sm); font-weight: 700; }
 :root:root [data-kettu-slot='badge'] { font-weight: 700; }
 
 /* ===== 10. 设置 ===== */
-:root:root .kettu-settings.ui-as[data-settings-dialog] { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl); corner-shape: squircle; }
+:root:root .kettu-settings.ui-as[data-settings-dialog] { border: 2px solid transparent; border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root .kettu-settings .kettu-settings__nav { background: var(--bg-sidebar) !important; }
 :root:root .kettu-settings .kettu-settings__title { font-weight: 800; }
 :root:root .kettu-settings .k-page-head .ui-as-page-title { width: fit-content; padding-bottom: 11px; font-weight: 800; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
@@ -1748,23 +1760,23 @@
   background: #8acb4e;
   transform: rotate(-12deg);
 }
-:root:root .kettu-settings .ui-sg-card { border: 2px solid var(--border-default); border-radius: var(--radius-card); box-shadow: 0 3px 0 0 var(--isl-sand); }
+:root:root .kettu-settings .ui-sg-card { border: 2px solid transparent; border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
 :root:root .kettu-settings .ui-sg-label { font-weight: 500; }
 :root:root .kettu-settings .ui-sg-label > b { font-weight: 700; }
 :root:root .kettu-settings .ui-sg-label > small { font-weight: 500; }
 :root:root .kettu-settings .kettu-settings__close:hover { background: #fc736d; color: #4a1010; }
 
 /* 数字框与下拉框同一副模样 */
-:root:root .k-numfield .k-input.ui-sg-input { border-radius: var(--radius); border-color: transparent; box-shadow: inset 0 0 0 2px var(--border-default), 0 2px 0 0 var(--isl-sand) !important; font-weight: 600; }
-:root:root .k-numfield .k-input.ui-sg-input:focus { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important; }
+:root:root .k-numfield .k-input.ui-sg-input { border-radius: var(--radius); border-color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-default) !important; font-weight: 600; }
+:root:root .k-numfield .k-input.ui-sg-input:focus { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 /* 模型选择器 */
-:root:root .ui-mdpc__pop { border: 2px solid var(--isl-line) !important; border-radius: var(--radius-card) !important; box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important; }
+:root:root .ui-mdpc__pop { border: 2px solid transparent !important; border-radius: var(--radius-card) !important; box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important; }
 :root:root .ui-mdpc__trigger { border-radius: var(--radius); font-weight: 700; }
 :root:root .ui-mdpc__option,
 :root:root .ui-mdpc__fill,
 :root:root .ui-mdpc__toggle { border-radius: var(--radius); }
 :root:root .ui-mdpc__title-name { font-weight: 700; }
-:root:root .ui-mdpc__switch { border-radius: var(--radius-pill) !important; box-shadow: inset 0 1px 3px rgba(90, 60, 25, 0.24); }
+:root:root .ui-mdpc__switch { border-radius: var(--radius-pill) !important; box-shadow: none; }
 :root:root .ui-mdpc__switch::after { border-radius: var(--radius-pill) !important; }
 :root:root .ui-mdpc__toggle[aria-checked='true'] .ui-mdpc__switch { background: #6fba2c; }
 :root:root .kettu-mode-switch { border-radius: var(--radius-card); }
@@ -1778,10 +1790,10 @@
 :root:root [data-kettu-slot='file-tree-row'],
 :root:root [data-kettu-slot='git-change-row'] { border-radius: var(--radius); }
 :root:root .ui-as-page-title { font-weight: 800; }
-:root:root :is([data-kettu-slot='overview-card'], [data-kettu-slot='usage-chart']) { box-shadow: 0 0 0 2px var(--border-default), 0 4px 0 1px var(--isl-sand) !important; border-color: transparent; }
-:root:root [data-kettu-slot='tabs'] [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { box-shadow: inset 0 0 0 2px var(--primary-from); }
-:root:root :is(.ui-buttonc, .mx-get) { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px var(--button-outline-border), 0 2px 0 0 var(--isl-sand); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
-:root:root :is(.ui-buttonc, .mx-get):hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand); }
+:root:root :is([data-kettu-slot='overview-card'], [data-kettu-slot='usage-chart']) { box-shadow: var(--isl-puff) !important; border-color: transparent; }
+:root:root [data-kettu-slot='tabs'] [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { background: var(--isl-mark); box-shadow: none; }
+:root:root :is(.ui-buttonc, .mx-get) { border-radius: var(--radius-pill); font-weight: 700; box-shadow: var(--isl-lift); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
+:root:root :is(.ui-buttonc, .mx-get):hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
 
 /* ===== 12. 图标：彩色手绘图标在彩底上保持清楚 ===== */
 :root:root svg[data-kettu-theme-icon] { overflow: visible; }
@@ -1812,7 +1824,7 @@
 ) {
   border-color: transparent !important;
   border-radius: var(--radius) !important;
-  box-shadow: inset 0 0 0 2px var(--border-default), inset 0 3px 0 0 var(--isl-dip) !important;
+  box-shadow: inset 0 0 0 1.5px var(--border-default) !important;
   transition: box-shadow 0.18s var(--isl-ease);
 }
 :root:root :is(
@@ -1825,7 +1837,7 @@
   .mk4-search, .mx-key-input, .mx-tool-search, .pf-input, .ss-textarea, .ui-as-search,
   .ui-sg-input, .ui-sg-url, .ui-sm-search
 ):hover:not(:focus-within) {
-  box-shadow: inset 0 0 0 2px var(--border-strong), inset 0 3px 0 0 var(--isl-dip) !important;
+  box-shadow: inset 0 0 0 2px var(--border-strong) !important;
 }
 :root:root :is(
   .k-agy-url, .k-al-search, .k-ar-search, .k-beta-textarea, .k-ext-mcp__input, .k-mcp-search,
@@ -1838,7 +1850,7 @@
   .ui-sg-input, .ui-sg-url, .ui-sm-search
 ):is(:focus, :focus-within) {
   outline: none;
-  box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important;
+  box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important;
 }
 /* 次要按钮：木片按键 */
 :root:root :is(
@@ -1852,7 +1864,7 @@
   border-color: transparent !important;
   border-radius: var(--button-radius) !important;
   font-weight: 700;
-  box-shadow: inset 0 0 0 2px var(--button-outline-border), 0 2px 0 0 var(--isl-sand) !important;
+  box-shadow: var(--isl-lift) !important;
   transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease);
 }
 :root:root :is(
@@ -1864,7 +1876,7 @@
   .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn
 ):hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand) !important;
+  box-shadow: var(--isl-lift-up) !important;
 }
 :root:root :is(
   .fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback,
@@ -1875,7 +1887,7 @@
   .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn
 ):active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: inset 0 0 0 2px var(--primary-from), 0 0 0 0 transparent !important;
+  box-shadow: 0 0 0 0 transparent !important;
 }
 :root:root :is(
   .fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback,
@@ -1885,7 +1897,7 @@
   .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get,
   .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn
 ):disabled {
-  box-shadow: inset 0 0 0 2px var(--border-subtle) !important;
+  box-shadow: none !important;
   transform: none;
 }
 /* 图标按钮：圆角小贝壳 */
@@ -1922,9 +1934,9 @@
   .mx-fcard, .mx-feat, .mx-md-card, .mx-pcard, .mx-pubcard, .pf-box,
   .pf-card, .pf-lcard, .ss-card, .ss-summary-card, .topo-chaincard, .ui-sg-card
 ) {
-  border: 2px solid var(--border-default) !important;
+  border: 2px solid transparent !important;
   border-radius: var(--radius-card) !important;
-  box-shadow: 0 3px 0 0 var(--isl-sand) !important;
+  box-shadow: var(--isl-puff) !important;
 }
 :root:root :is(
   .k-alert, .k-beta-callout, .k-beta-well, .k-mcp-notice, .k-native-alert, .k-notice,
@@ -1949,7 +1961,7 @@
 ):hover {
   transform: translateY(-3px);
   border-color: var(--primary-from) !important;
-  box-shadow: 0 6px 0 0 var(--isl-sand) !important;
+  box-shadow: var(--isl-lift-up) !important;
 }
 /* 徽章与标签：糖果贴纸，描边跟随自身文字颜色 */
 :root:root :is(
@@ -1988,7 +2000,7 @@
 ) {
   border-radius: var(--radius-sm) !important;
   font-weight: 700;
-  box-shadow: inset 0 0 0 1.5px var(--border-default), 0 1.5px 0 0 var(--isl-sand) !important;
+  box-shadow: inset 0 0 0 1.5px var(--border-default) !important;
 }
 /* 列表行：圆润，选中时像被荧光笔圈住 */
 :root:root :is(
@@ -2025,7 +2037,6 @@
 ):is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']) {
   background-color: var(--bg-selected);
   font-weight: 700;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 50%, transparent);
 }
 /* 浮层：厚边奶油板 */
 :root:root :is(
@@ -2033,9 +2044,9 @@
   .kettu-host-menu-pop, .kettu-plan-pop, .kfc-sel-pop, .kp-review-pop, .ks-reply-pop, .mx-menu,
   .ui-as-user-pop, .ui-cmc__card, .ui-drpc__pop, .ui-mdpc__fly, .ui-pmc__pop
 ) {
-  border: 2px solid var(--isl-line) !important;
+  border: 2px solid transparent !important;
   border-radius: var(--radius-card) !important;
-  box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
+  box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
 }
 /* 分段切换 */
 :root:root :is(
@@ -2046,14 +2057,14 @@
   border-color: transparent !important;
   border-radius: var(--radius) !important;
   background-color: var(--tab-track-bg) !important;
-  box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.16) !important;
+  box-shadow: none !important;
 }
 :root:root :is(
   .kettu-ctx__plan-thumb, .mx-seg__pill, .ui-mdpc__thumb, [data-slot='segmented-thumb']
 ) {
   border-radius: var(--radius) !important;
-  background-color: var(--bg-surface) !important;
-  box-shadow: inset 0 0 0 2px var(--primary-from) !important;
+  background-color: var(--isl-mark) !important;
+  box-shadow: none !important;
 }
 /* 进度条：装着彩色糖棍的管子 */
 :root:root :is(
@@ -2062,21 +2073,21 @@
   .mx-conn-device__bar, .mx-ctxbar, .pf-meter
 ) {
   border-radius: var(--radius-pill) !important;
-  box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.28);
+  box-shadow: none;
 }
 :root:root :is(
   .k-beta-fill, .k-mig-progress-fill, .k-ov-mini-bar__fill, .k-pub-storage__fill, .kb-meter__fill, .kettu-assign-mode-panel__fill,
   .kettu-imp__progress-fill, .kettu-limit__fill, .ks-genui-progress__fill, .ks-storage-fill, .mx-conn-device__fill, [data-slot='progress-indicator']
 ) {
   border-radius: var(--radius-pill) !important;
-  background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0 5px, transparent 5px 11px);
+  background-image: none;
 }
 
 /* ===== 21. 原生组件件：弹窗、菜单、选择、勾选 ===== */
 :root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], [data-slot='popover-content'], .ui-as-menu.ui-as-popover) {
-  border: 2px solid var(--isl-line) !important;
+  border: 2px solid transparent !important;
   border-radius: var(--radius-card) !important;
-  box-shadow: 0 4px 0 0 var(--isl-sand), 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
+  box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
 }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { border-radius: var(--radius) !important; font-weight: 600; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] > svg { transform: rotate(-8deg) scale(1.12); }
@@ -2091,24 +2102,24 @@
 :root:root [data-slot='combobox-trigger'] { border-radius: var(--radius); font-weight: 600; }
 :root:root [data-slot='input-group'] { border-radius: var(--radius); }
 :root:root [data-slot='combobox-chip'] { border-radius: var(--radius-pill); font-weight: 700; }
-:root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) { border: 2px solid var(--isl-line); border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
+:root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) { border: 2px solid transparent; border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
 :root:root :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) { font-weight: 800; }
 :root:root [data-slot='alert-dialog-media'] { border-radius: 50% 50% 50% 14px; }
 :root:root [data-slot='alert'] { border-width: 2px; border-radius: var(--radius-card); }
 :root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: 700; }
-:root:root [data-slot='toggle-group'] { border-radius: var(--radius-card); background-color: var(--tab-track-bg); box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.16); }
+:root:root [data-slot='toggle-group'] { border-radius: var(--radius-card); background-color: var(--tab-track-bg); box-shadow: none; }
 :root:root [data-slot='toggle-group-item'] { border-radius: var(--radius); font-weight: 600; }
 :root:root [data-slot='checkbox'] { transition: transform 0.2s var(--isl-spring); }
 :root:root [data-slot='checkbox'][data-checked] { border-color: #5a9e1e; background: #6fba2c; color: #fffdf4; transform: scale(1.06); }
 :root:root [data-slot='radio-group-item'][data-checked] { border-color: var(--control-on); }
 :root:root [data-slot='radio-group-tile'] { border-width: 2px; border-radius: var(--radius-card); }
-:root:root [data-slot='radio-group-tile'][data-checked] { border-color: var(--primary-from); box-shadow: 0 3px 0 0 var(--isl-sand); }
+:root:root [data-slot='radio-group-tile'][data-checked] { border-color: var(--primary-from); box-shadow: var(--isl-puff); }
 :root:root :is(.k-radio__mark, .fa-opt__radio, .k-arts__chk, .k-art__chk) { border-width: 2px; border-radius: var(--radius-sm); }
-:root:root [data-slot='progress-track'] { border-radius: var(--radius-pill); box-shadow: inset 0 1px 2px rgba(90, 60, 25, 0.28); }
-:root:root .ui-buttonc[data-variant='primary'] { background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 800; box-shadow: 0 3px 0 0 var(--isl-edge) !important; }
-:root:root .ui-buttonc[data-variant='primary']:hover:not(:disabled) { background: var(--primary-hover-from) !important; box-shadow: 0 4px 0 0 var(--isl-edge) !important; }
-:root:root .ui-buttonc[data-variant='primary']:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--isl-edge) !important; }
-:root:root .ui-sg-danger { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--danger) 26%, transparent); }
+:root:root [data-slot='progress-track'] { border-radius: var(--radius-pill); box-shadow: none; }
+:root:root .ui-buttonc[data-variant='primary'] { background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 800; box-shadow: var(--isl-lift) !important; }
+:root:root .ui-buttonc[data-variant='primary']:hover:not(:disabled) { background: var(--primary-hover-from) !important; box-shadow: var(--isl-lift-up) !important; }
+:root:root .ui-buttonc[data-variant='primary']:active:not(:disabled) { transform: translateY(2px); box-shadow: none !important; }
+:root:root .ui-sg-danger { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent); }
 
 /* ===== 22. 侧边栏细节 ===== */
 :root:root .ui-as-search { border-radius: var(--radius); }
@@ -2155,51 +2166,57 @@
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(2) { animation-delay: 0.2s; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(3) { animation-delay: 0.4s; }
 :root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: var(--radius-pill); background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: 700; min-height: 30px; box-sizing: border-box; }
-:root:root .ks-jump { border-radius: 50% !important; background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--isl-line), 0 3px 0 0 var(--isl-sand) !important; }
+:root:root .ks-jump { border-radius: 50% !important; background: var(--bg-surface); box-shadow: var(--isl-puff) !important; }
 :root:root .ks-title { font-weight: 800; }
 :root:root .ks-reply-pill { transition: transform 0.18s var(--isl-ease); }
 :root:root .ks-reply-pill:hover { transform: translateY(-2px); }
 :root:root :is(.ks-changes, .ks-plan) { border-radius: var(--radius-card); }
 :root:root .ks-plan__label { font-weight: 800; }
-:root:root .kettu-queue__card { box-shadow: inset 0 0 0 2px var(--border-default) !important; }
+:root:root .kettu-queue__card { box-shadow: var(--isl-puff) !important; }
 :root:root [data-streamdown='strong'] { font-weight: 800; }
-:root:root [data-streamdown='image'] { border: 4px solid var(--bg-surface); border-radius: var(--radius-card); box-shadow: 0 0 0 2px var(--border-default), 0 4px 0 2px var(--isl-sand); }
+:root:root [data-streamdown='image'] { border: 4px solid var(--bg-surface); border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
 /* 智能体工作时，一条小船沿着输入框上沿来回航行 */
 :root:root [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop]):not(:has([data-kettu-slot='composer-tray'][data-open])) .ui-ccc { position: relative; }
 :root:root [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop]):not(:has([data-kettu-slot='composer-tray'][data-open])) .ui-ccc::before {
   content: '';
   position: absolute;
   z-index: 2;
-  top: -23px;
+  top: calc(-3px - var(--isl-trip-h));
   left: 28px;
   right: 28px;
-  height: 25px;
-  background: var(--isl-boat) no-repeat 0 100% / 34px 24px;
+  height: var(--isl-trip-h);
+  background: var(--isl-ship) no-repeat 0 100% / var(--isl-trip-w) var(--isl-trip-h);
   pointer-events: none;
-  animation: isl-sail 22s ease-in-out infinite alternate, isl-bob 2.6s ease-in-out infinite;
+  animation: isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring);
 }
-@keyframes isl-sail { from { background-position-x: 0; } to { background-position-x: 100%; } }
+/* 开到头就掉头：后半程整条航线左右翻过来 */
+@keyframes isl-sail {
+  0% { background-position-x: 0; scale: 1 1; }
+  49.99% { background-position-x: 100%; scale: 1 1; }
+  50% { background-position-x: 0; scale: -1 1; }
+  100% { background-position-x: 100%; scale: -1 1; }
+}
 @keyframes isl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 @keyframes isl-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 
 /* ===== 24. 搜索面板 ===== */
 :root:root .ui-cmc__card { border-width: 2px !important; border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
-:root:root .ui-cmc__pill { border-radius: var(--radius); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 50%, transparent); }
+:root:root .ui-cmc__pill { border-radius: var(--radius); }
 :root:root .ui-cmc__name { font-weight: 600; }
 :root:root .ui-cmc__label { font-weight: 800; }
 :root:root .ui-cmc__scope { box-shadow: none; }
-:root:root .ui-cmc__scope:is([aria-selected='true'], [aria-checked='true'], [aria-pressed='true'], [data-active]) { background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--primary-from); }
+:root:root .ui-cmc__scope:is([aria-selected='true'], [aria-checked='true'], [aria-pressed='true'], [data-active]) { background: var(--isl-mark); box-shadow: none; }
 
 /* ===== 25. 右侧面板：文件、Git、终端、网页 ===== */
 :root:root .kp-stab { border-radius: var(--radius); font-weight: 600; }
 :root:root .kp-ftab { border-radius: var(--radius); font-weight: 600; }
-:root:root .kp-ftab:is([aria-selected='true'], [data-active='true']) { background: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--primary-from); }
-:root:root .kp-addr { border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--border-default), inset 0 3px 0 0 var(--isl-dip) !important; }
-:root:root .kp-addr:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(255, 204, 0, 0.2) !important; }
+:root:root .kp-ftab:is([aria-selected='true'], [data-active='true']) { background: var(--isl-mark); box-shadow: none; }
+:root:root .kp-addr { border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--border-default) !important; }
+:root:root .kp-addr:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 :root:root .kp-node { border-radius: var(--radius); font-weight: 600; }
 :root:root .kp-node > svg, :root:root .kp-node > img { transition: transform 0.22s var(--isl-spring); }
 :root:root .kp-node:hover > svg, :root:root .kp-node:hover > img { transform: scale(1.14) rotate(-5deg); }
-:root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 2px solid var(--isl-line); border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: inset 0 3px 0 0 var(--isl-dip); box-sizing: border-box; }
+:root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 2px solid transparent; border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: none; box-sizing: border-box; }
 :root:root [data-kettu-region='bottom-dock'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='diff-view'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='git-change-row'] { font-weight: 600; }
@@ -2215,8 +2232,8 @@
 :root:root [data-kettu-slot='artifact-card']:has(> .k-art__open, > .k-art__panel, .k-art__panel) { box-shadow: none !important; }
 :root:root .k-art,
 :root:root .k-art__open { border-radius: var(--radius-card) !important; }
-:root:root .k-art__open { border: 2px solid var(--border-default) !important; box-shadow: 0 4px 0 0 var(--isl-sand) !important; }
-:root:root .k-art:hover .k-art__open { border-color: var(--primary-from) !important; box-shadow: 0 6px 0 0 var(--isl-sand) !important; }
+:root:root .k-art__open { border: 2px solid transparent !important; box-shadow: var(--isl-puff) !important; }
+:root:root .k-art:hover .k-art__open { border-color: var(--primary-from) !important; box-shadow: var(--isl-lift-up) !important; }
 :root:root .k-th { --t: var(--primary-from) !important; --sketch-on-accent: var(--primary-foreground) !important; }
 :root:root .k-art__panel { border-radius: var(--radius-card) !important; }
 :root:root .k-art__name { font-weight: 800; }
@@ -2232,7 +2249,7 @@
 :root:root :is(.k-avatar, [data-kettu-slot='avatar']):hover { transform: rotate(-5deg) scale(1.05); }
 
 /* ===== 27. 提示条 ===== */
-:root:root .ui-ts__card { border: 2px solid color-mix(in srgb, var(--toast-foreground) 22%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 4px 0 0 rgba(40, 26, 12, 0.4), 0 14px 28px -10px rgba(40, 26, 12, 0.4) !important; }
+:root:root .ui-ts__card { border: 2px solid color-mix(in srgb, var(--toast-foreground) 22%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 14px 28px -10px rgba(40, 26, 12, 0.4) !important; }
 :root:root .ui-ts__title { font-weight: 800; }
 :root:root .ui-ts__action { border-radius: var(--radius-pill); font-weight: 800; }
 :root:root .ui-ts__timer { border-radius: var(--radius-pill); }
@@ -2290,8 +2307,8 @@
 /* ===== 32. 主机、账号与额度 ===== */
 /* 电脑切换栏：和账号栏一样是块实底木牌 */
 :root:root .kettu-host-foot { border-top-color: transparent; background: none; }
-:root:root .kettu-host-bar { background-color: var(--bg-surface); box-shadow: inset 0 0 0 2px var(--isl-line), 0 3px 0 0 var(--isl-sand); color: var(--text-primary); }
-:root:root .kettu-host-bar:hover { background-color: var(--bg-raised); box-shadow: inset 0 0 0 2px var(--primary-from), 0 3px 0 0 var(--isl-sand); }
+:root:root .kettu-host-bar { background-color: var(--bg-surface); box-shadow: var(--isl-puff); color: var(--text-primary); }
+:root:root .kettu-host-bar:hover { background-color: var(--bg-raised); box-shadow: var(--isl-lift-up); }
 :root:root .kettu-host-bar__chev { transition: transform 0.24s var(--isl-spring); }
 :root:root .kettu-host-bar:hover .kettu-host-bar__chev { transform: translateY(2px); }
 :root:root .kettu-plan-group { border-radius: var(--radius-card); }
@@ -2307,7 +2324,7 @@
 :root:root .ui-mdpc__head { font-weight: 700; }
 :root:root .ui-mdpc__check { color: #5a9e1e; }
 :root:root[data-theme='dark'] .ui-mdpc__check { color: #a6db7c; }
-:root:root .ui-mdpc__fill { background: var(--bg-selected); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 50%, transparent); }
+:root:root .ui-mdpc__fill { background: var(--bg-selected); }
 :root:root .ui-mdpc__settings,
 :root:root .ui-mdpc__foot { border-top-color: transparent !important; box-shadow: none; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
 :root:root .ui-mdpc__toggle-icon { transition: transform 0.26s var(--isl-spring); }
@@ -2318,12 +2335,11 @@
 :root:root .ui-mdpc__search { border-bottom-color: transparent; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
 :root:root .kettu-agent-picker__agent { border-radius: var(--radius); transition: transform 0.2s var(--isl-spring); }
 :root:root .kettu-agent-picker__agent:hover { transform: scale(1.08); }
-:root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent); }
+:root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-bar { width: 5px; border-radius: var(--radius-pill); }
 :root:root .kettu-agent-picker__rtip { border-radius: var(--radius); font-weight: 700; }
-:root:root :is(.k-ef-classic__track, .k-ef-morph__capsule) { box-shadow: inset 0 2px 3px rgba(90, 60, 25, 0.2); }
-:root:root :is(.k-ef-classic__thumb, .k-ef-morph__thumb) { box-shadow: 0 0 0 2px var(--primary-from), 0 3px 0 1px var(--isl-sand); }
+:root:root :is(.k-ef-classic__track, .k-ef-morph__capsule) { box-shadow: none; }
 :root:root .k-ef-set__card { transition: transform 0.2s var(--isl-ease); }
 :root:root .k-ef-set__card:hover { transform: translateY(-2px); }
 :root:root .kettu-ctx__tier { font-weight: 700; }
@@ -2341,7 +2357,7 @@
 :root:root .k-relay-node { border-radius: var(--radius-card); }
 :root:root .k-native-tile, :root:root .k-mkt-kettu-tile { border-radius: 42% !important; }
 :root:root .k-mem__field { border-radius: var(--radius); }
-:root:root .k-mem__savebar { border: 2px solid var(--isl-line); border-radius: var(--radius-card); box-shadow: 0 4px 0 0 var(--isl-sand); }
+:root:root .k-mem__savebar { border: 2px solid transparent; border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
 :root:root .k-vt-color { border-radius: var(--radius); }
 :root:root .kettu-sd { border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root .kettu-sd__foot { border-top-color: transparent; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
@@ -2355,10 +2371,10 @@
 :root:root .kp-find__mode { border-radius: var(--radius); font-weight: 700; }
 :root:root .kr-section { border-radius: var(--radius-card); }
 :root:root .kr-bar { border-radius: var(--radius-pill); }
-:root:root .kr-raw { border: 2px solid var(--border-default); border-radius: var(--radius); }
+:root:root .kr-raw { border: 2px solid transparent; border-radius: var(--radius); }
 :root:root .k-ov-drawer__viewer { border-radius: var(--radius-card); }
 :root:root .k-ov-drawer__tab { border-radius: var(--radius); font-weight: 700; }
-:root:root .k-ov-drawer__tab:is([aria-selected='true'], [data-active='true']) { box-shadow: inset 0 0 0 2px var(--primary-from); }
+:root:root .k-ov-drawer__tab:is([aria-selected='true'], [data-active='true']) { background: var(--isl-mark); box-shadow: none; }
 :root:root .k-ov-callout-danger { border-radius: var(--radius-card); box-shadow: inset 5px 0 0 0 var(--danger); }
 :root:root .k-ov-cmd { border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border-default); }
 :root:root .k-ov-plan-diff, :root:root .k-ov-diff-file { border-radius: var(--radius); }
@@ -2390,7 +2406,7 @@
 :root:root .mk4-grp { border-top-color: transparent; }
 :root:root .mx-bi-drop, :root:root .mx-drop { border-width: 2px; border-style: dashed; border-color: var(--isl-line); border-radius: var(--radius-card); }
 :root:root .k-arts__bin { border-radius: var(--radius-card); }
-:root:root .k-arts__bulk-bar { border: 2px solid var(--isl-line); border-radius: var(--radius-pill); box-shadow: 0 4px 0 0 var(--isl-sand); }
+:root:root .k-arts__bulk-bar { border: 2px solid transparent; border-radius: var(--radius-pill); box-shadow: var(--isl-puff); }
 :root:root .k-u-qpick { border-radius: var(--radius); font-weight: 600; }
 :root:root .k-u__sync { font-weight: 600; }
 
@@ -2411,7 +2427,7 @@
 }
 :root:root[data-theme='dark'] {
   --isl-menu: #453a1c;
-  --isl-menu-mark: #5f4815;
+  --isl-menu-mark: #8a6a1c;
   --isl-menu-tip: #f7cd67;
 }
 :root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
@@ -2442,7 +2458,7 @@
 :root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-kettu-slot='dialog']) {
   border: 0;
   border-radius: var(--isl-r-xl) !important; corner-shape: squircle;
-  box-shadow: 0 0 0 2px var(--border-default), 0 20px 50px -12px rgba(61, 52, 40, 0.4) !important;
+  box-shadow: 0 20px 50px -12px rgba(61, 52, 40, 0.4) !important;
 }
 :root:root [data-kettu-slot='message-user-bubble'] {
   border-radius: var(--message-user-radius) var(--message-user-radius) var(--radius-xs) var(--message-user-radius);
@@ -2468,7 +2484,7 @@
 /* ===== 37. 活动栏 ===== */
 :root:root .kettu-ab-btn:hover > svg:first-child:not(.size-5) { transform: scale(1.08) rotate(-3deg); }
 :root:root .kettu-ab-btn:active > svg:first-child:not(.size-5) { transform: scale(0.94); }
-:root:root .kettu-ab-btn:is([aria-current='page'], [data-open]) > svg:first-child:not(.size-5) { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4.5px var(--focus); }
+:root:root .kettu-ab-btn:is([aria-current='page'], [data-open]) > svg:first-child:not(.size-5) { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4px var(--isl-ring); }
 :root:root .kettu-ab-btn:focus-visible { box-shadow: 0 0 0 2px var(--text-primary); }
 :root:root .kettu-ab-btn > .kettu-ab-badge { top: -3px; right: -4px; }
 :root:root .kettu-ab-btn > .kettu-ab-dot { top: 0; right: 0; }
@@ -2537,46 +2553,128 @@
 :root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--success); }
 :root:root .kettu-tray-quota__bar { width: 24px; height: 6px; }
 
-/* ===== 40. 智能体与系统标志：磁贴收在图标范围内 =====
+/* ===== 40. 智能体标志：饱满底色加奶白图形，镂空处透出亮色；自带品牌色的放在浅底上 =====
  * Kettu 没有给这些标志留主题接口，这里按图形开头认出是谁；认不出的保持原样。
  */
-:root:root svg:has(> path[d^='M 233.959793']) { --isl-logo: #f59d80; }
-:root:root svg:has(> path[d^='M9.064 3.344']) { --isl-logo: #9dadf3; }
-:root:root svg:has(> path[d^='M457.43,125.']) { --isl-logo: #c5c3b6; }
-:root:root svg:has(> path[d^='M0.58392448,']) { --isl-logo: #d0b988; }
-:root:root svg:has(> path[d^='M48.8354 10.']) { --isl-logo: #90cce2; }
-:root:root svg:has(> g > path[d^='M130.06,43.6']) { --isl-logo: #c6a4ef; }
-:root:root svg:has(> path[d^='M21.7202 0.9']) { --isl-logo: #8cdbc6; }
-:root:root svg:has(> path[d^='M7.99816 14.']) { --isl-logo: #9bd19b; }
-:root:root svg:has(> path[d^='M622.037 192']) { --isl-logo: #f3d272; }
-:root:root svg:has(> path[d^='M14 16h36v8H']) { --isl-logo: #fbb0be; }
-:root:root svg:has(> path[d^='M419.776 0.0']) { --isl-logo: #90cce2; }
-:root:root svg:has(> path[d^='M384 416H128']) { --isl-logo: #c5c3b6; }
-:root:root svg:has(> path[d^='M165.29 165.']) { --isl-logo: #8cdbc6; }
-:root:root svg:has(> g > path[d^='M8.07 1.333L']) { --isl-logo: #9dadf3; }
-:root:root svg:has(> g > path[d^='M2250 5084 c']) { --isl-logo: #f0ac7e; }
-:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { --isl-logo: #d0b988; }
-:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])):has(> path[d^='M0,0H11']) { --isl-logo: #90cce2; }
-:root:root :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c']), svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c']))) {
+:root:root svg:has(path[d^='M 233.959793 800']) { --isl-logo: #e8775a; }
+:root:root svg:has(path[d^='M2.25 2.25h11.5v']) { --isl-logo: #7da331; }
+:root:root svg:has(path[d^='M9.972 13.193h2.']) { --isl-logo: #3da08f; }
+:root:root svg:has(path[d^='M4.66949 9.56637']) { --isl-logo: #7384ea; }
+:root:root svg:has(path[d^='M56.4998 8.99805']) { --isl-logo: #9876d8; }
+:root:root svg:has(path[d^='M9.064 3.344a4.5']) { --isl-logo: #6679e4; }
+:root:root svg:has(path[d^='M1562.63,107.07h']) { --isl-logo: #2f9fd0; }
+:root:root svg:has(path[d^='m 297,6493 c -4,']) { --isl-logo: #c8603c; }
+:root:root svg:has(path[d^='m 26,275.93574 c']) { --isl-logo: #6b7bab; }
+:root:root svg:has(path[d^='M457.43,125.94L2']) { --isl-logo: #86705a; --isl-logo-in: #ffd84d; }
+:root:root svg:has(path[d^='M48.8354 10.0479']) { --isl-logo: #4b8bdc; }
+:root:root svg:has(path[d^='M0 1.25h8v0.75h-']) { --isl-logo: #3b98c8; }
+:root:root svg:has(path[d^='M1.84577e-10 100']) { --isl-logo: #33a09c; }
+:root:root svg:has(path[d^='M3.12109 11.0078']) { --isl-logo: #639f27; }
+:root:root svg:has(> g > text + line) { --isl-logo: #8a70d2; }
+:root:root svg:has(path[d^='M622.037 192.524']) { --isl-logo: #d98a35; }
+:root:root svg:has(> path[d^='M419.776 0.0']) { --isl-logo: #4a90dc; }
+:root:root svg:has(path[d^='M7.99816 14.2779']) { --isl-logo: #52a257; }
+:root:root svg:has(path[d^='M8.07 1.333L6.61']) { --isl-logo: #5a73e0; }
+:root:root svg:has(path[d^='M20.9093 19.3861']) { --isl-logo: #d27f36; }
+:root:root svg:has(path[d^='M0.58392448,14.9']) { --isl-logo: #75695c; }
+:root:root svg:has(path[d^='M25 15H35V16.75C']) { --isl-logo: #3fa454; }
+:root:root svg:has(path[d^='M9.39 13.9501L17']) { --isl-logo: #3c9ad0; }
+:root:root svg:has(path[d^='M17.383 5.422a7.']) { --isl-logo: #9876d8; }
+:root:root svg:has(path[d^='M11.5 6C7.02166']) { --isl-logo: #d98a35; }
+:root:root svg:has(path[d^='M14 46V18h8l10 1']) { --isl-logo: #8071e4; }
+:root:root svg:has(path[d^='M14 16h36v8H40v3']) { --isl-logo: #e06890; }
+:root:root svg:has(> path[d^='M384 416H128']) { --isl-logo: #86705a; }
+:root:root svg:has(path[d^='M165.29 165.29H5']) { --isl-logo: #33a090; }
+:root:root svg:has(path[d^='M2.63653 5.50522']) { --isl-logo: #5b6bea; }
+:root:root svg:has(path[d^='M5200 10404 c-24']) { --isl-logo: #43a05b; }
+:root:root svg:has(path[d^='M130.06,43.66h-3']) { --isl-logo: #8468d8; }
+:root:root svg:has(path[d^='M24 20.541H3.428']) { --isl-logo: #3aa574; }
+:root:root svg:has(path[d^='M0.5 5.5L2.5 8 0']) { --isl-logo: #5d8f6c; }
+:root:root svg:has(path[d^='M14.859 7.625C14']) { --isl-logo: #cfdfff; }
+:root:root svg:has(path[d^='M215.77 40.96C20']) { --isl-logo: #d3e6ff; }
+:root:root svg:has(path[d^='M14.1452 14.6818']) { --isl-logo: #e3eaff; }
+:root:root svg:has(path[d^='M26.1139 4.97856']) { --isl-logo: #ffdfe6; }
+:root:root svg:has(path[d^='M8.8147 5.35803H']) { --isl-logo: #ffefc4; }
+:root:root svg:has(> defs > [id$='-ring']) { --isl-logo: #e4defc; }
+:root:root :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M11.5 6C7.02166']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428']), svg:has(path[d^='M0.5 5.5L2.5 8 0']), svg:has(path[d^='M14.859 7.625C14']), svg:has(path[d^='M215.77 40.96C20']), svg:has(path[d^='M14.1452 14.6818']), svg:has(path[d^='M26.1139 4.97856']), svg:has(path[d^='M8.8147 5.35803H']), svg:has(> defs > [id$='-ring'])) {
   box-sizing: border-box;
   min-width: 16px;
   min-height: 16px;
   padding: 2.5px;
   border-radius: 42%;
-  background: var(--isl-logo);
+  background: radial-gradient(circle closest-side, var(--isl-logo-in, transparent) 56%, transparent 58%), var(--isl-logo);
 }
-:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { padding: 1.5px; }
-:root:root :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c']), svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c']))) path { fill: #4f3b2c !important; }
-:root:root svg:has(> path[d^='M384 416H128']) > path:first-child { opacity: 0.45; }
+:root:root svg:has(path[d^='M 233.959793 800']) { --isl-u: 25.000px; }
+:root:root svg:has(path[d^='M2.25 2.25h11.5v']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M9.972 13.193h2.']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M4.66949 9.56637']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M56.4998 8.99805']) { --isl-u: 2.354px; }
+:root:root svg:has(path[d^='M9.064 3.344a4.5']) { --isl-u: 0.417px; }
+:root:root svg:has(path[d^='M1562.63,107.07h']) { --isl-u: 7.542px; }
+:root:root svg:has(path[d^='m 297,6493 c -4,']) { --isl-u: 0.250px; }
+:root:root svg:has(path[d^='m 26,275.93574 c']) { --isl-u: 7.625px; }
+:root:root svg:has(path[d^='M457.43,125.94L2']) { --isl-u: 9.724px; }
+:root:root svg:has(path[d^='M48.8354 10.0479']) { --isl-u: 1.042px; }
+:root:root svg:has(path[d^='M0 1.25h8v0.75h-']) { --isl-u: 0.417px; }
+:root:root svg:has(path[d^='M1.84577e-10 100']) { --isl-u: 5.479px; }
+:root:root svg:has(path[d^='M3.12109 11.0078']) { --isl-u: 0.333px; }
+:root:root svg:has(> g > text + line) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M622.037 192.524']) { --isl-u: 18.750px; }
+:root:root svg:has(> path[d^='M419.776 0.0']) { --isl-u: 10.667px; }
+:root:root svg:has(path[d^='M7.99816 14.2779']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M8.07 1.333L6.61']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M20.9093 19.3861']) { --isl-u: 0.500px; }
+:root:root svg:has(path[d^='M0.58392448,14.9']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M25 15H35V16.75C']) { --isl-u: 0.833px; }
+:root:root svg:has(path[d^='M9.39 13.9501L17']) { --isl-u: 0.562px; }
+:root:root svg:has(path[d^='M17.383 5.422a7.']) { --isl-u: 0.458px; }
+:root:root svg:has(path[d^='M11.5 6C7.02166']) { --isl-u: 0.500px; }
+:root:root svg:has(path[d^='M14 46V18h8l10 1']) { --isl-u: 1.333px; }
+:root:root svg:has(path[d^='M14 16h36v8H40v3']) { --isl-u: 1.021px; }
+:root:root svg:has(> path[d^='M384 416H128']) { --isl-u: 7.333px; }
+:root:root svg:has(path[d^='M165.29 165.29H5']) { --isl-u: 12.250px; }
+:root:root svg:has(path[d^='M2.63653 5.50522']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M5200 10404 c-24']) { --isl-u: 20.000px; }
+:root:root svg:has(path[d^='M130.06,43.66h-3']) { --isl-u: 2.825px; }
+:root:root svg:has(path[d^='M24 20.541H3.428']) { --isl-u: 0.500px; }
+:root:root svg:has(path[d^='M0.5 5.5L2.5 8 0']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M14.859 7.625C14']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M215.77 40.96C20']) { --isl-u: 10.667px; }
+:root:root svg:has(path[d^='M14.1452 14.6818']) { --isl-u: 0.333px; }
+:root:root svg:has(path[d^='M26.1139 4.97856']) { --isl-u: 0.646px; }
+:root:root svg:has(path[d^='M8.8147 5.35803H']) { --isl-u: 0.583px; }
+:root:root svg:has(> defs > [id$='-ring']) { --isl-u: 0.500px; }
+:root:root svg:has(path[d^='M2250 5084 c-850']) { --isl-u: 9.938px; }
+:root:root :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M11.5 6C7.02166']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428']), svg:has(path[d^='M0.5 5.5L2.5 8 0']), svg:has(path[d^='M14.859 7.625C14']), svg:has(path[d^='M215.77 40.96C20']), svg:has(path[d^='M14.1452 14.6818']), svg:has(path[d^='M26.1139 4.97856']), svg:has(path[d^='M8.8147 5.35803H']), svg:has(> defs > [id$='-ring']), svg:has(path[d^='M2250 5084 c-850'])) > :not(defs) { filter: drop-shadow(0 calc(var(--isl-u) * 1.5) calc(var(--isl-u) * 1.1) rgba(70, 42, 18, 0.24)); }
+:root:root :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M11.5 6C7.02166']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428']), svg:has(path[d^='M0.5 5.5L2.5 8 0'])) { color: #fffdf2 !important; }
+:root:root :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428'])) :is(path, rect, circle, text) { fill: #fffdf2 !important; }
+:root:root :is(svg:has(path[d^='M236.014 20C260.']), svg:has(path[d^='M18.821 0H5.18A5']), svg:has(path[d^='M73.7371 42.5435']), svg:has(> rect + polyline[points^='36,24']), svg:has(path[d^='M27.9998324,34.6']), svg:has(path[d^='M54.2327 19.7626']), svg:has(path[d^='M1675 1246 c-112']), svg:has(path[d^='M6.53 4.412h5.88'])) { border-radius: 42%; overflow: hidden; min-width: 16px; min-height: 16px; }
+:root:root :is(svg:has(path[d^='M2.25 2.25h11.5v']) path:nth-of-type(2), svg:has(path[d^='M9.972 13.193h2.']) path:nth-of-type(2), svg:has(path[d^='M56.4998 8.99805']) rect, svg:has(path[d^='m 297,6493 c -4,']) path:nth-of-type(n + 3), svg:has(path[d^='M7.99816 14.2779']) path:nth-of-type(n + 2), svg:has(path[d^='M9.39 13.9501L17']) path[d^='M21.7202'], svg:has(path[d^='M165.29 165.29H5']) path:nth-of-type(3), svg:has(path[d^='M130.06,43.66h-3']) path:nth-of-type(2), svg:has(> g > text + line) circle) { fill: #ffd84d !important; }
+:root:root svg:has(path[d^='M130.06,43.66h-3']) path:nth-of-type(3) { fill: #bfeaff !important; }
+:root:root svg:has(path[d^='M11.5 6C7.02166']) path:nth-of-type(2), :root:root svg:has(path[d^='M0.5 5.5L2.5 8 0']) > path { stroke: #ffd84d !important; }
+:root:root svg:has(> path[d^='M384 416H128']) > path:first-child { fill: #ffd84d !important; }
 :root:root svg:has(> path[d^='M419.776 0.0']) > path:not([d^='M419.776']) { display: none; }
+:root:root svg:has(path[d^='M17.383 5.422a7.']) { background: radial-gradient(ellipse 15% 13% at 57% 40%, #4f3b2c 98%, transparent), #9876d8; }
+:root:root svg:has(path[d^='M14.859 7.625C14']) path { fill: #3d5fc4 !important; }
+/* 人像：棕红头发、肤色底 */
+:root:root svg:has(path[d^='M2250 5084 c-850']) { box-sizing: border-box; min-width: 16px; min-height: 16px; padding: 2px; border-radius: 42%; background: #ffc9ae; }
+:root:root svg:has(path[d^='M2250 5084 c-850']) path { fill: #8a4630 !important; }
+/* 侧栏里空闲的会话也保留颜色，只淡一点 */
+:root:root [data-kettu-slot='session-row'] .grayscale, :root:root [data-kettu-slot='session-row'] .grayscale > svg { filter: none !important; opacity: 0.85; }
+
+/* 系统标志 */
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { --isl-logo: #d0b988; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])):has(> path[d^='M0,0H11']) { --isl-logo: #90cce2; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { box-sizing: border-box; min-width: 16px; min-height: 16px; padding: 1.5px; border-radius: 42%; background: var(--isl-logo); }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) path { fill: #4f3b2c !important; }
 
 /* ===== 41. 智能体选择栏：磁贴大小、选中环都和活动栏一致 ===== */
 :root:root .kettu-agent-picker__agents { padding-block: 5px; gap: 7px; }
 :root:root .kettu-agent-picker__agent { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__agent[data-slot-id] svg { width: 32px; height: 32px; border-radius: 42% !important; }
-:root:root .kettu-agent-picker__agent[data-slot-id] :is(svg:has(> path[d^='M 233.959793']), svg:has(> path[d^='M9.064 3.344']), svg:has(> path[d^='M457.43,125.']), svg:has(> path[d^='M0.58392448,']), svg:has(> path[d^='M48.8354 10.']), svg:has(> g > path[d^='M130.06,43.6']), svg:has(> path[d^='M21.7202 0.9']), svg:has(> path[d^='M7.99816 14.']), svg:has(> path[d^='M622.037 192']), svg:has(> path[d^='M14 16h36v8H']), svg:has(> path[d^='M419.776 0.0']), svg:has(> path[d^='M384 416H128']), svg:has(> path[d^='M165.29 165.']), svg:has(> g > path[d^='M8.07 1.333L']), svg:has(> g > path[d^='M2250 5084 c'])) { padding: 6px !important; }
+:root:root .kettu-agent-picker__agent[data-slot-id] :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M11.5 6C7.02166']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428']), svg:has(path[d^='M0.5 5.5L2.5 8 0']), svg:has(path[d^='M14.859 7.625C14']), svg:has(path[d^='M215.77 40.96C20']), svg:has(path[d^='M14.1452 14.6818']), svg:has(path[d^='M26.1139 4.97856']), svg:has(path[d^='M8.8147 5.35803H']), svg:has(> defs > [id$='-ring']), svg:has(path[d^='M2250 5084 c-850'])) { padding: 5.5px !important; }
 /* 选中环由 Kettu 的滑块来画，切换时会滑过去 */
-:root:root .kettu-agent-picker__rail-sel { border-radius: 42%; background: transparent; box-shadow: 0 0 0 2.5px var(--focus); }
+:root:root .kettu-agent-picker__rail-sel { border-radius: 42%; background: transparent; box-shadow: 0 0 0 2.5px var(--isl-ring); }
 :root:root .kettu-agent-picker__rail-bar { display: none; }
 :root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__alert { top: 0; right: 0; width: 8px; height: 8px; }
@@ -2588,7 +2686,6 @@
 /* ===== 43. 设置导航：选中项和主侧栏一致；未选中的标签图标保留原色 ===== */
 :root:root .kettu-settings .kettu-settings__group .ui-as-side__item[aria-current='page'] {
   background: var(--sidebar-item-active-bg) !important;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--primary-from) 55%, transparent), 0 2px 0 0 color-mix(in srgb, var(--primary-from) 45%, transparent);
 }
 
 :root:root .kp-stab[data-dim] :is(.kp-stab__icon, .kp-stab__name) { opacity: 0.72; filter: none; }
@@ -2598,7 +2695,7 @@
 :root:root[data-reduce-motion='always'] .kettu-ab-btn > svg { transform: none !important; transition: none !important; }
 
 /* ===== 44. 补漏：之前没照顾到的组件 ===== */
-:root:root [data-slot='hover-card-content'] { border: 2px solid var(--isl-line); border-radius: var(--radius-card); box-shadow: 0 4px 0 0 var(--isl-sand), var(--elevation-popover); }
+:root:root [data-slot='hover-card-content'] { border: 2px solid transparent; border-radius: var(--radius-card); box-shadow: var(--elevation-popover); }
 :root:root :is([data-slot='update-dialog'], [data-slot='release-notes-dialog']) { border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
 :root:root :is([data-slot='update-dialog-version-tabs'], [data-slot='release-notes-version-tabs'], [data-slot='tabs-list']) { border-radius: var(--radius); }
 :root:root [data-slot='tabs-trigger'] { border-radius: var(--radius); font-weight: 600; }
@@ -2955,8 +3052,407 @@
 /* 市场窄栏和主侧栏同一档图标 */
 :root:root .mk4-rail .ui-as-side__item > svg[data-kettu-theme-icon] { width: 24px; height: 24px; }
 
-/* ===== 50. ZCode 标志 ===== */
-:root:root svg:has(> g > path[d^='M2.25 2.25h11']) { box-sizing: border-box; min-width: 16px; min-height: 16px; padding: 2.5px; border-radius: 42%; background: #cfd76e; }
-:root:root svg:has(> g > path[d^='M2.25 2.25h11']) path { fill: #4f3b2c !important; }
-:root:root .kettu-agent-picker__agent[data-slot-id] svg:has(> g > path[d^='M2.25 2.25h11']) { padding: 6px; }
-/* ===== 50 结束 ===== */
+/* ===== 51. 会话和看板 ===== */
+/* 波浪边占自己的位置，不压到下面的工具条和标签 */
+:root:root .kp-head { z-index: 1; margin-bottom: 5px; }
+/* 下划线式标签只留下划线，不再套框 */
+:root:root:root [data-variant='line'] > [role='tab']:is([data-selected], [data-active], [aria-selected='true']):not(:focus-visible) { box-shadow: none; }
+:root:root [data-variant='line'] > [role='tab']::after { height: 3px; border-radius: var(--radius-pill); }
+/* 提交时间线从标题下面开始 */
+:root:root [data-slot='tabs-content'] .relative > span[aria-hidden='true'].absolute.bg-border-strong:first-child { top: 28px; }
+/* 插画已经说明是空的，不再叠一个图标 */
+:root:root .k-al-empty > svg[data-kettu-theme-icon] { display: none; }
+/* 菜单里带右侧说明的项目不折行，菜单跟着变宽 */
+:root:root [data-slot='dropdown-menu-item']:has(> span.ml-auto.pl-3) { white-space: nowrap; }
+:root:root [data-slot='dropdown-menu-content']:has(> * > [data-slot='dropdown-menu-item'] > span.ml-auto.pl-3) { width: max-content; max-width: min(360px, var(--available-width, 360px)); }
+/* 表单控件同一档：34 高、2px 边、同一底色 */
+:root:root :is(.k-frame, .k-time) { height: 34px; }
+:root:root .k-frame { box-shadow: inset 0 0 0 1.5px var(--border-default) !important; }
+:root:root .k-frame:is(:hover, :focus-within, :has([aria-expanded='true'])) { box-shadow: inset 0 0 0 2px var(--isl-focus) !important; }
+:root:root .k-prompt__textarea { background: var(--bg-surface); }
+:root:root .k-days > button:not([aria-pressed='true'], [aria-checked='true'], [data-on], [data-selected]) { box-shadow: inset 0 0 0 1.5px var(--border-default); }
+/* 活动格里不在所选范围的日子：用沙棕深浅，不用冷灰 */
+:root:root .k-u-act__grid i[data-out][data-v='1'] { background: color-mix(in srgb, #b98553 24%, var(--bg-surface)); }
+:root:root .k-u-act__grid i[data-out][data-v='2'] { background: color-mix(in srgb, #b98553 44%, var(--bg-surface)); }
+:root:root .k-u-act__grid i[data-out][data-v='3'] { background: color-mix(in srgb, #b98553 66%, var(--bg-surface)); }
+:root:root .k-u-act__grid i[data-out][data-v='4'] { background: color-mix(in srgb, #b98553 90%, var(--bg-surface)); }
+/* 大小框和旁边的下拉框同一副样子，不带厚底 */
+:root:root:root .k-numfield, :root:root:root .k-numfield .k-input.ui-sg-input:not(:focus) { box-shadow: inset 0 0 0 1.5px var(--border-default) !important; }
+:root:root:root .k-numfield:has(.k-input) { box-shadow: none !important; }
+/* ===== 51 结束 ===== */
+
+/* ===== 52. 对话气泡：智能体说话也有一个大圆气泡，左上角斜挂一块小牌，颜色随智能体 ===== */
+:root:root [data-kettu-region='main'] { --isl-who-bg: #f3d272; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Codex']) { --isl-who-bg: #8cdbc6; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='OpenCode']) { --isl-who-bg: #c5c3b6; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Gemini CLI']) { --isl-who-bg: #9dadf3; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='GitHub Copilot']) { --isl-who-bg: #c6a4ef; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='DeepSeek Harness']) { --isl-who-bg: #9dadf3; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Kimi Code']) { --isl-who-bg: #90cce2; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Grok']) { --isl-who-bg: #c5c3b6; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='ZCode']) { --isl-who-bg: #cfd76e; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Qwen Code']) { --isl-who-bg: #c6a4ef; }
+:root:root [data-kettu-region='main']:has(.ui-ccc__body[aria-label*='Claude Code']) { --isl-who-bg: #f0a27e; }
+:root:root .ks-answer[data-agent-message] {
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px 24px;
+  border-radius: var(--isl-r-panel);
+  corner-shape: squircle;
+  background: var(--bg-surface);
+  box-shadow: var(--isl-puff);
+}
+/* 一轮里第一段话挂小牌；中间隔着工具步骤也算 */
+:root:root :is([data-message-id]:has(> .ks-user) + [data-message-id], [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]) > .ks-answer[data-agent-message] { margin-top: 20px; padding-top: 24px; }
+:root:root :is([data-message-id]:has(> .ks-user) + [data-message-id], [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]) > .ks-answer[data-agent-message]::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 20px;
+  width: 58px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle, #4f3b2c 2.6px, transparent 3.2px) center / 12px 26px, var(--isl-who-bg);
+  background-clip: content-box, border-box;
+  background-origin: content-box, border-box;
+  padding-inline: 11px;
+  box-sizing: border-box;
+  transform: rotate(-4deg);
+}
+:root:root .ks-answer[data-agent-message] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
+:root:root [data-kettu-slot='message-user-bubble'] { border-color: transparent; border-radius: 34px 34px var(--radius-sm) 34px; corner-shape: squircle; box-shadow: var(--isl-puff); }
+/* ===== 52 结束 ===== */
+
+/* ===== 53. 选中：黄色荧光条加小手 ===== */
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] { position: relative; isolation: isolate; background: transparent !important; box-shadow: none; }
+/* 荧光条只划在文字底下，不碰右边的标签、时间和快捷键 */
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text {
+  position: relative;
+  z-index: 0;
+  flex: 0 1 auto;
+  margin-inline: -5px;
+  padding-inline: 5px;
+}
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--isl-mark);
+}
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset: auto auto 0 18px;
+  width: 18px;
+  height: 18px;
+  background: var(--isl-hand) no-repeat center / contain;
+  pointer-events: none;
+}
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after {
+  top: auto;
+  bottom: 1px;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  background: var(--isl-hand) no-repeat center / contain;
+  clip-path: none;
+}
+:root:root .kp-stab:has(> [aria-selected='true']) { background: var(--isl-mark) !important; box-shadow: none !important; border-color: transparent !important; }
+:root:root:root [data-variant='line'] > [role='tab'] { background: transparent !important; }
+:root:root [data-variant='line'] > [role='tab']::after { background: var(--isl-mark) !important; }
+:root:root .ui-as.ui-as .ui-as-chat-row__link[aria-current='page']::after { left: 40px; bottom: 2px; }
+/* ===== 53 结束 ===== */
+
+/* ===== 54. 箭头、加号这类线条：加粗、圆头 ===== */
+:root:root svg[viewBox='0 0 24 24'][fill='none'][stroke='currentColor']:not([data-project-folder]) { stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+/* ===== 54 结束 ===== */
+
+/* ===== 55. 收尾：卡片同一底色，选中同一黄色 ===== */
+:root:root :is([data-kettu-slot='overview-card'], [data-kettu-slot='usage-chart'], .ks-changes, .ks-plan, .ui-sg-card, .k-u-tile, .k-u-qcard, .k-rempty, .k-rex__card) { background-color: var(--bg-surface) !important; }
+:root:root .k-days > button:is([aria-pressed='true'], [aria-checked='true'], [data-on], [data-selected]) { background: var(--isl-mark) !important; color: var(--text-primary) !important; }
+:root:root :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd'], .kp-empty kbd) { background: var(--bg-subtle) !important; }
+/* 侧栏里的快捷键只留文字；选中行的数字跟着变深 */
+:root:root .ui-as-side__item :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd']) { background: transparent !important; box-shadow: none !important; }
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] > :not(svg) { color: var(--text-primary); }
+/* 草稿：小纸条，奶白底，不和选中的黄色撞 */
+:root:root .kettu-draft-tag { border-color: transparent !important; border-radius: var(--radius-pill); background: var(--bg-surface) !important; box-shadow: var(--isl-puff); color: var(--text-secondary) !important; font-weight: 700; }
+/* 输入框的菜单也用黄气泡，不和对话气泡糊在一起 */
+:root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; }
+:root:root .ui-ccc__menu-fill { background: var(--isl-menu-mark) !important; }
+/* 荧光条划过去，小手弹出来 */
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before { transform-origin: left; animation: isl-mark 0.3s var(--isl-ease); }
+  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page']::after { animation: isl-hand 0.32s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .kp-stab { transition: background-color 0.2s var(--isl-ease); }
+}
+@keyframes isl-mark { from { transform: scaleX(0); } }
+@keyframes isl-hand { from { opacity: 0; transform: translate(6px, 6px) scale(0.6); } }
+/* 一格一格的卡片列表：格子自己有底，外层不再垫一块 */
+:root:root:root:root [data-section='harnesses'] .ui-sg-card { background: transparent !important; box-shadow: none !important; }
+:root:root [data-section='harnesses'] .ui-sg-card > .k-row { background: var(--bg-surface); box-shadow: var(--isl-puff); border-radius: var(--radius-card); }
+/* ===== 55 结束 ===== */
+
+/* ===== 56. 推理强度：五种样式同一块黄色；谐波换成小海面，每档一条船，停在当前档位 ===== */
+:root:root:root :is(.k-ef-classic__thumb, .k-ef-morph__thumb, .k-ef-vernier__thumb, .k-ef-spec__thumb, .k-ef-wave__thumb) { border-radius: var(--radius); background: var(--isl-mark); box-shadow: none; }
+:root:root:root :is(.k-ef-classic__track, .k-ef-morph__capsule, .k-ef-vernier__well, .k-ef-spec__track, .k-ef-wave__chamber) { border-radius: calc(var(--radius) + 3px); background: var(--tab-track-bg); box-shadow: none; }
+:root:root:root :is(.k-ef-classic__btn, .k-ef-morph__btn, .k-ef-vernier__btn, .k-ef-spec__btn, .k-ef-wave__btn) { font-weight: 600; }
+:root:root:root :is(.k-ef-classic__btn, .k-ef-morph__btn, .k-ef-vernier__btn, .k-ef-spec__btn, .k-ef-wave__btn)[aria-checked='true'] { color: var(--text-primary); font-weight: 800; }
+:root:root :is(.k-ef-vernier__title, .k-ef-spec__title, .k-ef-wave__title, .k-ef-classic__label) { font-weight: 700; }
+:root:root .k-ef-wave__dot { width: 7px; height: 7px; background: var(--isl-sea-c) !important; }
+:root:root .k-ef-wave__freq { font-family: inherit; font-weight: 700; }
+:root:root .k-ef-wave__chamber { padding: 3px; }
+:root:root .k-ef-wave__canvas-wrap { height: 46px; margin-bottom: 3px; overflow: hidden; border-radius: var(--radius); background: color-mix(in srgb, var(--isl-sea-c) 18%, var(--bg-surface)); transition: background-color 0.4s var(--isl-ease); }
+:root:root .k-ef-wave__canvas-wrap::before,
+:root:root .k-ef-wave__canvas-wrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--isl-sea-h);
+  background: var(--isl-foam) repeat-x 0 0 / var(--isl-wave-w) 46px, var(--isl-sea-c);
+  -webkit-mask: var(--isl-wave) repeat-x 0 0 / var(--isl-wave-w) 46px;
+  mask: var(--isl-wave) repeat-x 0 0 / var(--isl-wave-w) 46px;
+  transition: height 0.4s var(--isl-ease), background-color 0.4s var(--isl-ease);
+  pointer-events: none;
+}
+/* 后面一层浪：淡一些、高一点、慢一点，和前面错开半个浪 */
+:root:root .k-ef-wave__canvas-wrap::before { height: calc(var(--isl-sea-h) + 4px); background: var(--isl-sea-c); opacity: 0.45; }
+:root:root .k-ef-wave__canvas-wrap::after { z-index: 2; }
+/* 原来的细线透明掉，画布只用来放小船 */
+:root:root .k-ef-wave__canvas {
+  --effort-wave-line: transparent;
+  --effort-wave-node: transparent;
+  --effort-wave-node-on: transparent;
+  --effort-wave-blue: transparent;
+  --effort-wave-violet: transparent;
+  --effort-wave-halo-blue: transparent;
+  --effort-wave-halo-violet: transparent;
+  --effort-wave-halo-clear: transparent;
+  --isl-at: calc((var(--ef-idx, 0) + 0.5) / var(--ef-n, 4));
+  position: relative;
+  z-index: 1;
+  background: var(--isl-ship) no-repeat clamp(0%, calc(var(--isl-at) * 100% + (var(--isl-at) - 0.5) * var(--isl-ship-w)), 100%) calc(100% - var(--isl-sea-h) + var(--isl-sink)) / var(--isl-ship-w) var(--isl-ship-h);
+  transition: background-position 0.55s var(--isl-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) .k-ef-wave__canvas-wrap::before { animation: isl-sea calc(var(--isl-sea-t) * 1.7) linear calc(var(--isl-sea-t) * -0.85) infinite; }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) .k-ef-wave__canvas-wrap::after { animation: isl-sea var(--isl-sea-t) linear infinite; }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) .k-ef-wave__canvas { transform-origin: calc(var(--isl-at) * 100%) 85%; animation: isl-rock calc(var(--isl-sea-t) * 0.5 + 0.8s) ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { :root:root .k-ef-wave__canvas, :root:root .k-ef-wave__canvas-wrap::before, :root:root .k-ef-wave__canvas-wrap::after { transition: none; } }
+:root:root[data-reduce-motion='always'] :is(.k-ef-wave__canvas, .k-ef-wave__canvas-wrap)::before, :root:root[data-reduce-motion='always'] .k-ef-wave__canvas-wrap::after, :root:root[data-reduce-motion='always'] .k-ef-wave__canvas { transition: none; }
+@keyframes isl-sea {
+  from { background-position: 0 0; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to { background-position: var(--isl-wave-w) 0; -webkit-mask-position: var(--isl-wave-w) 0; mask-position: var(--isl-wave-w) 0; }
+}
+@keyframes isl-rock {
+  0%, 100% { transform: translateY(0) rotate(calc(var(--isl-tilt) * -1)); }
+  50% { transform: translateY(var(--isl-lift)) rotate(var(--isl-tilt)); }
+}
+/* ===== 56 结束 ===== */
+
+/* ===== 57. 思考等级对应的船和海况：菜单与输入框共用一套 =====
+ * 先认等级的名字：同名的等级在哪个模型上都是同一条船。
+ * 名字认不出时按位置分：第一档纸船、第二档小帆船、中间双桅船、倒数第二档蒸汽船、最后一档邮轮。
+ */
+:root:root :is(.k-ef-wrap, [data-kettu-region='composer']) {
+  --isl-ship: url('assets/scene/ship-sail.svg'); --isl-ship-w: 30px; --isl-ship-h: 21px; --isl-trip-w: 34px; --isl-trip-h: 24px; --isl-trip-in: isl-trip-medium;
+  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-lift: -2px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 92%, #2f5fae);
+}
+:root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:first-of-type) {
+  --isl-ship: url('assets/scene/ship-raft.svg'); --isl-ship-w: 24px; --isl-ship-h: 18px; --isl-trip-w: 26px; --isl-trip-h: 20px; --isl-trip-in: isl-trip-low;
+  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 100%, #2f5fae);
+}
+:root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 3)) {
+  --isl-ship: url('assets/scene/ship-ketch.svg'); --isl-ship-w: 37px; --isl-ship-h: 27px; --isl-trip-w: 41px; --isl-trip-h: 30px; --isl-trip-in: isl-trip-high;
+  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-lift: -2.6px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 78%, #2f5fae);
+}
+:root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 4):nth-last-of-type(2)) {
+  --isl-ship: url('assets/scene/ship-steamer.svg'); --isl-ship-w: 44px; --isl-ship-h: 28px; --isl-trip-w: 50px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-xhigh;
+  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-lift: -3px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 62%, #2f5fae);
+}
+:root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 2):last-of-type) {
+  --isl-ship: url('assets/scene/ship-liner.svg'); --isl-ship-w: 56px; --isl-ship-h: 30px; --isl-trip-w: 60px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-max;
+  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-lift: -3.4px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 46%, #2f5fae);
+}
+/* 按名字 */
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='推理强度 关'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='推理强度 关'])) {
+  --isl-ship: url('assets/scene/ship-bottle.svg'); --isl-ship-w: 28px; --isl-ship-h: 17px; --isl-trip-w: 34px; --isl-trip-h: 21px; --isl-trip-in: isl-trip-off;
+  --isl-wave: url('assets/scene/wave-off.svg'); --isl-foam: none; --isl-wave-w: 64px; --isl-sea-h: 7px; --isl-sea-t: 14s; --isl-sink: 3px; --isl-tilt: 1.2deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 100%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='推理强度 最低'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='推理强度 最低'])) {
+  --isl-ship: url('assets/scene/ship-logs.svg'); --isl-ship-w: 27px; --isl-ship-h: 19px; --isl-trip-w: 32px; --isl-trip-h: 23px; --isl-trip-in: isl-trip-minimal;
+  --isl-wave: url('assets/scene/wave-minimal.svg'); --isl-foam: none; --isl-wave-w: 62px; --isl-sea-h: 7.5px; --isl-sea-t: 12s; --isl-sink: 3px; --isl-tilt: 0.8deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 100%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='推理强度 低'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='推理强度 低'])) {
+  --isl-ship: url('assets/scene/ship-raft.svg'); --isl-ship-w: 24px; --isl-ship-h: 18px; --isl-trip-w: 26px; --isl-trip-h: 20px; --isl-trip-in: isl-trip-low;
+  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 100%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='推理强度 中'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='推理强度 中'])) {
+  --isl-ship: url('assets/scene/ship-sail.svg'); --isl-ship-w: 30px; --isl-ship-h: 21px; --isl-trip-w: 34px; --isl-trip-h: 24px; --isl-trip-in: isl-trip-medium;
+  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-lift: -2px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 92%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='推理强度 高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='推理强度 高'])) {
+  --isl-ship: url('assets/scene/ship-ketch.svg'); --isl-ship-w: 37px; --isl-ship-h: 27px; --isl-trip-w: 41px; --isl-trip-h: 30px; --isl-trip-in: isl-trip-high;
+  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-lift: -2.6px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 78%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$='推理强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='推理强度 很高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$='推理强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='推理强度 很高'])) {
+  --isl-ship: url('assets/scene/ship-steamer.svg'); --isl-ship-w: 44px; --isl-ship-h: 28px; --isl-trip-w: 50px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-xhigh;
+  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-lift: -3px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 62%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='推理强度 最高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='推理强度 最高'])) {
+  --isl-ship: url('assets/scene/ship-liner.svg'); --isl-ship-w: 56px; --isl-ship-h: 30px; --isl-trip-w: 60px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-max;
+  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-lift: -3.4px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 46%, #2f5fae);
+}
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i])) {
+  --isl-ship: url('assets/scene/ship-airship.svg'); --isl-ship-w: 54px; --isl-ship-h: 25px; --isl-trip-w: 62px; --isl-trip-h: 29px; --isl-trip-in: isl-trip-ultra;
+  --isl-wave: url('assets/scene/wave-ultra.svg'); --isl-foam: url('assets/scene/foam-ultra.svg'); --isl-wave-w: 56px; --isl-sea-h: 20px; --isl-sea-t: 2.3s; --isl-sink: 4px; --isl-tilt: 1.8deg; --isl-lift: -1.6px; --isl-sea-c: color-mix(in srgb, var(--primary-from) 34%, #5144ad);
+}
+/* 档位太多时字收小，不截断 */
+:root:root:root .k-ef-wrap:has([data-ef-idx='6']) [data-ef-idx] { padding-inline: 0; font-size: 10.5px; letter-spacing: -0.02em; text-overflow: clip; }
+@keyframes isl-trip-off { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-minimal { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-low { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-medium { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-high { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-xhigh { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-max { from { opacity: 0; translate: 0 10px; } }
+@keyframes isl-trip-ultra { from { opacity: 0; translate: 0 10px; } }
+/* ===== 57 结束 ===== */
+
+/* ===== 58. 首页的海岛：整片蓝天连到海平线，画面不被边框切开 ===== */
+:root:root { --isl-sky-a: #a9ddf2; --isl-sky-b: #cdeef5; --isl-sky-c: #f2fbf3; }
+:root:root[data-theme='dark'] { --isl-sky-a: #13243a; --isl-sky-b: #1c3a50; --isl-sky-c: #35606c; }
+:root:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='scene/island-']):has([data-kettu-region='new']) .kettu-theme-bg[data-theme-bg-region='window'] {
+  background: var(--isl-scene) no-repeat bottom center / 100% auto, linear-gradient(to bottom, var(--isl-sky-a) 0, var(--isl-sky-b) calc(100% - 28vw), var(--isl-sky-c) calc(100% - 14vw));
+}
+:root:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='scene/island-']):has([data-kettu-region='new']) [data-kettu-region='sheet']:has([data-kettu-region='new']) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: 0; }
+/* 首页的便签盖在风景上时用实底，不透出后面的画 */
+:root:root .kettu-start__notes:has(> :not(p:empty)), :root:root .kettu-pickup__body { background: var(--bg-surface); }
+/* ===== 58 结束 ===== */
+
+/* ===== 59. 选中文字后的小工具条：淡黄气泡，指到哪个就在字下划荧光笔 ===== */
+:root:root:root .ks-reply-pop { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+:root:root:root :is(.ks-reply-pills, .kfc-sel-pop) {
+  gap: 0;
+  padding: 4px 6px;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  corner-shape: round;
+  background: var(--isl-menu) !important;
+  box-shadow: 0 8px 20px -6px rgba(61, 52, 40, 0.34) !important;
+}
+:root:root:root :is(.ks-reply-pill, .kfc-sel-btn) {
+  position: relative;
+  isolation: isolate;
+  height: 30px;
+  margin: 0 !important;
+  padding: 0 13px;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  transform: none !important;
+}
+:root:root:root :is(.ks-reply-pill, .kfc-sel-btn)::before { display: none !important; }
+:root:root:root :is(.ks-reply-pill, .kfc-sel-btn)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 52% 8px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--isl-menu-mark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--isl-ease);
+}
+:root:root:root :is(.ks-reply-pill, .kfc-sel-btn):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+:root:root:root :is(.ks-reply-pill, .kfc-sel-btn):focus-visible { outline: 0; }
+:root:root .kfc-sel-kbd { background: transparent !important; box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { :root:root:root :is(.ks-reply-pill, .kfc-sel-btn)::after { transition: none; } }
+:root:root:root[data-reduce-motion='always'] :is(.ks-reply-pill, .kfc-sel-btn)::after { transition: none; }
+/* ===== 59 结束 ===== */
+
+/* ===== 60. 消息下面的操作：Kettu 自己画的图形也换成磁贴（按图形认，出现在哪里都一起换） ===== */
+:root:root svg:has(> path[d^='M5.5 2A1.5 1.5 0 0 0 4 3.5']) { background: url('assets/icons/ui/copy.svg') no-repeat center / 100% 100%; }
+:root:root svg:has(> path[d^='M1.5 8a6.5 6.5 0 1 1 13']) { background: url('assets/icons/ui/state-ok.svg') no-repeat center / 100% 100%; }
+:root:root svg:has(> path[d^='M13 8a5 5 0 1 1-1.46']) { background: url('assets/icons/ui/refresh.svg') no-repeat center / 100% 100%; }
+:root:root svg:has(> path[d^='M4.5 7v6.5H3a1 1']) { background: url('assets/icons/ui/thumb.svg') no-repeat center / 100% 100%; }
+:root:root svg:has(> path[d^='M7.4 3.2a.6.6']) { background: url('assets/icons/ui/volume.svg') no-repeat center / 100% 100%; }
+:root:root svg:has(> g > path[d^='M12 22v-8.3a4']) { background: url('assets/icons/ui/fork.svg') no-repeat center / 100% 100%; }
+:root:root :is(svg:has(> path[d^='M5.5 2A1.5 1.5 0 0 0 4 3.5']), svg:has(> path[d^='M1.5 8a6.5 6.5 0 1 1 13']), svg:has(> path[d^='M13 8a5 5 0 1 1-1.46']), svg:has(> path[d^='M4.5 7v6.5H3a1 1']), svg:has(> path[d^='M7.4 3.2a.6.6']), svg:has(> g > path[d^='M12 22v-8.3a4'])) > * { visibility: hidden; }
+:root:root .ui-mac__icon, :root:root .ui-mac__icon svg { width: 18px; height: 18px; }
+/* 悬停不垫方块，图标自己放大 */
+:root:root .ui-mac__btn, :root:root .ui-mac__btn:hover, :root:root .ui-mac__btn[aria-pressed='true'] { background: transparent; box-shadow: none; }
+:root:root .ui-mac__icon { transition: transform 0.24s var(--isl-spring); }
+:root:root .ui-mac__btn:hover .ui-mac__icon { transform: scale(1.2) rotate(-6deg); }
+:root:root .ui-mac__btn:active .ui-mac__icon { transform: scale(0.92); }
+@media (prefers-reduced-motion: reduce) { :root:root .ui-mac__icon { transition: none; } :root:root .ui-mac__btn:hover .ui-mac__icon { transform: none; } }
+:root:root[data-reduce-motion='always'] .ui-mac__icon { transition: none; }
+/* ===== 60 结束 ===== */
+
+/* ===== 61. 哑光磁贴：没有高光和厚边，只有一层淡淡的软影 ===== */
+:root:root :is(svg:has(path[d^='M 233.959793 800']), svg:has(path[d^='M2.25 2.25h11.5v']), svg:has(path[d^='M9.972 13.193h2.']), svg:has(path[d^='M4.66949 9.56637']), svg:has(path[d^='M56.4998 8.99805']), svg:has(path[d^='M9.064 3.344a4.5']), svg:has(path[d^='M1562.63,107.07h']), svg:has(path[d^='m 297,6493 c -4,']), svg:has(path[d^='m 26,275.93574 c']), svg:has(path[d^='M457.43,125.94L2']), svg:has(path[d^='M48.8354 10.0479']), svg:has(path[d^='M0 1.25h8v0.75h-']), svg:has(path[d^='M1.84577e-10 100']), svg:has(path[d^='M3.12109 11.0078']), svg:has(> g > text + line), svg:has(path[d^='M622.037 192.524']), svg:has(> path[d^='M419.776 0.0']), svg:has(path[d^='M7.99816 14.2779']), svg:has(path[d^='M8.07 1.333L6.61']), svg:has(path[d^='M20.9093 19.3861']), svg:has(path[d^='M0.58392448,14.9']), svg:has(path[d^='M25 15H35V16.75C']), svg:has(path[d^='M9.39 13.9501L17']), svg:has(path[d^='M17.383 5.422a7.']), svg:has(path[d^='M11.5 6C7.02166']), svg:has(path[d^='M14 46V18h8l10 1']), svg:has(path[d^='M14 16h36v8H40v3']), svg:has(> path[d^='M384 416H128']), svg:has(path[d^='M165.29 165.29H5']), svg:has(path[d^='M2.63653 5.50522']), svg:has(path[d^='M5200 10404 c-24']), svg:has(path[d^='M130.06,43.66h-3']), svg:has(path[d^='M24 20.541H3.428']), svg:has(path[d^='M0.5 5.5L2.5 8 0']), svg:has(path[d^='M14.859 7.625C14']), svg:has(path[d^='M215.77 40.96C20']), svg:has(path[d^='M14.1452 14.6818']), svg:has(path[d^='M26.1139 4.97856']), svg:has(path[d^='M8.8147 5.35803H']), svg:has(> defs > [id$='-ring'])) { box-shadow: none; }
+/* Mac：米白磁贴深灰标志；Windows：蓝色磁贴白窗格。明暗分开，一眼认得出 */
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) { padding: 2.5px; background: #f4efe4 !important; box-shadow: 0 1px 2px rgba(91, 58, 30, 0.2); }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])) path { fill: #4a4540 !important; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])):has(> path[d^='M0,0H11']) { padding: 3.6px; background: #63aede !important; box-shadow: none; }
+:root:root svg:is([viewBox='-2.4 -2.4 28.8 28.8'], [viewBox='-1 -1 26 26']:has(> path[d^='M12.504 0c'])):has(> path[d^='M0,0H11']) path { fill: #fffdf6 !important; }
+:root:root :is(.kettu-ab-avatar, [class*='avatar']):has(> svg[data-kettu-theme-icon]:only-child) { background: transparent !important; box-shadow: none !important; }
+:root:root .kettu-ab-avatar > svg[data-kettu-theme-icon]:only-child { width: 100% !important; height: 100% !important; }
+/* ===== 61 结束 ===== */
+
+/* ===== 62. 进度：哑光实色。绿够用、橙偏高、红将满 ===== */
+:root:root { --isl-gauge: #74bd45; --isl-gauge-track: rgba(110, 78, 36, 0.17); }
+:root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.16); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context) { --meter-track: var(--isl-gauge-track); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--isl-gauge); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='high'] { --meter: #ec9440; }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='full'] { --meter: #e2604e; }
+:root:root .kettu-tray-quota__bar, :root:root .kb-ctx-pill .kb-meter { display: inline-flex; flex: none; width: 34px; height: 9px; padding: 0; overflow: hidden; border-radius: var(--radius-pill); background: var(--isl-gauge-track) !important; box-shadow: none; }
+:root:root .kettu-tray-quota__fill, :root:root .kb-ctx-pill .kb-meter__fill { min-width: 9px; border-radius: var(--radius-pill); background-image: none !important; }
+:root:root .kb-ctx-pill .kb-meter__fill { background-color: var(--isl-gauge) !important; }
+:root:root .kb-ctx-pill[data-level='warn'] .kb-meter__fill { background-color: #ec9440 !important; }
+:root:root .kb-ctx-pill[data-level='full'] .kb-meter__fill { background-color: #e2604e !important; }
+:root:root .kb-ctx-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 0 !important; border-radius: var(--radius-pill); background: var(--bg-subtle) !important; box-shadow: none !important; color: var(--text-primary); font-weight: 700; }
+:root:root .kettu-meter-ring { width: 17px; height: 17px; overflow: visible; }
+:root:root .kettu-meter-ring :is(circle) { stroke-width: 2.7px; }
+:root:root .kettu-tray-quota__window { color: var(--text-secondary); }
+:root:root :is(.kettu-tray-quota__percent, .kettu-tray-meter__percent) { color: var(--text-primary); font-weight: 700; }
+:root:root .kettu-tray-quota { gap: 6px; }
+/* ===== 62 结束 ===== */
+
+/* ===== 63. 同一套高低：能按的有实色底加小软影，卡片软影更散，凹槽纯平；哪里都没有硬底边 ===== */
+:root:root:root :is(.fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback, .k-ov-host-btn, .k-ov-next, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-u-export, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kettu-agent-picker__state-btn, .kettu-ctx__mcp-use, .kmp-m5-key__btn, .kp-btn, .ks-btn, .ks-chip, .ks-dec__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get, .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn):not(:disabled):not([class*='primary'], [data-variant='primary'], [data-variant='default'], [data-highlight='true'], [data-primary], [class*='danger']),
+:root:root:root .ui-buttonc:not(:disabled):not([class*='primary'], [data-variant='primary'], [data-variant='default'], [data-highlight='true'], [data-primary], [class*='danger']),
+:root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):not(:disabled) { background: var(--isl-btn) !important; color: var(--text-primary); box-shadow: var(--isl-lift) !important; }
+:root:root:root :is(.fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback, .k-ov-host-btn, .k-ov-next, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-u-export, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kettu-agent-picker__state-btn, .kettu-ctx__mcp-use, .kmp-m5-key__btn, .kp-btn, .ks-btn, .ks-chip, .ks-dec__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get, .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn):hover:not(:disabled):not([class*='primary'], [data-variant='primary'], [data-variant='default'], [data-highlight='true'], [data-primary], [class*='danger']),
+:root:root:root .ui-buttonc:hover:not(:disabled):not([class*='primary'], [data-variant='primary'], [data-variant='default'], [data-highlight='true'], [data-primary], [class*='danger']),
+:root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):hover:not(:disabled) { background: color-mix(in srgb, var(--isl-btn) 88%, var(--text-primary)) !important; box-shadow: var(--isl-lift-up) !important; }
+:root:root:root :is(.fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback, .k-ov-host-btn, .k-ov-next, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-u-export, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kettu-agent-picker__state-btn, .kettu-ctx__mcp-use, .kmp-m5-key__btn, .kp-btn, .ks-btn, .ks-chip, .ks-dec__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get, .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn):active:not(:disabled),
+:root:root:root .ui-buttonc:active:not(:disabled),
+:root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary'], [data-variant='default']):active:not(:disabled) { transform: translateY(1px); box-shadow: none !important; }
+:root:root:root :is(.fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback, .k-ov-host-btn, .k-ov-next, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-u-export, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kettu-agent-picker__state-btn, .kettu-ctx__mcp-use, .kmp-m5-key__btn, .kp-btn, .ks-btn, .ks-chip, .ks-dec__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get, .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn):disabled, :root:root:root .ui-buttonc:disabled, :root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary'], [data-variant='default']):disabled { box-shadow: none !important; }
+:root:root .kettu-project-folder { filter: drop-shadow(0 0.5px 0.6px rgba(91, 58, 30, 0.28)); }
+/* 标签：平底不描边；日历这类单图标按钮和别的按钮同底 */
+:root:root:root :is(.ui-ss-badge, .k-rex__badges .ui-ss-badge) { border-color: transparent !important; box-shadow: none !important; background: var(--bg-subtle); }
+:root:root:root .k-u__cal-stub { background: var(--isl-btn) !important; box-shadow: var(--isl-lift) !important; }
+/* 产物卡片：图标不再垫一层，里面的预览框圆角收一档 */
+:root:root:root .k-arts__make-mark { background: transparent !important; }
+:root:root:root:root .k-art__panel { border-radius: var(--radius) !important; corner-shape: round; box-shadow: none !important; }
+:root:root:root .k-art, :root:root:root .k-art__open, :root:root:root .k-arts__make-tile { border-radius: var(--radius-card) !important; corner-shape: round; }
+/* 壁纸在所有页面都连着：天空到海平线，面板四周看到的是同一张画 */
+:root:root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] [src*='scene/island-']) .kettu-theme-bg[data-theme-bg-region='window'] {
+  background: var(--isl-scene) no-repeat bottom center / 100% auto, linear-gradient(to bottom, var(--isl-sky-a) 0, var(--isl-sky-b) calc(100% - 28vw), var(--isl-sky-c) calc(100% - 14vw));
+}
+/* ===== 63 结束 ===== */

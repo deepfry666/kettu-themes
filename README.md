@@ -4,7 +4,7 @@
 
 | 主题 | 简介 |
 | --- | --- |
-| [东吴孙友会 · Eastern Wu Isle](./eastern-wu-isle) | 海岛、森林、雪山三套日夜风景，配手绘图标、插画和按键式控件 |
+| [东吴孙友会 · Eastern Wu Isle](./eastern-wu-isle) | 海岛、森林、雪山三套日夜风景，配手绘图标、插画和哑光软影控件 |
 | [Tiger Aqua](./tiger-aqua/README.zh-CN.md) | Mac OS X 10.4 风格，配拉丝金属工具栏、水晶控件和冰蓝、银灰、海蓝三种会话底色 |
 
 ![东吴孙友会预览](./eastern-wu-isle/assets/preview.png)
