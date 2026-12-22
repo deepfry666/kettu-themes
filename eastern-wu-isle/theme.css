@@ -1553,7 +1553,7 @@
 :root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='new'],
 :root:root:has(.kettu-theme-bg[data-theme-bg-region='window'] :is([src*='scene/island-'], [src*='scene/forest-'], [src*='scene/snow-'])) [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
 /* 接着上次继续：一张浮在风景上的便签 */
-:root:root .kettu-start__notes:not(:empty),
+:root:root .kettu-start__notes:has(> :not(p:empty)),
 :root:root .kettu-pickup__body {
   margin-top: 18px;
   padding: 10px 12px;
@@ -1749,7 +1749,9 @@
   transform: rotate(-12deg);
 }
 :root:root .kettu-settings .ui-sg-card { border: 2px solid var(--border-default); border-radius: var(--radius-card); box-shadow: 0 3px 0 0 var(--isl-sand); }
-:root:root .kettu-settings .ui-sg-label { font-weight: 700; }
+:root:root .kettu-settings .ui-sg-label { font-weight: 500; }
+:root:root .kettu-settings .ui-sg-label > b { font-weight: 700; }
+:root:root .kettu-settings .ui-sg-label > small { font-weight: 500; }
 :root:root .kettu-settings .kettu-settings__close:hover { background: #fc736d; color: #4a1010; }
 
 /* 数字框与下拉框同一副模样 */
@@ -2941,3 +2943,20 @@
   :root:root:not([data-reduce-motion='always']) details[open]::details-content { height: auto; }
 }
 /* ===== 49 结束 ===== */
+
+:root:root .kettu-start__notes > p:empty { display: none; }
+
+/* 选中项被键盘聚焦时，焦点框和选中框重合，不再套两圈 */
+:root:root .ui-as-side__item[aria-current='page']:focus-visible { outline-offset: -2px; }
+
+/* 图标自己就是磁贴：外面的色块让位，不再磁贴套磁贴 */
+:root:root :is([class*='-tile'], [class*='__tile'], .mk4-catalog__ic):has(> svg[data-kettu-theme-icon]:only-child) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+:root:root :is([class*='-tile'], [class*='__tile'], .mk4-catalog__ic) > svg[data-kettu-theme-icon]:only-child { width: 100% !important; height: 100% !important; }
+/* 市场窄栏和主侧栏同一档图标 */
+:root:root .mk4-rail .ui-as-side__item > svg[data-kettu-theme-icon] { width: 24px; height: 24px; }
+
+/* ===== 50. ZCode 标志 ===== */
+:root:root svg:has(> g > path[d^='M2.25 2.25h11']) { box-sizing: border-box; min-width: 16px; min-height: 16px; padding: 2.5px; border-radius: 42%; background: #cfd76e; }
+:root:root svg:has(> g > path[d^='M2.25 2.25h11']) path { fill: #4f3b2c !important; }
+:root:root .kettu-agent-picker__agent[data-slot-id] svg:has(> g > path[d^='M2.25 2.25h11']) { padding: 6px; }
+/* ===== 50 结束 ===== */
