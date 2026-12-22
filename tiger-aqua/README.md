@@ -2,7 +2,7 @@
 
 [简体中文](./README.zh-CN.md)
 
-Tiger Aqua 1.1.2 brings brushed metal toolbars, glossy buttons and a Finder-style project list to Kettu. Light mode draws on Mac OS X 10.4 Tiger. Dark mode uses a separate night palette.
+Tiger Aqua 1.1.3 brings brushed metal toolbars, glossy buttons and a Finder-style project list to Kettu. Light mode draws on Mac OS X 10.4 Tiger. Dark mode uses a separate night palette.
 
 ![Tiger Aqua in light mode](./assets/preview.png)
 
@@ -14,6 +14,7 @@ If your version only offers file installation, zip `theme.json`, `theme.css` and
 
 ## Appearance
 
+- On Windows, the first sidebar group, conversation header and side panel line up at all three densities in the pinned activity bar layout.
 - Choose Aqua or Graphite controls and an Ice Blue, Silver or Ocean conversation background.
 - Adjust list density, wallpaper opacity and window spacing. Toggle glossy message bubbles, reduced motion and a dark terminal.
 - Project folders show whether a repository is open or closed. Custom project images, emoji and Bot avatars stay in place.

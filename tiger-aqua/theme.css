@@ -1,4 +1,4 @@
-/* Tiger Aqua 1.1.2 — brushed workspace, polished controls, legible paper.
+/* Tiger Aqua 1.1.3 — brushed workspace, polished controls, legible paper.
    Native caption buttons, user avatars and editor geometry remain under host control. */
 :root {
   --ta-font: "Lucida Grande","Lucida Sans Unicode","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
@@ -1000,6 +1000,44 @@ html[data-theme="light"] .kettu-ab-bar .kettu-ab-btn:is([aria-current="page"],[a
 }
 .kp-head--tabs .kp-stab[data-kettu-slot="tab"]:not([data-selected="true"]):hover {
   background:var(--ta-pearl);
+}
+
+/* 1.1.3. The Windows title strip is already reserved by the app grid. Give its
+   pinned activity sidebar the same inset as the main column, once, below it. */
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) > .ui-as-side {
+  margin-top:var(--frame-gap,var(--sheet-gap,8px));
+  height:auto !important;
+  min-height:0;
+  align-self:stretch;
+  border-top-right-radius:var(--ta-shell-radius);
+  box-shadow:var(--ta-panel);
+}
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) > .ui-as-side > .kettu-ab-body {
+  margin-top:0;
+  --ta-first-row:var(--top-bar,46px);
+  --ta-first-pad:max(0px,calc((var(--ta-first-row) - 36px) / 2));
+}
+/* Use the actual first view even when Kettu adds drag-and-drop helper nodes. */
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) .kettu-ab-body > .kettu-ab-panel .kettu-ab-views {
+  box-shadow:-1px 0 var(--ta-rule),1px 0 var(--ta-rule),0 1px var(--ta-rule);
+  border-radius:0 0 4px 4px;
+}
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) .kettu-ab-body > .kettu-ab-panel .kettu-ab-views .kettu-ab-view:nth-child(1 of .kettu-ab-view):not([data-headless]) {
+  min-height:var(--ta-first-row,30px);
+}
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) .kettu-ab-body > .kettu-ab-panel .kettu-ab-views .kettu-ab-view:nth-child(1 of .kettu-ab-view):not([data-headless]) > .kettu-ab-view__head {
+  height:var(--ta-first-row);
+  background:var(--ta-metal) !important;
+  border-radius:0;
+  box-shadow:inset 0 -1px var(--ta-rim),inset 0 1px var(--ta-hi);
+  color:var(--ta-ink);
+  box-sizing:border-box;
+}
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) .kettu-ab-bar__top {
+  padding-top:var(--ta-first-pad);
+}
+.kettu-frame.kettu-band.ui-as-app[data-sidebar-style="activity"]:not([data-drawer],[data-peek]) .kettu-ab-bar__top > .kettu-ab-sep:nth-child(2) {
+  margin-top:calc(var(--ta-first-pad) - 5px);
 }
 
 /* Agent enamel: generated from local marks */
