@@ -6,6 +6,7 @@ Needs Kettu 0.1.98 or later, whose themes can draw parts of the interface themse
 
 Drawn so far:
 
+- Every project keeps a view of its own, such as a snowed-in cabin, an orchard or a camp, with its sessions below
 - Small marks at the end of a sidebar row: a flag when it waits for you, a letter when there is something to read
 - Replies carry a name tag with the agent's name
 - Steps are stops along a path, with the current one highlighted

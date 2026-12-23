@@ -1,0 +1,55 @@
+/* 每个项目固定有一处自己的风景（按名字和路径算出来，排序变了也不换），会话列在下面 */
+:scope {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: calc(52px * var(--ui-scale));
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: calc(var(--text-ui) * 1.04);
+  font-weight: 700;
+  text-align: left;
+}
+:scope[data-away], :scope:has(.missing) { filter: saturate(0.4); opacity: 0.75; }
+:scope:focus-visible { outline: var(--border-width-focus) solid var(--ring); outline-offset: -2px; }
+/* 风景从右往左渐渐隐进底色，名字总在干净的地方 */
+.view {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--isl-place-0, none) 100% 88% / 112% auto no-repeat, linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent));
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 22%, #000 78%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 22%, #000 78%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 100% 100%;
+}
+.view[data-place='1'] { background-image: var(--isl-place-1, none), linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent)); }
+.view[data-place='2'] { background-image: var(--isl-place-2, none), linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent)); }
+/* 海滩近景：椰子树 */
+.view[data-place='3'] { background-size: 230% auto, auto; background-position: 4% 82%, 0 0; transform: scaleX(-1); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.06) 22%, #000 78%); mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.06) 22%, #000 78%); }
+/* 营地近景：帐篷和篝火 */
+.view[data-place='4'] { background-image: var(--isl-place-1, none), linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent)); background-size: 210% auto, auto; background-position: 88% 86%, 0 0; }
+:scope:hover .view:not([data-place='3']) { transform: scale(1.05); }
+:scope:hover .view[data-place='3'] { transform: scaleX(-1) scale(1.05); }
+.icon { flex: none; display: grid; place-items: center; }
+.name { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.name small { margin-left: 6px; font-size: var(--text-hint); font-weight: 500; }
+.missing { flex: none; color: var(--danger); font-size: var(--text-hint); }
+.end { display: flex; flex: none; align-items: center; gap: 6px; margin-left: auto; font-size: var(--text-hint); }
+em, .count { padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--bg-surface) 88%, transparent); font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.count { display: inline-flex; align-items: center; gap: 5px; min-height: calc(24px * var(--ui-scale)); }
+em { overflow: hidden; max-width: calc(72px * var(--ui-scale)); text-overflow: ellipsis; }
+.tools { position: absolute; right: 8px; display: flex; gap: 2px; padding: 2px; border-radius: 12px; background: color-mix(in srgb, var(--bg-surface) 90%, transparent); opacity: 0; pointer-events: none; }
+.tools button { display: grid; place-items: center; width: calc(24px * var(--ui-scale)); height: calc(24px * var(--ui-scale)); border-radius: 9px; color: var(--text-secondary); }
+.tools button:hover { background: var(--isl-mark, var(--bg-selected)); color: var(--text-primary); }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .end { visibility: hidden; }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .tools { opacity: 1; pointer-events: auto; }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .name { margin-right: calc(56px * var(--ui-scale)); }
+@media (prefers-reduced-motion: reduce) { .view { transition: none; } }
