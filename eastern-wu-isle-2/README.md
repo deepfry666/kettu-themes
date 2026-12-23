@@ -11,7 +11,7 @@ Drawn so far:
 - Replies carry a name tag with the agent's name
 - Steps are stops along a path, with the current one highlighted
 - Changed files come on a receipt, with a bar for lines added and removed
-- The working line is a small view of the chosen scenery, by day or night: a telescope while the agent thinks, a turnip while it works, a ringing alarm clock while it waits for you
+- The working line is a slim strip of the chosen scenery with a small picture: a telescope while the agent thinks, a turnip while it works, an alarm clock while it waits for you
 - The conversation fades out towards the bottom, so the composer sits in the scenery
 
 Everything else still looks like the first Eastern Wu Isle.

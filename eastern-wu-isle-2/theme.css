@@ -1945,13 +1945,12 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 项目横幅用的几处风景；横幅在 components/sidebar.project */
 :root:root { --isl-place-0: url('assets/scene/island-light.svg'); --isl-place-1: url('assets/scene/forest-light.svg'); --isl-place-2: url('assets/scene/snow-light.svg'); }
 :root:root[data-theme='dark'] { --isl-place-0: url('assets/scene/island-dark.svg'); --isl-place-1: url('assets/scene/forest-dark.svg'); --isl-place-2: url('assets/scene/snow-dark.svg'); }
-/* 一个项目一张卡片：上面是风景，下面是会话 */
+/* 一个项目一张小卡片：上面是风景，下面是会话 */
 :root:root .kettu-side-sortable:has(> .ui-as-chat-folder-row > [data-kc='sidebar.project']) {
-  margin: 0 0 10px;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--bg-surface) 62%, var(--bg-sidebar));
+  margin: 0 0 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-surface) 50%, var(--bg-sidebar));
 }
-:root:root .ui-as.ui-as .kettu-side-sortable > .ui-as-chat-folder-row + .ui-as-chat-folder__chats:not(:empty) { padding: 4px 2px 6px; }
 /* ===== 100 结束 ===== */
 
 /* ===== 101. 二代：会话页 =====

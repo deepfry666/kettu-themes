@@ -1,39 +1,43 @@
-/* 正在工作：一小幅活的风景，跟着用户选的海岛、森林、雪山和昼夜走。
-   思考时架起望远镜，干活时拔大头菜（或用户选的小动画），等模型时躺吊床，等你时闹钟响 */
-:scope { margin-top: 18px; }
+/* 正在工作：一条矮矮的小风景，跟着所选背景和昼夜走；字在左边，右边的小图案说明在做什么：
+   思考是望远镜，干活是大头菜（或用户选的小动画），等模型是吊床，等你是闹钟 */
 .view {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: 100%;
-  max-width: 460px;
-  height: calc(92px * var(--ui-scale));
-  padding: 0 12px;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  height: calc(40px * var(--ui-scale));
+  margin-top: 14px;
+  padding: 0 calc(136px * var(--ui-scale)) 0 14px;
   box-sizing: border-box;
   overflow: hidden;
-  border: 3px solid var(--bg-surface);
-  border-radius: 26px;
-  background:
-    var(--isl-land, none) right bottom / auto 100% no-repeat,
-    var(--isl-tile, none) left bottom / auto 100% repeat-x,
-    linear-gradient(var(--isl-sky-a, var(--bg-subtle)), var(--isl-sky-c, var(--bg-subtle)));
-  box-shadow: 0 2px 8px rgba(91, 58, 30, 0.13);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11));
+  color: var(--text-secondary);
+  font-size: var(--ui-size);
+  white-space: nowrap;
 }
-.view[data-waiting='true'] { border-color: var(--isl-ring, var(--attention-dot)); }
-.art { position: absolute; right: calc(92px * var(--ui-scale)); bottom: 3px; width: calc(94px * var(--ui-scale)); height: calc(68px * var(--ui-scale)); background: center bottom / contain no-repeat; }
-.art[data-art='run'] { width: calc(72px * var(--ui-scale)); right: calc(104px * var(--ui-scale)); background-image: var(--isl-run, none); }
+.view::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: calc(150px * var(--ui-scale));
+  background: var(--isl-land, none) 100% 88% / 128% auto no-repeat, linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+.view[data-waiting='true'] { box-shadow: 0 0 0 2px var(--isl-ring, var(--attention-dot)); }
+.words { overflow: hidden; color: var(--text-primary); font-weight: 700; text-overflow: ellipsis; }
+.count { flex: none; font-variant-numeric: tabular-nums; }
+.art { position: absolute; right: calc(52px * var(--ui-scale)); bottom: 2px; width: calc(44px * var(--ui-scale)); height: calc(33px * var(--ui-scale)); background: center bottom / contain no-repeat; }
+.art[data-art='run'] { background-image: var(--isl-run, none); }
 .art[data-art='telescope'] { background-image: var(--isl-art-telescope, none); }
 .art[data-art='hammock'] { background-image: var(--isl-art-hammock, none); }
 .art[data-art='chest'] { background-image: var(--isl-art-chest, none); }
 .art[data-art='bell'] { background-image: var(--isl-art-bell, none); }
-.words { display: grid; max-width: calc(100% - 200px * var(--ui-scale)); box-sizing: border-box; gap: 1px; min-width: 0; padding: 7px 14px 8px; border-radius: 16px; background: color-mix(in srgb, var(--bg-surface) 90%, transparent); color: var(--text-primary); }
-b { overflow: hidden; font-size: calc(14px * var(--ui-scale)); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
-.count { display: flex; gap: 10px; color: var(--text-secondary); font-size: calc(12.5px * var(--ui-scale)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 :root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .art[data-art='run'] { background-image: var(--isl-run-still, none); }
-:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .art[data-art='bell'] { transform-origin: 50% 90%; animation: ring 1.8s ease-in-out 3; }
-@keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } }
-@media (prefers-reduced-motion: reduce) {
-  :root :scope .art[data-art='bell'] { animation: none !important; }
-  :root :scope .art[data-art='run'] { background-image: var(--isl-run-still, none) !important; }
-}
+@media (prefers-reduced-motion: reduce) { :root :scope .art[data-art='run'] { background-image: var(--isl-run-still, none) !important; } }
