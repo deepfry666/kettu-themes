@@ -1,6 +1,8 @@
 # Kettu Themes
 
-[Kettu](https://github.com/KettuAI/Kettu) 主题合集，每个文件夹是一个独立主题。
+[Kettu](https://github.com/KettuAI/Kettu) 主题和 [Bot 头像包](./avatars/) 可以独立安装。
+
+## 主题
 
 | 主题 | 简介 |
 | --- | --- |
@@ -11,10 +13,16 @@
 
 ![Tiger Aqua 预览](./tiger-aqua/assets/preview.png)
 
-## 安装
+### 安装主题
 
 下载仓库，在 Kettu 市场的主题页选择从文件夹安装，选中含 `theme.json` 的那个文件夹。
 
+## Bot 头像包
+
+[动森 · 岛民邻居](./avatars/) 收录小润、月兔、雪美、茶茶丸、软糖和信雄，每位岛民都有五种动态表情。
+
+[预览和安装说明](./avatars/) · [下载头像包 ZIP](https://raw.githubusercontent.com/deepfry666/kettu-themes/main/avatars/island-neighbors.zip)
+
 ## 授权
 
-各主题的授权与素材来源见其文件夹内的 README。
+各主题和头像包的授权与素材来源见对应目录的 README。
