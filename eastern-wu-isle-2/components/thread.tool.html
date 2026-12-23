@@ -1,0 +1,25 @@
+<div class="step" data-rail="{rail}" data-status="{status}">
+  <div class="head" k-if="more" k-action="more">
+    <span class="stop">
+      <img k-if="kind == 'search'" src="assets/icons/ui/search-globe.svg" alt="" />
+      <k-part k-if="kind != 'search'" class="icon" name="icon" size="26" />
+    </span>
+    <span class="name">{name}</span>
+    <k-part class="summary" name="summary" />
+    <span class="said" k-if="said">{said}</span>
+    <span class="time" k-if="seconds >= 1">{seconds < 60 ? (seconds | round(1)) : ''}{seconds < 60 ? 's' : (seconds | span)}</span>
+    <k-icon class="chevron" name="{open ? 'ArrowUp01' : 'ArrowDown01'}" size="12" />
+  </div>
+  <div class="head" k-if="!more">
+    <span class="stop">
+      <img k-if="kind == 'search'" src="assets/icons/ui/search-globe.svg" alt="" />
+      <k-part k-if="kind != 'search'" class="icon" name="icon" size="26" />
+    </span>
+    <span class="name">{name}</span>
+    <k-part class="summary" name="summary" />
+    <span class="said" k-if="said">{said}</span>
+    <span class="time" k-if="seconds >= 1">{seconds < 60 ? (seconds | round(1)) : ''}{seconds < 60 ? 's' : (seconds | span)}</span>
+  </div>
+  <k-part k-if="!open" class="pictures" name="pictures" />
+</div>
+<k-part class="body" name="body" />

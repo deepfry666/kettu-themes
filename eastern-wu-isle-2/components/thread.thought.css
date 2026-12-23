@@ -1,0 +1,49 @@
+/* 步骤是小路上的一个个站点：图标就是站牌，中间用虚线连起来 */
+:scope { position: relative; min-width: 0; }
+.step { display: flex; align-items: center; min-width: 0; color: var(--thread-muted); font-size: var(--ui-size); }
+.head {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: calc(38px * var(--ui-scale));
+  padding: 0 12px 0 8px;
+  border-radius: 14px;
+}
+/* 不在一串里的单独一步，只占文字那么宽 */
+.step[data-rail='false'] .head { flex: 0 1 auto; }
+.head[role='button']:hover { background: var(--thread-hover); }
+.stop { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: calc(26px * var(--ui-scale)); height: calc(26px * var(--ui-scale)); border-radius: 42%; background: var(--bg-surface); }
+/* 小路：从上一站牌底下走到这一站 */
+.step[data-rail='true'] .stop::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 100%;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: calc(12px * var(--ui-scale));
+  background: radial-gradient(circle, #d0a565 1.4px, transparent 1.7px) center / 3px calc(6px * var(--ui-scale));
+}
+:scope:first-child .stop::before { display: none; }
+.stop img { width: 100%; height: 100%; }
+.name { flex: none; max-width: 60%; overflow: hidden; color: var(--thread-ink); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.summary { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.time, .said { flex: none; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.time { margin-left: auto; color: var(--thread-muted); }
+.said + .time { margin-left: 0; }
+.said { margin-left: auto; padding: 1px 9px; border-radius: 10px; background: var(--bg-subtle); font-weight: 700; }
+.chevron { flex: none; color: var(--thread-faint); }
+/* 正在走的这一站：荧光笔划过，站牌轻轻跳 */
+[data-status='running'] .head { background: color-mix(in srgb, var(--bg-selected) 62%, var(--bg-surface)); color: var(--text-primary); }
+[data-status='running'] :is(.name, .time) { color: var(--text-primary); }
+[data-status='error'] .said { background: var(--danger-tint); color: var(--danger); }
+[data-status='error'] .stop { box-shadow: 0 0 0 2.5px var(--danger); }
+[data-status='cancelled'] .stop { filter: saturate(0.3); opacity: 0.7; }
+.pictures { flex: none; margin-left: 4px; }
+.body { margin: 2px 8px 10px calc(8px + 36px * var(--ui-scale)); overflow: hidden; border-radius: 14px; background: var(--bg-code-block); }
+:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope [data-status='running'] .stop { animation: hop 1.6s ease-in-out infinite; }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { :root :scope [data-status='running'] .stop { animation: none !important; } }

@@ -9,6 +9,11 @@ Drawn so far:
 - Sessions are cabins: the chimney smokes while an agent works, a flag goes up when it waits for you, a letter lies at the door when there is something to read. The roof follows the agent
 - Projects are lawns with a wooden signpost
 - Bots stand beside a speech bubble that says what they are doing
+- Replies carry a name tag with the agent's name
+- Steps are stops along a path, with the current one highlighted
+- Changed files come on a receipt, with a bar for lines added and removed
+- The working line is a small view of the chosen scenery, by day or night: a telescope while the agent thinks, a turnip while it works, a ringing alarm clock while it waits for you
+- The conversation fades out towards the bottom, so the composer sits in the scenery
 
 Everything else still looks like the first Eastern Wu Isle.
 

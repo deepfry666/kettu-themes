@@ -1,0 +1,37 @@
+/* 名牌：写着是谁在说话。只有一轮里的第一段挂出来，由主题样式把 --isl-plate 打开 */
+:scope {
+  position: relative;
+  min-width: 0;
+  padding: 16px 24px;
+  border-radius: 34px;
+  corner-shape: squircle;
+  background: var(--bg-surface);
+  box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11));
+}
+.plate {
+  --who: #f3d272;
+  position: absolute;
+  top: calc(-15px * var(--ui-scale));
+  left: 18px;
+  display: var(--isl-plate, none);
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 60px);
+  height: calc(28px * var(--ui-scale));
+  padding: 0 14px 0 8px;
+  border-radius: 14px;
+  background: var(--who);
+  box-shadow: 0 2px 5px rgba(91, 58, 30, 0.18);
+  color: #45301c;
+  font-size: calc(13px * var(--ui-scale));
+  transform: rotate(-2.5deg);
+  transform-origin: 0 100%;
+}
+.plate[data-agent^='claude'] { --who: #f3ab89; }
+.plate[data-agent^='codex'] { --who: #8cdbc6; }
+.plate[data-agent^='gemini'], .plate[data-agent^='deepseek'] { --who: #abb9f5; }
+.plate[data-agent^='kimi'] { --who: #90cce2; }
+.plate[data-agent^='copilot'], .plate[data-agent^='qwen'] { --who: #cfb2f2; }
+.plate[data-agent^='opencode'], .plate[data-agent^='grok'] { --who: #c9c7ba; }
+b { overflow: hidden; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.mark { flex: none; }

@@ -1347,22 +1347,7 @@
   box-shadow: var(--isl-puff);
 }
 /* 一轮里第一段话挂小牌；中间隔着工具步骤也算 */
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > .ks-answer[data-agent-message], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message] { margin-top: 20px; padding-top: 24px; }
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > .ks-answer[data-agent-message]::before, :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before, :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before, :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before, :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before, :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before {
-  content: '';
-  position: absolute;
-  top: -13px;
-  left: 20px;
-  width: 58px;
-  height: 26px;
-  border-radius: var(--radius-pill);
-  background: radial-gradient(circle, #4f3b2c 2.6px, transparent 3.2px) center / 12px 26px, var(--isl-who-bg);
-  background-clip: content-box, border-box;
-  background-origin: content-box, border-box;
-  padding-inline: 11px;
-  box-sizing: border-box;
-  transform: rotate(-4deg);
-}
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > [data-kc='thread.reply'], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'], :root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'] { --isl-plate: flex; margin-top: 20px; padding-top: 24px; }
 :root:root .ks-answer[data-agent-message] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
 :root:root [data-kettu-slot='message-user-bubble'] { border-color: transparent; border-radius: calc(var(--radius-card) * 1.7) calc(var(--radius-card) * 1.7) var(--radius-sm) calc(var(--radius-card) * 1.7); corner-shape: squircle; box-shadow: var(--isl-puff); }
 /* ===== 52 结束 ===== */
@@ -1958,3 +1943,21 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 路牌插在草地上沿。收缩量放在路牌这一行，折叠动画裁切时不会切到草地 */
 :root:root .ui-as.ui-as .ui-as-chat-folder-row:has(> [data-kc='sidebar.project'][data-open]) { z-index: 1; margin-bottom: calc(-18px * var(--ui-scale)); }
 /* ===== 100 结束 ===== */
+
+/* ===== 101. 二代：会话页 =====
+ * 名牌、步骤、改动、正在工作都画在 components/thread.*，这里只管 Kettu 自己画的外壳。
+ */
+/* 会话卡片往下渐渐淡出，露出沙滩，输入框坐在风景里；没有选风景时保持实底 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='sheet']:has(.ks-composer-gutter)::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 236px), rgba(0, 0, 0, 0.72) calc(100% - 180px), rgba(0, 0, 0, 0.22) calc(100% - 120px), rgba(0, 0, 0, 0.06) 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 236px), rgba(0, 0, 0, 0.72) calc(100% - 180px), rgba(0, 0, 0, 0.22) calc(100% - 120px), rgba(0, 0, 0, 0.06) 100%);
+}
+/* 表格在白卡片里垫一层沙色 */
+:root:root [data-kc='thread.reply'] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
+/* 步骤的图标跟站牌一样大 */
+:root:root :is([data-kc='thread.tool'], [data-kc='thread.thought']) .stop svg { width: calc(26px * var(--ui-scale)); height: calc(26px * var(--ui-scale)); }
+/* 「收起」跟着卡片走，不再另画一条横线 */
+:root:root .ui-tcc-group:has(.ui-tcc-group__list > [data-kc]) .ui-tcc-group__foot { border-top-color: transparent; }
+/* 展开的步骤放在一张卡片里 */
+:root:root .ui-tcc-group__list:has(> [data-kc]) { padding: 8px; border-radius: calc(var(--radius-card) * 1.2); background: var(--bg-surface); box-shadow: var(--isl-puff); }
+/* ===== 101 结束 ===== */

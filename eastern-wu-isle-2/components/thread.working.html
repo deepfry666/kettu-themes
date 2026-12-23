@@ -1,0 +1,11 @@
+<div class="view" data-waiting="{waiting}">
+  <span class="words">
+    <b>{label}</b>
+    <span class="count">
+      <span k-if="since != null">{since | span}</span>
+      <span k-if="tokens">↓ {tokens | tokens}</span>
+      <span k-if="silent" title="{silent.error}">{silent.seconds | clock}</span>
+    </span>
+  </span>
+  <span class="art" data-art="{waiting ? 'bell' : phase == 'thinking' ? 'telescope' : phase == 'waiting_model' || phase == 'waiting_background' ? 'hammock' : phase == 'compacting' ? 'chest' : 'run'}"></span>
+</div>

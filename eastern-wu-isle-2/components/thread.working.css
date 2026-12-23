@@ -1,0 +1,39 @@
+/* 正在工作：一小幅活的风景，跟着用户选的海岛、森林、雪山和昼夜走。
+   思考时架起望远镜，干活时拔大头菜（或用户选的小动画），等模型时躺吊床，等你时闹钟响 */
+:scope { margin-top: 18px; }
+.view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  height: calc(92px * var(--ui-scale));
+  padding: 0 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 3px solid var(--bg-surface);
+  border-radius: 26px;
+  background:
+    var(--isl-land, none) right bottom / auto 100% no-repeat,
+    var(--isl-tile, none) left bottom / auto 100% repeat-x,
+    linear-gradient(var(--isl-sky-a, var(--bg-subtle)), var(--isl-sky-c, var(--bg-subtle)));
+  box-shadow: 0 2px 8px rgba(91, 58, 30, 0.13);
+}
+.view[data-waiting='true'] { border-color: var(--isl-ring, var(--attention-dot)); }
+.art { position: absolute; right: calc(92px * var(--ui-scale)); bottom: 3px; width: calc(94px * var(--ui-scale)); height: calc(68px * var(--ui-scale)); background: center bottom / contain no-repeat; }
+.art[data-art='run'] { width: calc(72px * var(--ui-scale)); right: calc(104px * var(--ui-scale)); background-image: var(--isl-run, none); }
+.art[data-art='telescope'] { background-image: var(--isl-art-telescope, none); }
+.art[data-art='hammock'] { background-image: var(--isl-art-hammock, none); }
+.art[data-art='chest'] { background-image: var(--isl-art-chest, none); }
+.art[data-art='bell'] { background-image: var(--isl-art-bell, none); }
+.words { display: grid; max-width: calc(100% - 200px * var(--ui-scale)); box-sizing: border-box; gap: 1px; min-width: 0; padding: 7px 14px 8px; border-radius: 16px; background: color-mix(in srgb, var(--bg-surface) 90%, transparent); color: var(--text-primary); }
+b { overflow: hidden; font-size: calc(14px * var(--ui-scale)); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.count { display: flex; gap: 10px; color: var(--text-secondary); font-size: calc(12.5px * var(--ui-scale)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .art[data-art='run'] { background-image: var(--isl-run-still, none); }
+:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .art[data-art='bell'] { transform-origin: 50% 90%; animation: ring 1.8s ease-in-out infinite; }
+@keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } }
+@media (prefers-reduced-motion: reduce) {
+  :root :scope .art[data-art='bell'] { animation: none !important; }
+  :root :scope .art[data-art='run'] { background-image: var(--isl-run-still, none) !important; }
+}
