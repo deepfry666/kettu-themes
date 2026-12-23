@@ -1,30 +1,21 @@
-/* 正在工作：一条矮矮的小风景，跟着所选背景和昼夜走；字在左边，右边的小图案说明在做什么：
-   思考是望远镜，干活是大头菜（或用户选的小动画），等模型是吊床，等你是闹钟 */
-.view {
-  position: relative;
-  isolation: isolate;
+/* 正在工作：只占一行小字，不画卡片。前面的小图案说明在做什么：
+   思考是望远镜，干活是大头菜（或用户选的小动画），等模型是吊床，整理上下文是箱子，等你是闹钟 */
+.line {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: fit-content;
   max-width: 100%;
-  height: calc(40px * var(--ui-scale));
-  margin-top: 14px;
-  padding: 0 calc(136px * var(--ui-scale)) 0 14px;
-  box-sizing: border-box;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--bg-surface);
-  box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11));
+  height: calc(24px * var(--ui-scale));
+  margin-top: 8px;
   color: var(--text-secondary);
   font-size: var(--ui-size);
   white-space: nowrap;
 }
-.view::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--isl-view-now, none) right center / auto 100% no-repeat; }
-.view[data-waiting='true'] { box-shadow: 0 0 0 2px var(--isl-ring, var(--attention-dot)); }
-.words { overflow: hidden; color: var(--text-primary); font-weight: 700; text-overflow: ellipsis; }
+.art { flex: none; width: calc(26px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); background: center / contain no-repeat; }
+.words { overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
 .count { flex: none; font-variant-numeric: tabular-nums; }
-.art { position: absolute; right: calc(52px * var(--ui-scale)); bottom: 2px; width: calc(44px * var(--ui-scale)); height: calc(33px * var(--ui-scale)); background: center bottom / contain no-repeat; }
+.line[data-waiting='true'] .words { color: var(--text-primary); font-weight: 700; }
 .art[data-art='run'] { background-image: var(--isl-run, none); }
 .art[data-art='telescope'] { background-image: var(--isl-art-telescope, none); }
 .art[data-art='hammock'] { background-image: var(--isl-art-hammock, none); }

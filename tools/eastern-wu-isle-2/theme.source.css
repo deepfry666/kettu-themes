@@ -3660,12 +3660,6 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
   box-shadow: none;
 }
 :root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
-/* 「正在工作」用的小风景，由 bake-views.mjs 烤成图片 */
-:root:root { --isl-view-0: url('assets/scene/view-0-light.webp'); --isl-view-1: url('assets/scene/view-1-light.webp'); --isl-view-2: url('assets/scene/view-2-light.webp'); }
-:root:root[data-theme='dark'] { --isl-view-0: url('assets/scene/view-0-dark.webp'); --isl-view-1: url('assets/scene/view-1-dark.webp'); --isl-view-2: url('assets/scene/view-2-dark.webp'); }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/island-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-0); }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/forest-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-1); }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/snow-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-2); }
 /* 项目就是一行文件夹：名字稍重一点，项目之间留一点空，不加底色和图画 */
 :root:root .ui-as.ui-as .ui-as-chat-folder .ui-as-side__text { font-weight: var(--isl-w7); }
 :root:root .ui-as.ui-as .kettu-side-sortable + .kettu-side-sortable { margin-top: 8px; }
