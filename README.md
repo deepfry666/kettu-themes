@@ -23,6 +23,8 @@
 
 [预览和安装说明](./avatars/) · [下载头像包 ZIP](https://raw.githubusercontent.com/deepfry666/kettu-themes/main/avatars/island-neighbors.zip)
 
+想用自己的图片、动图或短视频做头像包，可以打开[岛民头像工坊](./tools/island-avatars/)，在浏览器里制作并导出 ZIP。
+
 ## 授权
 
 各主题和头像包的授权与素材来源见对应目录的 README。

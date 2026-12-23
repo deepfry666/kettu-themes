@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>岛民头像工坊 · Kettu Bot</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="pack.js" defer></script>
+    <script src="media.js" defer></script>
+    <script src="studio.js" defer></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute"
+    >
+      <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="save" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h5a2 2 0 0 1 2 2v1M3 18l3-8h16l-3 10H5a2 2 0 0 1-2-2Z" />
+      </symbol>
+      <symbol id="idle" viewBox="0 0 24 24">
+        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2 2m8.8 8.8 2 2m-12.8 0 2-2m8.8-8.8 2-2" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="working" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z" /></symbol>
+      <symbol id="needs" viewBox="0 0 24 24">
+        <path d="M6 18 3 21v-13a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6ZM12 8v3m0 3h.1" />
+      </symbol>
+      <symbol id="paused" viewBox="0 0 24 24">
+        <path d="M20 14A9 9 0 0 1 10 4a8.6 8.6 0 1 0 10 10ZM18 3v5m-2.5-2.5h5" />
+      </symbol>
+      <symbol id="done" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" /></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="photo" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="m3 16 5-4 4 4 4-6 5 6" />
+        <circle cx="9" cy="9" r="1" />
+      </symbol>
+      <symbol id="lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" />
+      </symbol>
+    </svg>
+    <template id="sample">
+      <svg class="landscape" viewBox="0 0 180 180" aria-hidden="true">
+        <rect width="180" height="180" fill="currentColor" />
+        <circle cx="127" cy="50" r="23" fill="#fff7d7" />
+        <circle cx="127" cy="50" r="17" fill="#ffbc55" />
+        <path
+          fill="#ffffffcf"
+          d="M11 75q0-9 10-9a13 13 0 0 1 25-3q12-2 14 12Z M127 90q3-10 12-9a12 12 0 0 1 23-1q10-1 12 10Z"
+        />
+        <path d="M0 104q24-5 45 2t45 0q24-6 45-1t45-1v76H0Z" fill="#69c6c1" />
+        <path fill="#319a95" d="M0 125q26 8 52 1t50 1q42 13 78-4v63H0Z" />
+        <ellipse cx="83" cy="124" rx="68" ry="12" fill="#217569" opacity=".36" />
+        <path fill="#fff3ba" d="M17 120q19-23 67-23c29 0 55 9 65 23-27 7-107 7-132 0Z" />
+        <path fill="#f5c475" d="M17 120q45 5 92-2l33-5 7 7c-27 10-107 11-132 0Z" />
+        <g fill="#38875d">
+          <circle cx="92" cy="99" r="11" />
+          <circle cx="112" cy="99" r="9" />
+          <circle cx="40" cy="105" r="8" />
+        </g>
+        <path
+          d="M77 108Q79 83 68 52"
+          stroke="#8a5431"
+          stroke-width="11"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M76 105Q80 82 69 57"
+          stroke="#efae66"
+          stroke-width="5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-dasharray="6 5"
+        />
+        <path
+          fill="#23644d"
+          d="M71 54Q41 48 35 86q12-15 34-25 3 13 0 21 16-10 7-23 12 15 34 14-3-25-39-19Z"
+        />
+        <path
+          fill="#309162"
+          d="M70 56Q42 50 23 61q6-24 39-14-7-12-25-15 23-14 35 13 8-24 34-17-13 5-28 23 24-13 38 3-22-2-35 8Z"
+        />
+        <path fill="#80bd61" d="M72 54Q89 33 110 48 90 47 84 55ZM68 51Q58 27 42 33q16 4 17 15Z" />
+        <circle cx="65" cy="61" r="6" fill="#774327" />
+        <circle cx="78" cy="60" r="5" fill="#9a6236" />
+        <path
+          d="M35 142q8-4 16 0t16 0m34 11q8-4 16 0t16 0m12-17 7-1"
+          fill="none"
+          stroke="#a5e6d8"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </svg>
+    </template>
+    <main>
+      <header>
+        <div class="brand">
+          <svg class="stamp" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="1" y="1" width="46" height="46" rx="16" fill="#177865" />
+            <circle cx="31" cy="14" r="6" fill="#ffd66a" />
+            <path d="M7 28Q23 10 41 27Q34 31 24 28 16 26 7 28Z" fill="#ffecc4" />
+            <path
+              d="M10 34q4-3 9 0t9 0 9 0"
+              fill="none"
+              stroke="#a3e7ce"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <path d="M19 23q-6-1-8-9 8 1 8 9m0 0q-2-10 6-12 0 7-6 12" fill="#b0e093" />
+          </svg>
+          <div>
+            <span class="kicker">KETTU BOT</span>
+            <h1>岛民头像工坊</h1>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="reopen" class="quiet">
+            <svg class="i"><use href="#folder" /></svg>重开 ZIP
+          </button>
+          <button id="export" class="primary" disabled>
+            <svg class="i"><use href="#save" /></svg>导出头像包
+          </button>
+        </div>
+      </header>
+      <section aria-label="居民选择">
+        <div class="row top">
+          <h2>我的岛民</h2>
+          <span id="counter" class="small"></span>
+        </div>
+        <div id="roster" class="roster"></div>
+      </section>
+      <section class="workbench" aria-label="素材与动作">
+        <div class="preview">
+          <div class="row">
+            <span id="sampleLabel"></span><button id="cycle" aria-pressed="false"></button>
+          </div>
+          <button class="drop" id="drop" title="点击选取素材，也可以拖入文件">
+            <span id="hero"></span>
+            <span id="message"></span>
+          </button>
+          <div class="scales" id="scales" aria-label="常用头像尺寸"></div>
+        </div>
+        <div class="inspector">
+          <div class="row">
+            <div class="name">
+              <h2 id="name"></h2>
+              <span id="species"></span>
+            </div>
+            <button id="clear" class="link" hidden>移除素材</button>
+          </div>
+          <div class="inputs">
+            <button id="upload" class="primary">
+              <svg class="i"><use href="#add" /></svg><span id="uploadLabel"></span>
+            </button>
+            <p id="baseInfo" class="small"></p>
+          </div>
+          <div class="split"></div>
+          <h3>状态预览</h3>
+          <div id="states" aria-label="动作选择"></div>
+          <div class="caption">
+            <b id="effect"></b>
+            <p id="explain"></p>
+          </div>
+          <div id="extra" hidden>
+            <button id="override" class="outline">
+              <svg class="i"><use href="#photo" /></svg><span id="specific"></span>
+            </button>
+            <button id="reset" class="link" hidden>改用通用素材</button>
+          </div>
+        </div>
+      </section>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <footer>
+        <p>
+          <svg class="i"><use href="#lock" /></svg>素材在本页处理，关闭前请导出 ZIP。可重开 ZIP
+          继续编辑。
+        </p>
+        <details id="guide">
+          <summary>怎样安装？</summary>
+          <p>
+            导出后解压 ZIP，在 Kettu 市场的外观页选择从文件夹安装，选中直接包含
+            <code>avatars.json</code> 的文件夹。再到 Bot
+            设置中选择头像。相同岛民组合的包会更新同一个条目。
+          </p>
+        </details>
+      </footer>
+      <noscript>请启用 JavaScript 后打开本地头像工坊。</noscript>
+    </main>
+    <input type="file" id="file" hidden />
+    <input type="file" id="archive" accept=".zip,application/zip" hidden />
+    <dialog id="edit" aria-labelledby="editTitle">
+      <form id="crop">
+        <div class="row">
+          <h2 id="editTitle"></h2>
+          <button type="button" class="icon" id="cancel" aria-label="取消导入">
+            <svg class="i"><use href="#close" /></svg>
+          </button>
+        </div>
+        <div id="viewport"></div>
+        <div class="choice">
+          <button type="button" id="contain" aria-pressed="true">完整画面</button
+          ><button type="button" id="cover" aria-pressed="false">铺满头像</button>
+        </div>
+        <label>缩放<input type="range" id="zoom" min="1" max="5" step=".01" value="1" /></label>
+        <label>水平<input type="range" id="x" min="0" max="1" step=".01" value=".5" /></label>
+        <label>垂直<input type="range" id="y" min="0" max="1" step=".01" value=".5" /></label>
+        <div id="videoControls" hidden>
+          <label
+            >起点<input type="range" id="start" min="0" step=".05" /><output id="from"></output
+          ></label>
+          <label
+            >时长<input type="range" id="duration" min=".1" step=".05" /><output id="span"></output
+          ></label>
+          <button type="button" class="link" id="playClip">预览片段</button>
+        </div>
+        <p class="small" id="progress" role="status"></p>
+        <button class="primary" id="apply" type="submit">使用这份素材</button>
+      </form>
+    </dialog>
+  </body>
+</html>

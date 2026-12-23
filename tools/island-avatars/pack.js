@@ -10,15 +10,21 @@ const Pack = (() => {
     ['chabwick', '信雄', '企鹅', '#a3dce9'],
   ].map(([id, name, species, color]) => ({ id, name, species, color }))
   const states = {
-    idle: '待命', working: '工作', needs: '等你处理', paused: '暂停', done: '完成',
+    idle: '待命',
+    working: '工作',
+    needs: '等你处理',
+    paused: '暂停',
+    done: '完成',
   }
   const keys = Object.keys(states)
   const imageMax = 128 * 1024
   const max = 5 * 1024 * 1024
-  const encode = text => new TextEncoder().encode(text)
-  const decode = bytes => new TextDecoder('utf-8', { fatal: true }).decode(bytes)
-  const check = (valid, why) => { if (!valid) throw new Error(why) }
-  const table = Uint32Array.from({length: 256}, (_, n) => {
+  const encode = (text) => new TextEncoder().encode(text)
+  const decode = (bytes) => new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  const check = (valid, why) => {
+    if (!valid) throw new Error(why)
+  }
+  const table = Uint32Array.from({ length: 256 }, (_, n) => {
     for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1
     return n >>> 0
   })
@@ -30,8 +36,10 @@ const Pack = (() => {
 
   // Media is already compressed. ZIP method 0 makes this work offline without dependencies.
   function zip(files) {
-    const records = [], directory = []
-    let offset = 0, dirLength = 0
+    const records = [],
+      directory = []
+    let offset = 0,
+      dirLength = 0
     for (const [path, data] of files) {
       const name = encode(path)
       const local = new DataView(new ArrayBuffer(30))
@@ -68,47 +76,56 @@ const Pack = (() => {
     check(file.size >= 22 && file.size < max + 65536, error)
     const data = new Uint8Array(await file.arrayBuffer())
     const view = new DataView(data.buffer)
-    const u16 = i => view.getUint16(i, true), u32 = i => view.getUint32(i, true)
+    const u16 = (i) => view.getUint16(i, true),
+      u32 = (i) => view.getUint32(i, true)
     const end = data.length - 22
     check(u32(end) === 0x06054b50 && u16(end + 10) <= 31, error)
     const entries = new Map()
-    let at = 0, index = u32(end + 16)
+    let at = 0,
+      index = u32(end + 16)
     check(index + u32(end + 12) === end, error)
     for (let n = 0; n < u16(end + 10); n++) {
       check(index + 46 <= end && at + 30 <= index, error)
-      check(u32(index) === 0x02014b50 && u32(index+42) === at && u32(at) === 0x04034b50, error)
-      const len = u16(at + 26), size = u32(at + 18), from = at + 30 + len
-      check(len < 128 && from + size <= u32(end+16) && size <= imageMax, error)
-      check(!u16(at+8) && !u16(at+28) && u32(at+22) === size && u16(index+28) === len, error)
+      check(u32(index) === 0x02014b50 && u32(index + 42) === at && u32(at) === 0x04034b50, error)
+      const len = u16(at + 26),
+        size = u32(at + 18),
+        from = at + 30 + len
+      check(len < 128 && from + size <= u32(end + 16) && size <= imageMax, error)
+      check(!u16(at + 8) && !u16(at + 28) && u32(at + 22) === size && u16(index + 28) === len, error)
       const path = decode(data.subarray(at + 30, from))
       const bytes = data.subarray(from, from + size)
       check(path === decode(data.subarray(index + 46, index + 46 + len)), error)
-      check(!entries.has(path) && crc32(bytes) === u32(at+14) && u32(at+14) === u32(index+16), error)
+      check(
+        !entries.has(path) && crc32(bytes) === u32(at + 14) && u32(at + 14) === u32(index + 16),
+        error,
+      )
       entries.set(path, bytes)
       at = from + size
       index += 46 + len
     }
-    check(at === u32(end+16) && index === end, error)
+    check(at === u32(end + 16) && index === end, error)
     return entries
   }
 
   // Omit unfilled slots. Missing expressions share the user's default file, and
   // Kettu applies its own state-dependent motion to that image at display time.
   async function build(slots) {
-    const chosen = residents.filter(r => slots[r.id]?.idle)
+    const chosen = residents.filter((r) => slots[r.id]?.idle)
     check(chosen.length, '请先导入一份通用素材。')
-    const mask = residents.map(r => slots[r.id]?.idle ? '1' : '0').join('')
+    const mask = residents.map((r) => (slots[r.id]?.idle ? '1' : '0')).join('')
     const id = 'island-friends-' + mask
     const files = new Map()
     const manifest = {
-      format: 1, id, version: '1.0.0',
-      name: '岛民伙伴 · ' + chosen.map(r => r.name).join('、'),
+      format: 1,
+      id,
+      version: '1.0.0',
+      name: '岛民伙伴 · ' + chosen.map((r) => r.name).join('、'),
       description: '本机自用的五状态 Bot 头像。',
       avatars: [],
     }
-    for (const {id: key, name} of chosen) {
+    for (const { id: key, name } of chosen) {
       const slot = slots[key]
-      const entry = {id: key, name, mode: 'fullBleed', states: {}}
+      const entry = { id: key, name, mode: 'fullBleed', states: {} }
       for (const state of keys) {
         const asset = slot[state]
         if (!asset) {
@@ -131,7 +148,7 @@ const Pack = (() => {
 
   async function restore(file, inspect) {
     const files = await unzip(file)
-    const main = [...files.keys()].find(k => /^island-friends-[01]{6}\/avatars\.json$/.test(k))
+    const main = [...files.keys()].find((k) => /^island-friends-[01]{6}\/avatars\.json$/.test(k))
     const help = '这个头像包不能在这里重开。请选择本工具导出的 ZIP。'
     check(main, help)
     const m = JSON.parse(decode(files.get(main)))
@@ -139,9 +156,9 @@ const Pack = (() => {
     check(m.avatars.length && m.avatars.length <= residents.length, help)
     const slots = Object.create(null)
     let count = 1
-    for (const {id, states: map} of m.avatars) {
-      check(residents.some(r => r.id === id) && !slots[id] && map?.idle, help)
-      const slot = slots[id] = {}
+    for (const { id, states: map } of m.avatars) {
+      check(residents.some((r) => r.id === id) && !slots[id] && map?.idle, help)
+      const slot = (slots[id] = {})
       for (const key of keys) {
         if (key !== 'idle' && map[key] === map.idle) continue
         const path = map[key]
@@ -156,5 +173,5 @@ const Pack = (() => {
     check(count === files.size, help)
     return slots
   }
-  return {residents, states, keys, imageMax, build, restore}
+  return { residents, states, keys, imageMax, build, restore }
 })()
