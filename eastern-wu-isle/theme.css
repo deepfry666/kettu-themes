@@ -173,7 +173,7 @@
   background: var(--bg-sidebar) !important;
 }
 :root:root .ui-as.ui-as .ui-as-side__item {
-  font-weight: 600;
+  font-weight: var(--isl-w6);
   transition: transform 0.18s var(--isl-ease), color 0.15s;
 }
 :root:root .ui-as.ui-as .ui-as-side__item:active { transform: scale(0.98); }
@@ -181,12 +181,12 @@
 :root:root .ui-as-side__item:hover > svg { transform: rotate(-9deg) scale(1.14); }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] {
   background: var(--sidebar-item-active-bg) !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
 }
 /* 分组标题 */
 :root:root .ui-as-side [data-kettu-slot='sidebar-group'], :root:root .ui-as-side .kettu-host-label {
   color: var(--sidebar-group-fg);
-  font-weight: 800;
+  font-weight: var(--isl-w8);
   letter-spacing: 0.04em;
 }
 /* 分割线换成波浪线 */
@@ -231,7 +231,7 @@
   margin-inline: auto;
   padding: 9px 34px 10px;
   color: var(--primary-foreground);
-  font-weight: 800 !important;
+  font-weight: var(--isl-w8) !important;
   font-size: 24px !important;
   letter-spacing: 0.03em;
 }
@@ -263,7 +263,7 @@
 :root:root [data-kettu-region='composer']:focus-within .ui-ccc__write {
   box-shadow: 0 0 0 2px var(--isl-focus), 0 5px 16px -2px rgba(170, 125, 40, 0.16) !important;
 }
-:root:root .ui-ccc__approval, :root:root .ui-ccc__icon-btn, :root:root .ui-as-tray-link { border-radius: var(--radius) !important; font-weight: 600; }
+:root:root .ui-ccc__approval, :root:root .ui-ccc__icon-btn, :root:root .ui-as-tray-link { border-radius: var(--radius) !important; font-weight: var(--isl-w6); }
 :root:root [data-kettu-slot='composer-send'] {
   border-radius: 50% !important;
   background: var(--primary-from) !important;
@@ -286,15 +286,15 @@
   position: relative;
   border-style: solid;
   border-bottom-right-radius: var(--radius-sm);
-  font-weight: 600;
+  font-weight: var(--isl-w5);
 }
 :root:root [data-kettu-slot='message-agent'] h1, :root:root [data-kettu-slot='message-agent'] h2 {
   width: fit-content;
   padding-bottom: 9px;
   background: var(--isl-squiggle) repeat-x left bottom / 24px 8px;
-  font-weight: 800;
+  font-weight: var(--isl-w8);
 }
-:root:root [data-kettu-slot='message-agent'] h3 { font-weight: 800; }
+:root:root [data-kettu-slot='message-agent'] h3 { font-weight: var(--isl-w8); }
 :root:root [data-kettu-slot='message-agent'] blockquote {
   border: 0;
   box-shadow: none !important;
@@ -302,8 +302,8 @@
   background: linear-gradient(var(--primary-from), var(--primary-from)) 10px center / 5px calc(100% - 20px) no-repeat, var(--message-user-bg);
   padding: 10px 16px 10px 26px;
 }
-:root:root [data-kettu-slot='message-agent'] li::marker { color: var(--control-on); font-weight: 800; }
-:root:root [data-streamdown='inline-code'] { border-radius: var(--radius-sm); font-weight: 600; }
+:root:root [data-kettu-slot='message-agent'] li::marker { color: var(--control-on); font-weight: var(--isl-w8); }
+:root:root [data-streamdown='inline-code'] { border-radius: var(--radius-sm); font-weight: var(--isl-w6); }
 :root:root [data-streamdown='horizontal-rule'] { height: 8px; border: 0; background: var(--isl-squiggle) repeat-x center / 24px 8px; }
 /* 表格：圆角小黑板 */
 :root:root [data-table-scroll] {
@@ -314,7 +314,7 @@
   padding: 4px 16px 8px;
   overflow: auto;
 }
-:root:root [data-table-scroll] th { font-weight: 800; color: var(--text-primary); }
+:root:root [data-table-scroll] th { font-weight: var(--isl-w8); color: var(--text-primary); }
 :root:root [data-table-scroll] tbody tr:hover { background: var(--bg-hover); }
 :root:root [data-table-scroll] tbody tr:last-child td { border-bottom: 0; }
 /* 代码块：三颗彩豆 + 奶油标题栏 */
@@ -326,10 +326,10 @@
   background-image: radial-gradient(circle at 18px 50%, #fc736d 0 5px, transparent 5.6px), radial-gradient(circle at 34px 50%, #f7cd67 0 5px, transparent 5.6px), radial-gradient(circle at 50px 50%, #8ac68a 0 5px, transparent 5.6px);
   background-color: var(--code-block-header-bg);
   padding-left: 64px !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
 }
 /* 工具步骤与改动卡片 */
-:root:root .ui-tcc-group__head { border-radius: var(--radius); font-weight: 600; }
+:root:root .ui-tcc-group__head { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .ui-tcc__icon { border: 2px solid transparent; border-radius: var(--radius); background: var(--bg-surface); box-shadow: var(--isl-lift); }
 :root:root .ui-ansc__action { border-radius: var(--radius); }
 :root:root .ui-ansc__action:hover { background: var(--bg-selected); }
@@ -337,7 +337,7 @@
 
 /* ===== 6. 按钮：游戏按键 ===== */
 :root:root [data-kettu-slot='button'] { transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease), background-color 0.15s; }
-:root:root [data-kettu-slot='button'][data-variant='default'] { box-shadow: var(--isl-lift); font-weight: 800; }
+:root:root [data-kettu-slot='button'][data-variant='default'] { box-shadow: var(--isl-lift); font-weight: var(--isl-w8); }
 :root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
 :root:root [data-kettu-slot='button'][data-variant='default']:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
 :root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']) { box-shadow: var(--isl-lift); }
@@ -356,14 +356,14 @@
 :root:root .ui-segc__pill { border-radius: var(--radius) !important; background: var(--isl-mark) !important; box-shadow: none !important; }
 :root:root .ui-segc.ui-segc { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-segc.ui-segc .ui-segc__scroller { padding: 2px; border-radius: var(--radius-card); }
-:root:root .ui-segc__opt { border-radius: var(--radius) !important; font-weight: 600; }
-:root:root .ui-segc__opt[data-active] { font-weight: 800; }
-:root:root [data-kettu-slot='tab'] { font-weight: 600; }
-:root:root [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { font-weight: 800; }
+:root:root .ui-segc__opt { border-radius: var(--radius) !important; font-weight: var(--isl-w6); }
+:root:root .ui-segc__opt[data-active] { font-weight: var(--isl-w8); }
+:root:root [data-kettu-slot='tab'] { font-weight: var(--isl-w6); }
+:root:root [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { font-weight: var(--isl-w8); }
 
 /* ===== 8. 输入控件：黄色焦点 ===== */
 :root:root [data-kettu-slot='input']:not([data-slot='input-group-control']), :root:root [data-kettu-slot='textarea']:not([data-slot='input-group-control']), :root:root [data-kettu-slot='select']:not([data-slot='input-group-control']), :root:root .ui-ss-select:not([data-slot='input-group-control']), :root:root .kettu-settings__search:not([data-slot='input-group-control']) { border-radius: var(--radius); }
-:root:root .ui-ss-select, :root:root .kettu-settings__search { box-shadow: inset 0 0 0 1.5px var(--border-default) !important; border-color: transparent !important; font-weight: 600; }
+:root:root .ui-ss-select, :root:root .kettu-settings__search { box-shadow: inset 0 0 0 1.5px var(--border-default) !important; border-color: transparent !important; font-weight: var(--isl-w6); }
 :root:root .ui-ss-select:is(:hover, [aria-expanded='true']) { box-shadow: inset 0 0 0 2px var(--isl-focus) !important; }
 :root:root .kettu-settings__search:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 
@@ -373,20 +373,20 @@
   border-radius: var(--radius-card) !important;
   box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important;
 }
-:root:root [data-kettu-slot='menu-item'], :root:root .ui-as-menu__item, :root:root .ui-ccc__option { border-radius: var(--radius) !important; font-weight: 600; }
+:root:root [data-kettu-slot='menu-item'], :root:root .ui-as-menu__item, :root:root .ui-ccc__option { border-radius: var(--radius) !important; font-weight: var(--isl-w6); }
 :root:root .ui-ccc__menu-fill { border-radius: var(--radius) !important; background: var(--bg-selected) !important; }
 :root:root [data-kettu-slot='menu-item'][data-highlighted]:not([data-variant='destructive']) { background: var(--bg-selected); }
 :root:root [data-kettu-slot='dialog'] { border: 2px solid transparent; border-radius: var(--isl-r-xl); corner-shape: squircle; }
-:root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: 700; padding: 6px 13px; }
-:root:root [data-kettu-slot='kbd'], :root:root kbd { border-radius: var(--radius-sm); font-weight: 700; }
-:root:root [data-kettu-slot='badge'] { font-weight: 700; }
+:root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: var(--isl-w7); padding: 6px 13px; }
+:root:root [data-kettu-slot='kbd'], :root:root kbd { border-radius: var(--radius-sm); font-weight: var(--isl-w7); }
+:root:root [data-kettu-slot='badge'] { font-weight: var(--isl-w7); }
 
 /* ===== 10. 设置 ===== */
 :root:root .kettu-settings.ui-as[data-settings-dialog] { border: 2px solid transparent; border-radius: var(--isl-r-xl); corner-shape: squircle; }
 :root:root .kettu-settings .kettu-settings__nav { background: var(--bg-sidebar) !important; }
-:root:root .kettu-settings .kettu-settings__title { font-weight: 800; }
-:root:root .kettu-settings .k-page-head .ui-as-page-title { width: fit-content; padding-bottom: 11px; font-weight: 800; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
-:root:root .kettu-settings .ui-sg-head h2 { font-weight: 800; }
+:root:root .kettu-settings .kettu-settings__title { font-weight: var(--isl-w8); }
+:root:root .kettu-settings .k-page-head .ui-as-page-title { width: fit-content; padding-bottom: 11px; font-weight: var(--isl-w8); background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
+:root:root .kettu-settings .ui-sg-head h2 { font-weight: var(--isl-w8); }
 :root:root .kettu-settings .ui-sg-head h2::before {
   content: '';
   display: inline-block;
@@ -399,34 +399,34 @@
 }
 :root:root .kettu-settings .ui-sg-card { border: 2px solid transparent; border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
 :root:root .kettu-settings .ui-sg-label { font-weight: 500; }
-:root:root .kettu-settings .ui-sg-label > b { font-weight: 700; }
+:root:root .kettu-settings .ui-sg-label > b { font-weight: var(--isl-w7); }
 :root:root .kettu-settings .ui-sg-label > small { font-weight: 500; }
 :root:root .kettu-settings .kettu-settings__close:hover { background: #fc736d; color: #4a1010; }
 
 /* 数字框与下拉框同一副模样 */
-:root:root .k-numfield .k-input.ui-sg-input { border-radius: var(--radius); border-color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-default) !important; font-weight: 600; }
+:root:root .k-numfield .k-input.ui-sg-input { border-radius: var(--radius); border-color: transparent; box-shadow: inset 0 0 0 1.5px var(--border-default) !important; font-weight: var(--isl-w6); }
 :root:root .k-numfield .k-input.ui-sg-input:focus { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 /* 模型选择器 */
 :root:root .ui-mdpc__pop { border: 2px solid transparent !important; border-radius: var(--radius-card) !important; box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.26) !important; }
-:root:root .ui-mdpc__trigger { border-radius: var(--radius); font-weight: 700; }
+:root:root .ui-mdpc__trigger { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__option, :root:root .ui-mdpc__fill, :root:root .ui-mdpc__toggle { border-radius: var(--radius); }
-:root:root .ui-mdpc__title-name { font-weight: 700; }
+:root:root .ui-mdpc__title-name { font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__switch { border-radius: var(--radius-pill) !important; box-shadow: none; }
 :root:root .ui-mdpc__switch::after { border-radius: var(--radius-pill) !important; }
 :root:root .ui-mdpc__toggle[aria-checked='true'] .ui-mdpc__switch { background: #6fba2c; }
 :root:root .kettu-mode-switch { border-radius: var(--radius-card); }
-:root:root .kettu-mode-switch [data-active='true'] { font-weight: 800; }
+:root:root .kettu-mode-switch [data-active='true'] { font-weight: var(--isl-w8); }
 
 /* ===== 11. 各页面卡片 ===== */
 :root:root [data-kettu-slot='card'], :root:root [data-kettu-slot='overview-card'], :root:root [data-kettu-slot='marketplace-card'], :root:root [data-kettu-slot='artifact-card'], :root:root [data-kettu-slot='usage-chart'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='marketplace-card'], :root:root [data-kettu-slot='artifact-card'] { transition: transform 0.22s var(--isl-ease); }
 :root:root [data-kettu-slot='marketplace-card']:hover, :root:root [data-kettu-slot='artifact-card']:hover { transform: translateY(-3px); }
-:root:root [data-kettu-slot='callout'] { border-width: 2px; border-radius: var(--radius-card); font-weight: 600; }
+:root:root [data-kettu-slot='callout'] { border-width: 2px; border-radius: var(--radius-card); font-weight: var(--isl-w6); }
 :root:root [data-kettu-slot='file-tree-row'], :root:root [data-kettu-slot='git-change-row'] { border-radius: var(--radius); }
-:root:root .ui-as-page-title { font-weight: 800; }
+:root:root .ui-as-page-title { font-weight: var(--isl-w8); }
 :root:root [data-kettu-slot='overview-card'], :root:root [data-kettu-slot='usage-chart'] { box-shadow: var(--isl-puff) !important; border-color: transparent; }
 :root:root [data-kettu-slot='tabs'] [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { background: var(--isl-mark); box-shadow: none; }
-:root:root .ui-buttonc, :root:root .mx-get { border-radius: var(--radius-pill); font-weight: 700; box-shadow: var(--isl-lift); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
+:root:root .ui-buttonc, :root:root .mx-get { border-radius: var(--radius-pill); font-weight: var(--isl-w7); box-shadow: var(--isl-lift); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
 :root:root .ui-buttonc:hover:not(:disabled), :root:root .mx-get:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
 
 /* ===== 12. 图标：彩色手绘图标在彩底上保持清楚 ===== */
@@ -463,7 +463,7 @@
 :root:root .fa-btn, :root:root .k-arts__bulk-btn, :root:root .k-badge-action, :root:root .k-bi-access-btn, :root:root .k-ext-mcp__btn, :root:root .k-ov-card-fallback, :root:root .k-ov-host-btn, :root:root .k-ov-next, :root:root .k-prompt__btn, :root:root .k-pub-preset-btn, :root:root .k-rd-hub__danger-btn, :root:root .k-sc-btn, :root:root .k-u-export, :root:root .k-u-qbtn, :root:root .kb-git-btn, :root:root .kb-stop-btn, :root:root .kettu-agent-picker__state-btn, :root:root .kettu-ctx__mcp-use, :root:root .kmp-m5-key__btn, :root:root .kp-btn, :root:root .ks-btn, :root:root .ks-chip, :root:root .ks-dec__btn, :root:root .ks-genui-btn, :root:root .ks-genui__promote-btn, :root:root .ks-page-btn, :root:root .ks-project-config-banner__action, :root:root .ks-workspace-scripts-empty__btn, :root:root .ksi-kc__btn, :root:root .mx-get, :root:root .mx-lang-btn, :root:root .mx-pager__btn, :root:root .mx-tweak-pill-btn, :root:root .mx-tweak-preset-btn {
   border-color: transparent !important;
   border-radius: var(--button-radius) !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
   box-shadow: var(--isl-lift) !important;
   transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease);
 }
@@ -499,7 +499,7 @@
 }
 :root:root .k-alert, :root:root .k-beta-callout, :root:root .k-beta-well, :root:root .k-mcp-notice, :root:root .k-native-alert, :root:root .k-notice, :root:root .k-plug-banner, :root:root .k-pub-alert, :root:root .k-u-qsec__banner, :root:root .k-vt-notice, :root:root .kbb-banner, :root:root .kbr-inherit-banner, :root:root .kbs-preview__notice, :root:root .kettu-cache-notice, :root:root .kettu-imp__notice-card, :root:root .kettu-plan-pop__well, :root:root .ks-dec__history-banner, :root:root .ks-gate-card, :root:root .ks-genui-callout, :root:root .ks-limit-notice, :root:root .ks-recovered-notice, :root:root .mx-conn-device__well, :root:root .mx-errbox, :root:root .mx-publish-callout, :root:root .mx-quiet-banner, :root:root .mx-theme-home__banner {
   border-radius: var(--radius-card) !important;
-  font-weight: 600;
+  font-weight: var(--isl-w6);
   box-shadow: inset 5px 0 0 0 color-mix(in srgb, currentColor 40%, transparent);
 }
 :root:root .k-rex__card, :root:root .mx-fcard, :root:root .mx-feat, :root:root .k-arts__make-tile, :root:root .mx-bi-card, :root:root .mx-pubcard, :root:root .k-bi-pkg-card, :root:root .mk4-card, :root:root .mx-acard, :root:root .mx-md-card, :root:root .ks-botcard, :root:root .k-ov-pulse-card {
@@ -514,7 +514,7 @@
 :root:root .ctl-pill, :root:root .fa-chip, :root:root .fa-tag, :root:root .k-agf-chip, :root:root .k-agy-tag, :root:root .k-art__chip, :root:root .k-arts__chip, :root:root .k-av-ver__tag, :root:root .k-badge-error, :root:root .k-beta-confirmed-pill, :root:root .k-beta-points-pill, :root:root .k-bi-origin-pill, :root:root .k-ext-menu-tag, :root:root .k-ext-muted-pill, :root:root .k-ext-pill-badge, :root:root .k-mcp-held-tag, :root:root .k-mcp-tag, :root:root .k-mcp-terminal-tag, :root:root .k-mem-search__badge, :root:root .k-mem-source-pill, :root:root .k-model-id-tag, :root:root .k-multi-pill, :root:root .k-native-badge, :root:root .k-native-tag, :root:root .k-ov-branch-chip, :root:root .k-ov-ctx-chip, :root:root .k-ov-filter-pill, :root:root .k-ov-host-tag, :root:root .k-ov-kind-tag, :root:root .k-ov-live-row__tag, :root:root .k-ov-pill, :root:root .k-ov-quick-chip, :root:root .k-pchip, :root:root .k-plug-diag__tag, :root:root .k-plug-tag, :root:root .k-pub-count, :root:root .k-pub-saved-pill, :root:root .k-rd-hub__pill, :root:root .k-rd-hub__thumb-badge, :root:root .k-relay-chip, :root:root .k-rk__pill, :root:root .k-run-badge, :root:root .k-u-achip, :root:root .k-u-chip, :root:root .k-v2-badge, :root:root .k-v2-tag, :root:root .k-vt-before__tag, :root:root .k-vt-chip, :root:root .k-vt-pinchip, :root:root .k-vt-tag, :root:root .k-workflow-diff-pill, :root:root .kb-ctx-pill, :root:root .kb-git-repo-pill, :root:root .kb-git-repo-row__tag, :root:root .kb-mark__badge, :root:root .kb-sub-tag, :root:root .kbm-chip, :root:root .kbp-branch-pill, :root:root .kbp-chip, :root:root .kettu-ctx__tag, :root:root .kettu-draft-tag, :root:root .kettu-filter-chip, :root:root .kettu-host-tag, :root:root .kettu-imp__auto-add-pill, :root:root .kettu-imp__chip, :root:root .kettu-model-tag, :root:root .kettu-plan-group__badge, :root:root .kettu-sd__account, :root:root .kettu-settings__badge, :root:root .kettu-wf-human-pill, :root:root .kl-count-pill, :root:root .kmp-cat-ad__badge, :root:root .kmp-m5-import__tag, :root:root .kmp-tag, :root:root .kp-cert-chip, :root:root .kp-devtools__error-count, :root:root .kp-node__ext-tag, :root:root .kp-tabcount, :root:root .ks-badge-danger, :root:root .ks-badge-ok, :root:root .ks-badge-pro, :root:root .ks-badge-warn, :root:root .ks-botchip, :root:root .ks-ext-status__pill, :root:root .ks-genui-badge, :root:root .ks-genui-table__chip, :root:root .ks-mono-chip, :root:root .ks-qpill, :root:root .ks-qtag, :root:root .ks-question-review__badge, :root:root .ks-reply-pill, :root:root .ks-row__count, :root:root .ks-suggest-invalid__badge, :root:root .ks-undo__repo-pill, :root:root .ks-workspace-pop__tag, :root:root .ksi-addr-chip, :root:root .ksi-chip, :root:root .ksw-board-toggle__count, :root:root .ksw-header-chip, :root:root .mk4-badge, :root:root .mk4-cmp-add, :root:root .mk4-cmp-chip, :root:root .mk4-fc__tag, :root:root .mk4-step, :root:root .mk5-inuse__tag, :root:root .mx-ap-subpill, :root:root .mx-best, :root:root .mx-chip, :root:root .mx-conn-step__badge, :root:root .mx-deferred-pill, :root:root .mx-fchip, :root:root .mx-fmt-chip, :root:root .mx-pill, :root:root .mx-readme__tag, :root:root .mx-state-pill, :root:root .mx-tag, :root:root .mx-theme-choice-pill, :root:root .mx-theme-ic-pill, :root:root .mx-theme-ic-tag, :root:root .mx-tweak-asset-chip, :root:root .mx-tweak-badge, :root:root .mx-vis-tag, :root:root .mx-where-pill, :root:root .pf-chip, :root:root .pf-live__badge, :root:root .pf-pill, :root:root .topo-badge, :root:root .topo-chip, :root:root .topo-pill, :root:root .ui-cmc__scope, :root:root .ui-mdpc__badge, :root:root .ui-mdpc__tag {
   border-color: transparent !important;
   border-radius: var(--radius-pill) !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent);
 }
 /* 快捷键：小键帽 */
@@ -523,7 +523,7 @@
   .ui-as-menu__kbd, .ui-ccc__option-key, .ui-cmc__keys kbd
 ) {
   border-radius: var(--radius-sm) !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
   box-shadow: inset 0 0 0 1.5px var(--border-default) !important;
 }
 /* 列表行：圆润，选中时像被荧光笔圈住 */
@@ -532,7 +532,7 @@
 }
 :root:root .fa-opt:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-al-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ar-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-bi-bot-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-numfield-menu__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-bot-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-history-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-live-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-opt:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-pr-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-q-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ov-routine-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-roots__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-sound-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-toc__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-u-qrow:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-v2-mgmt-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-vt-askrow:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .k-ws-check-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kb-git-repo-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kb-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kb-status-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kbh-idle__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kbm-layer-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kbp-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-assign-mode-panel__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-assign-mode-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-bot-row__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-ctx__mcp-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-ctx__part-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-ctx__plan-opt:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-guide__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-host-menu__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-imp__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-pickup__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-plan-pop__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kettu-switch-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kl-run-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kp-devrow:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kp-node:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kp-review-dock__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kp-tree__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kpv-arow:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kr-fact:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .kr-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-branch__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-comments__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-dec-settled__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-dec__opt:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-dec__pair-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-family__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-file-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-genui-action__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-isq__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-overflow-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-peer-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-question-review__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-stash-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-subitem:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-workspace-open-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-workspace-pop__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ks-workspace-script-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mk4-hostmenu__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mk4-r:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mk4-railbtn:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-chooser-item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-mi:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-opt:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-theme-include-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-tweak-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .mx-tweak-shadow-row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ui-as-menu__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ui-cmc__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ui-drpc__option:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ui-pmc__item:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']), :root:root .ui-xcc__row:is([aria-selected='true'], [aria-current='page'], [aria-checked='true'], [data-selected='true'], [data-active='true']) {
   background-color: var(--bg-selected);
-  font-weight: 700;
+  font-weight: var(--isl-w7);
 }
 /* 浮层：厚边奶油板 */
 :root:root .k-ar-pop, :root:root .k-art__sheet, :root:root .k-host-menu, :root:root .k-numfield-menu, :root:root .k-vt-pop, :root:root .kbg-pop, :root:root .kettu-host-menu-pop, :root:root .kettu-plan-pop, :root:root .kfc-sel-pop, :root:root .kp-review-pop, :root:root .ks-reply-pop, :root:root .mx-menu, :root:root .ui-as-user-pop, :root:root .ui-cmc__card, :root:root .ui-drpc__pop, :root:root .ui-mdpc__fly, :root:root .ui-pmc__pop {
@@ -568,7 +568,7 @@
   border-radius: var(--radius-card) !important;
   box-shadow: 0 14px 30px -8px rgba(61, 52, 40, 0.28) !important;
 }
-:root:root [data-slot='dropdown-menu-item'], :root:root [data-slot='dropdown-menu-checkbox-item'], :root:root [data-slot='dropdown-menu-radio-item'], :root:root [data-slot='context-menu-item'], :root:root [data-slot='select-item'], :root:root [data-slot='combobox-item'] { border-radius: var(--radius) !important; font-weight: 600; }
+:root:root [data-slot='dropdown-menu-item'], :root:root [data-slot='dropdown-menu-checkbox-item'], :root:root [data-slot='dropdown-menu-radio-item'], :root:root [data-slot='context-menu-item'], :root:root [data-slot='select-item'], :root:root [data-slot='combobox-item'] { border-radius: var(--radius) !important; font-weight: var(--isl-w6); }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] > svg { transform: rotate(-8deg) scale(1.12); }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) > svg { transition: transform 0.24s var(--isl-spring); }
 :root:root [data-slot='dropdown-menu-separator'], :root:root [data-slot='context-menu-separator'], :root:root [data-slot='combobox-separator'], :root:root .ui-as-menu__sep {
@@ -577,16 +577,16 @@
   border: 0;
   background: var(--isl-squiggle) repeat-x center / 24px 8px !important;
 }
-:root:root [data-slot='select-trigger'], :root:root [data-slot='combobox-trigger'] { border-radius: var(--radius); font-weight: 600; }
+:root:root [data-slot='select-trigger'], :root:root [data-slot='combobox-trigger'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root [data-slot='input-group'] { border-radius: var(--radius); }
-:root:root [data-slot='combobox-chip'] { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root [data-slot='combobox-chip'] { border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
 :root:root [data-slot='dialog-content'], :root:root [data-slot='alert-dialog-content'] { border: 2px solid transparent; border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
-:root:root [data-slot='dialog-title'], :root:root [data-slot='alert-dialog-title'] { font-weight: 800; }
+:root:root [data-slot='dialog-title'], :root:root [data-slot='alert-dialog-title'] { font-weight: var(--isl-w8); }
 :root:root [data-slot='alert-dialog-media'] { border-radius: 50% 50% 50% 14px; }
 :root:root [data-slot='alert'] { border-width: 2px; border-radius: var(--radius-card); }
-:root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: 700; }
+:root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root [data-slot='toggle-group'] { border-radius: var(--radius-card); background-color: var(--tab-track-bg); box-shadow: none; }
-:root:root [data-slot='toggle-group-item'] { border-radius: var(--radius); font-weight: 600; }
+:root:root [data-slot='toggle-group-item'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root [data-slot='checkbox'] { transition: transform 0.2s var(--isl-spring); }
 :root:root [data-slot='checkbox'][data-checked] { border-color: #5a9e1e; background: #6fba2c; color: #fffdf4; transform: scale(1.06); }
 :root:root [data-slot='radio-group-item'][data-checked] { border-color: var(--control-on); }
@@ -594,10 +594,10 @@
 :root:root [data-slot='radio-group-tile'][data-checked] { border-color: var(--primary-from); box-shadow: var(--isl-puff); }
 :root:root .k-radio__mark, :root:root .fa-opt__radio, :root:root .k-arts__chk, :root:root .k-art__chk { border-width: 2px; border-radius: var(--radius-sm); }
 :root:root [data-slot='progress-track'] { border-radius: var(--radius-pill); box-shadow: none; }
-:root:root .ui-buttonc[data-variant='primary'] { background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 800; box-shadow: var(--isl-lift) !important; }
+:root:root .ui-buttonc[data-variant='primary'] { background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: var(--isl-w8); box-shadow: var(--isl-lift) !important; }
 :root:root .ui-buttonc[data-variant='primary']:hover:not(:disabled) { background: var(--primary-hover-from) !important; box-shadow: var(--isl-lift-up) !important; }
 :root:root .ui-buttonc[data-variant='primary']:active:not(:disabled) { transform: translateY(2px); box-shadow: none !important; }
-:root:root .ui-sg-danger { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent); }
+:root:root .ui-sg-danger { border-radius: var(--radius-pill); font-weight: var(--isl-w7); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--danger) 55%, transparent); }
 
 /* ===== 22. 侧边栏细节 ===== */
 :root:root .ui-as-search { border-radius: var(--radius); }
@@ -605,9 +605,9 @@
 :root:root .kettu-project-folder { transition: transform 0.24s var(--isl-spring); }
 :root:root .ui-as-chat-folder:hover > .kettu-project-folder { transform: translateY(-1px) rotate(-6deg); }
 :root:root .kettu-draft-tag { background: #f7cd67; color: #4a3203; box-shadow: none; }
-:root:root .kettu-overview-badge__pill, :root:root .kettu-ab-badge { font-weight: 800; box-shadow: 0 0 0 2px var(--bg-sidebar); }
-:root:root .kettu-ab-view__head { font-weight: 800; }
-:root:root .kettu-host-bar { border-radius: var(--radius); font-weight: 700; }
+:root:root .kettu-overview-badge__pill, :root:root .kettu-ab-badge { font-weight: var(--isl-w8); box-shadow: 0 0 0 2px var(--bg-sidebar); }
+:root:root .kettu-ab-view__head { font-weight: var(--isl-w8); }
+:root:root .kettu-host-bar { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .kettu-plan-ring__button { transition: transform 0.3s var(--isl-spring); }
 :root:root .kettu-plan-ring__button:hover { transform: rotate(18deg) scale(1.08); }
 
@@ -638,20 +638,20 @@
 /* 工具步骤：串在一起的小木牌 */
 :root:root .ui-tcc-group__head { padding-inline: 8px; }
 :root:root .ui-tcc-group__head:hover { background: var(--bg-hover); }
-:root:root .ui-tcc-group__title { font-weight: 600; }
+:root:root .ui-tcc-group__title { font-weight: var(--isl-w6); }
 :root:root .ui-tcc-group__list { border-radius: var(--radius-card); }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon { animation: isl-bob 1.8s ease-in-out infinite; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(2) { animation-delay: 0.2s; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(3) { animation-delay: 0.4s; }
-:root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: var(--radius-pill); background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: 700; min-height: 30px; box-sizing: border-box; }
+:root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: var(--radius-pill); background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: var(--isl-w7); min-height: 30px; box-sizing: border-box; }
 :root:root .ks-jump { border-radius: 50% !important; background: var(--bg-surface); box-shadow: var(--isl-puff) !important; }
-:root:root .ks-title { font-weight: 800; }
+:root:root .ks-title { font-weight: var(--isl-w8); }
 :root:root .ks-reply-pill { transition: transform 0.18s var(--isl-ease); }
 :root:root .ks-reply-pill:hover { transform: translateY(-2px); }
 :root:root .ks-changes, :root:root .ks-plan { border-radius: var(--radius-card); }
-:root:root .ks-plan__label { font-weight: 800; }
+:root:root .ks-plan__label { font-weight: var(--isl-w8); }
 :root:root .kettu-queue__card { box-shadow: var(--isl-puff) !important; }
-:root:root [data-streamdown='strong'] { font-weight: 800; }
+:root:root [data-streamdown='strong'] { font-weight: var(--isl-w8); }
 :root:root [data-streamdown='image'] { border: 4px solid var(--bg-surface); border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
 /* 智能体工作时，一条小船沿着输入框上沿来回航行。有草稿时停止按钮会换成发送按钮，所以主要看会话里的状态条 */
 :root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc { position: relative; }
@@ -699,30 +699,30 @@
 /* ===== 24. 搜索面板 ===== */
 :root:root .ui-cmc__card { border-width: 2px !important; border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
 :root:root .ui-cmc__pill { border-radius: var(--radius); }
-:root:root .ui-cmc__name { font-weight: 600; }
-:root:root .ui-cmc__label { font-weight: 800; }
+:root:root .ui-cmc__name { font-weight: var(--isl-w6); }
+:root:root .ui-cmc__label { font-weight: var(--isl-w8); }
 :root:root .ui-cmc__scope { box-shadow: none; }
 :root:root .ui-cmc__scope:is([aria-selected='true'], [aria-checked='true'], [aria-pressed='true'], [data-active]) { background: var(--isl-mark); box-shadow: none; }
 
 /* ===== 25. 右侧面板：文件、Git、终端、网页 ===== */
-:root:root .kp-stab { border-radius: var(--radius); font-weight: 600; }
-:root:root .kp-ftab { border-radius: var(--radius); font-weight: 600; }
+:root:root .kp-stab { border-radius: var(--radius); font-weight: var(--isl-w6); }
+:root:root .kp-ftab { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .kp-ftab:is([aria-selected='true'], [data-active='true']) { background: var(--isl-mark); box-shadow: none; }
 :root:root .kp-addr { border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.5px var(--border-default) !important; }
 :root:root .kp-addr:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
-:root:root .kp-node { border-radius: var(--radius); font-weight: 600; }
+:root:root .kp-node { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .kp-node > svg, :root:root .kp-node > img { transition: transform 0.22s var(--isl-spring); }
 :root:root .kp-node:hover > svg, :root:root .kp-node:hover > img { transform: scale(1.14) rotate(-5deg); }
 :root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 2px solid transparent; border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: none; box-sizing: border-box; }
 :root:root [data-kettu-region='bottom-dock'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='diff-view'] { border-radius: var(--radius-card); }
-:root:root [data-kettu-slot='git-change-row'] { font-weight: 600; }
+:root:root [data-kettu-slot='git-change-row'] { font-weight: var(--isl-w6); }
 
 /* ===== 26. 总览、用量、产物、定时任务、市场 ===== */
-:root:root .k-ov-topbar__title, :root:root .k-ov-sec-title, :root:root .ui-as-section-head__title, :root:root .mx-sechead, :root:root .k-arts__group-head, :root:root .k-arts__empty-name, :root:root .mk4-grp__h { font-weight: 800; }
+:root:root .k-ov-topbar__title, :root:root .k-ov-sec-title, :root:root .ui-as-section-head__title, :root:root .mx-sechead, :root:root .k-arts__group-head, :root:root .k-arts__empty-name, :root:root .mk4-grp__h { font-weight: var(--isl-w8); }
 :root:root .k-ov-pulse-card__val, :root:root .k-u-fig, :root:root .k-u-tile { font-variant-numeric: tabular-nums; }
 :root:root .k-ov-pulse-card__val { font-weight: 900; }
-:root:root .k-ov-live-row { font-weight: 600; }
+:root:root .k-ov-live-row { font-weight: var(--isl-w6); }
 :root:root .k-u-tile { border-radius: var(--radius-card); }
 :root:root .k-u-cal { border-radius: var(--radius); }
 /* 产物卡片自带外框，插槽外层不再画第二层 */
@@ -732,7 +732,7 @@
 :root:root .k-art:hover .k-art__open { border-color: var(--primary-from) !important; box-shadow: var(--isl-lift-up) !important; }
 :root:root .k-th { --t: var(--primary-from) !important; --sketch-on-accent: var(--primary-foreground) !important; }
 :root:root .k-art__panel { border-radius: var(--radius-card) !important; }
-:root:root .k-art__name { font-weight: 800; }
+:root:root .k-art__name { font-weight: var(--isl-w8); }
 :root:root .k-weekdots { animation: isl-sway 5s ease-in-out infinite; }
 :root:root .mk4-rail { background: var(--bg-sidebar); }
 :root:root .mk4-railbtn { transition: transform 0.2s var(--isl-spring); }
@@ -746,8 +746,8 @@
 
 /* ===== 27. 提示条 ===== */
 :root:root .ui-ts__card { border: 2px solid color-mix(in srgb, var(--toast-foreground) 22%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 14px 28px -10px rgba(40, 26, 12, 0.4) !important; }
-:root:root .ui-ts__title { font-weight: 800; }
-:root:root .ui-ts__action { border-radius: var(--radius-pill); font-weight: 800; }
+:root:root .ui-ts__title { font-weight: var(--isl-w8); }
+:root:root .ui-ts__action { border-radius: var(--radius-pill); font-weight: var(--isl-w8); }
 :root:root .ui-ts__timer { border-radius: var(--radius-pill); }
 
 /* ===== 28. 空状态：换成手绘小景 ===== */
@@ -784,7 +784,7 @@
 
 /* ===== 31. 小零件 ===== */
 /* 文字链接：波浪一样的粗下划线 */
-:root:root .k-arts__link, :root:root .k-host-update-link, :root:root .k-relay-docs, :root:root .kmp-link, :root:root .kc-link, :root:root .kettu-pickup__all, :root:root .kettu-agent-picker__head-link, :root:root .ks-changes__more, :root:root .mx-more, :root:root .kmp-cat-more { font-weight: 700; text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: 3px; }
+:root:root .k-arts__link, :root:root .k-host-update-link, :root:root .k-relay-docs, :root:root .kmp-link, :root:root .kc-link, :root:root .kettu-pickup__all, :root:root .kettu-agent-picker__head-link, :root:root .ks-changes__more, :root:root .mx-more, :root:root .kmp-cat-more { font-weight: var(--isl-w7); text-decoration-line: underline; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, currentColor 34%, transparent); text-underline-offset: 3px; }
 :root:root .k-arts__link:hover, :root:root .k-host-update-link:hover, :root:root .k-relay-docs:hover, :root:root .kmp-link:hover, :root:root .kc-link:hover, :root:root .kettu-pickup__all:hover, :root:root .kettu-agent-picker__head-link:hover, :root:root .ks-changes__more:hover, :root:root .mx-more:hover, :root:root .kmp-cat-more:hover { color: var(--link); text-decoration-color: var(--primary-from); }
 /* 清除、关闭：悬停变成小红果 */
 :root:root .k-al-search__clear, :root:root .k-ar-search__clear, :root:root .k-mem-search__clear, :root:root .kbp-search__clear, :root:root .mk4-search__clear, :root:root .ui-as-search__clear, :root:root .kettu-settings__clear, :root:root .ui-ts__close, :root:root .kp-stab__x, :root:root .kp-ftab__x { border-radius: 50% !important; transition: transform 0.2s var(--isl-spring), background-color 0.15s; }
@@ -792,12 +792,12 @@
 /* 状态点：小浮标 */
 :root:root .k-ov-dot, :root:root .k-art__dot, :root:root .kettu-ab-dot, :root:root .kettu-ab-view-dot, :root:root .kettu-market-signal__dot, :root:root .kettu-overview-badge__dot, :root:root .kettu-plan-group__dot, :root:root .ui-as-user-action__dot, :root:root .mx-ap-sdot { box-shadow: 0 0 0 2.5px color-mix(in srgb, currentColor 0%, var(--bg-surface)), 0 0 0 4px var(--isl-sand); }
 /* 数字 */
-:root:root .k-num, :root:root .k-ov-num, :root:root .mk4-count, :root:root .kettu-queue__n, :root:root .ui-mdpc__more-count, :root:root .kettu-ab-view__count, :root:root .kettu-ab-view__sum { font-variant-numeric: tabular-nums; font-weight: 700; }
+:root:root .k-num, :root:root .k-ov-num, :root:root .mk4-count, :root:root .kettu-queue__n, :root:root .ui-mdpc__more-count, :root:root .kettu-ab-view__count, :root:root .kettu-ab-view__sum { font-variant-numeric: tabular-nums; font-weight: var(--isl-w7); }
 /* 小标题 */
-:root:root :is(.ui-as-menu__heading, .kettu-plan-pop__head, .kettu-pickup__label, .kettu-sd__label, .ui-ss-head, .kettu-settings__head, .k-ov-drawer__head, .kr-section > header, .k-ov-history-day, .mx-sechead__end) { font-weight: 800; }
-:root:root .k-ov-q-row__title, :root:root .kettu-pickup__title, :root:root .mx-drow__name, :root:root .mk4-r__n, :root:root .kp-node__name, :root:root .kettu-host-bar__name, :root:root .kettu-theme-row__label, :root:root .ui-drpc__trigger, :root:root .kettu-host-menu__name { font-weight: 700; }
+:root:root :is(.ui-as-menu__heading, .kettu-plan-pop__head, .kettu-pickup__label, .kettu-sd__label, .ui-ss-head, .kettu-settings__head, .k-ov-drawer__head, .kr-section > header, .k-ov-history-day, .mx-sechead__end) { font-weight: var(--isl-w8); }
+:root:root .k-ov-q-row__title, :root:root .kettu-pickup__title, :root:root .mx-drow__name, :root:root .mk4-r__n, :root:root .kp-node__name, :root:root .kettu-host-bar__name, :root:root .kettu-theme-row__label, :root:root .ui-drpc__trigger, :root:root .kettu-host-menu__name { font-weight: var(--isl-w7); }
 
-:root:root .k-rex__badges .ui-ss-badge { border-radius: var(--radius-pill); font-weight: 700; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
+:root:root .k-rex__badges .ui-ss-badge { border-radius: var(--radius-pill); font-weight: var(--isl-w7); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent); }
 
 /* ===== 32. 主机、账号与额度 ===== */
 /* 电脑切换栏：和账号栏一样是块实底木牌 */
@@ -809,22 +809,22 @@
 :root:root .kettu-plan-group { border-radius: var(--radius-card); }
 :root:root .kettu-wave { border-radius: var(--radius); }
 :root:root .kettu-wave__glint { opacity: 0.75; }
-:root:root .kettu-limit { border-radius: var(--radius); font-weight: 600; }
+:root:root .kettu-limit { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .kettu-ab-avatar, :root:root .kettu-ab-avatar-img, :root:root .ui-pmc__avatar { border-radius: 42%; }
 :root:root .kettu-pickup__row { transition: background-color 0.15s, transform 0.18s var(--isl-ease); }
 :root:root .kettu-pickup__row:hover { transform: translateX(3px); }
 
 /* ===== 33. 模型选择器与推理强度 ===== */
 :root:root .ui-mdpc__card { border-radius: 0; }
-:root:root .ui-mdpc__head { font-weight: 700; }
+:root:root .ui-mdpc__head { font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__check { color: #5a9e1e; }
 :root:root[data-theme='dark'] .ui-mdpc__check { color: #a6db7c; }
 :root:root .ui-mdpc__fill { background: var(--bg-selected); }
 :root:root .ui-mdpc__settings, :root:root .ui-mdpc__foot { border-top-color: transparent !important; box-shadow: none; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
 :root:root .ui-mdpc__toggle-icon { transition: transform 0.26s var(--isl-spring); }
 :root:root .ui-mdpc__toggle:hover .ui-mdpc__toggle-icon { transform: rotate(-12deg) scale(1.15); }
-:root:root .ui-mdpc__toggle-label { font-weight: 700; }
-:root:root .ui-mdpc__seg-btn { border-radius: var(--radius); font-weight: 700; }
+:root:root .ui-mdpc__toggle-label { font-weight: var(--isl-w7); }
+:root:root .ui-mdpc__seg-btn { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__fly-row { border-radius: var(--radius); }
 :root:root .ui-mdpc__search { border-bottom-color: transparent; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
 :root:root .kettu-agent-picker__agent { border-radius: var(--radius); transition: transform 0.2s var(--isl-spring); }
@@ -832,15 +832,15 @@
 :root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-bar { width: 5px; border-radius: var(--radius-pill); }
-:root:root .kettu-agent-picker__rtip { border-radius: var(--radius); font-weight: 700; }
+:root:root .kettu-agent-picker__rtip { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .k-ef-classic__track, :root:root .k-ef-morph__capsule { box-shadow: none; }
 :root:root .k-ef-set__card { transition: transform 0.2s var(--isl-ease); }
 :root:root .k-ef-set__card:hover { transform: translateY(-2px); }
-:root:root .kettu-ctx__tier { font-weight: 700; }
+:root:root .kettu-ctx__tier { font-weight: var(--isl-w7); }
 :root:root .kettu-ctx__plan-view { border-radius: var(--radius-card); }
 
 /* ===== 34. 设置里的专用控件 ===== */
-:root:root .k-select, :root:root .k-perm-select, :root:root .k-plug-select, :root:root .k-sound-select, :root:root .k-workflow-pick--button { border-radius: var(--radius); font-weight: 600; }
+:root:root .k-select, :root:root .k-perm-select, :root:root .k-plug-select, :root:root .k-sound-select, :root:root .k-workflow-pick--button { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .k-hit { border-radius: var(--radius-card); }
 :root:root .k-row:hover > .ui-sg-row > .ui-sg-label { color: var(--text-primary); }
 :root:root .k-end .k-chevron { transition: transform 0.2s var(--isl-spring); }
@@ -859,15 +859,15 @@
 
 /* ===== 35. 文件、评审与请求面板 ===== */
 :root:root .kp-node__chev { transition: transform 0.2s var(--isl-spring); }
-:root:root .kp-node__reviews { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root .kp-node__reviews { border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
 :root:root .kp-tsearch__icon { color: var(--control-on); }
 :root:root .kp-rail--drawer { border-radius: var(--radius-card) 0 0 20px; }
-:root:root .kp-find__mode { border-radius: var(--radius); font-weight: 700; }
+:root:root .kp-find__mode { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .kr-section { border-radius: var(--radius-card); }
 :root:root .kr-bar { border-radius: var(--radius-pill); }
 :root:root .kr-raw { border: 2px solid transparent; border-radius: var(--radius); }
 :root:root .k-ov-drawer__viewer { border-radius: var(--radius-card); }
-:root:root .k-ov-drawer__tab { border-radius: var(--radius); font-weight: 700; }
+:root:root .k-ov-drawer__tab { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .k-ov-drawer__tab:is([aria-selected='true'], [data-active='true']) { background: var(--isl-mark); box-shadow: none; }
 :root:root .k-ov-callout-danger { border-radius: var(--radius-card); box-shadow: inset 5px 0 0 0 var(--danger); }
 :root:root .k-ov-cmd { border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border-default); }
@@ -877,14 +877,14 @@
 :root:root .k-ov-q-row__check { border-width: 2px; border-radius: var(--radius-sm); }
 
 /* ===== 36. 会话里的其余零件 ===== */
-:root:root .ks-crumb { border-radius: var(--radius); font-weight: 600; }
+:root:root .ks-crumb { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .ks-answer { border-radius: var(--radius-card); }
-:root:root .ks-bot-access__levelbtn { border-radius: var(--radius); font-weight: 700; }
-:root:root .block-frame-header { border-radius: var(--radius) var(--radius-card) 0 0; background: var(--code-block-header-bg); font-weight: 700; }
-:root:root .block-frame-more { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root .ks-bot-access__levelbtn { border-radius: var(--radius); font-weight: var(--isl-w7); }
+:root:root .block-frame-header { border-radius: var(--radius) var(--radius-card) 0 0; background: var(--code-block-header-bg); font-weight: var(--isl-w7); }
+:root:root .block-frame-more { border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
 :root:root [data-slot='message-scroller-button'] { border-radius: 50%; }
 :root:root .kc-box__send, :root:root .kbw-bar-btn { border-radius: 50%; }
-:root:root .kc-fail { border-radius: var(--radius); font-weight: 600; }
+:root:root .kc-fail { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .ui-prc__scopes { border-radius: var(--radius); }
 :root:root .ui-drpc__trigger { border-radius: var(--radius); }
 :root:root .ui-drpc__panel { border-radius: var(--radius-card); }
@@ -896,13 +896,13 @@
 :root:root .k-mkt-tile__logo { transition: transform 0.26s var(--isl-spring); }
 :root:root .k-mkt-tile:hover .k-mkt-tile__logo { transform: rotate(-6deg) scale(1.08); }
 :root:root .mk4-rail__add { border-radius: var(--radius); }
-:root:root .mk4-offline-bar { border-radius: var(--radius-card); font-weight: 700; }
+:root:root .mk4-offline-bar { border-radius: var(--radius-card); font-weight: var(--isl-w7); }
 :root:root .mk4-grp { border-top-color: transparent; }
 :root:root .mx-bi-drop, :root:root .mx-drop { border-width: 2px; border-style: dashed; border-color: var(--isl-line); border-radius: var(--radius-card); }
 :root:root .k-arts__bin { border-radius: var(--radius-card); }
 :root:root .k-arts__bulk-bar { border: 2px solid transparent; border-radius: var(--radius-pill); box-shadow: var(--isl-puff); }
-:root:root .k-u-qpick { border-radius: var(--radius); font-weight: 600; }
-:root:root .k-u__sync { font-weight: 600; }
+:root:root .k-u-qpick { border-radius: var(--radius); font-weight: var(--isl-w6); }
+:root:root .k-u__sync { font-weight: var(--isl-w6); }
 
 /* ===== 30. 尊重「减弱动态效果」 ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -924,7 +924,7 @@
 }
 :root:root:root [data-slot='dropdown-menu-content'], :root:root:root [data-slot='dropdown-menu-sub-content'], :root:root:root [data-slot='context-menu-content'], :root:root:root [data-slot='select-content'], :root:root:root [data-slot='combobox-content'], :root:root .ui-as-menu.ui-as-popover { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
 :root:root [data-slot='dropdown-menu-item'], :root:root [data-slot='dropdown-menu-sub-trigger'], :root:root [data-slot='dropdown-menu-checkbox-item'], :root:root [data-slot='dropdown-menu-radio-item'], :root:root [data-slot='context-menu-item'], :root:root [data-slot='select-item'], :root:root [data-slot='combobox-item'] { position: relative; isolation: isolate; }
-:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; font-weight: 700; }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; font-weight: var(--isl-w7); }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
   content: '';
   position: absolute;
@@ -990,7 +990,7 @@
 :root:root .kettu-ab-ring > * { position: relative; color: #4f3b2c; }
 :root:root .kettu-ab-ring > svg > g { color: #4f3b2c; }
 :root:root .kettu-ab-ring > svg circle:first-child { stroke: rgba(79, 59, 44, 0.2); }
-:root:root .kettu-ab-avatar { background: #f0ac7e; color: #4f3b2c; font-weight: 800; }
+:root:root .kettu-ab-avatar { background: #f0ac7e; color: #4f3b2c; font-weight: var(--isl-w8); }
 :root:root .kettu-ab-avatar, :root:root .kettu-ab-avatar-img { width: 32px; height: 32px; border-radius: 42%; }
 
 /* ===== 38. 项目文件夹：同一个图形开合变形，git 项目带种子和小苗 ===== */
@@ -1147,15 +1147,15 @@
 :root:root [data-slot='hover-card-content'] { border: 2px solid transparent; border-radius: var(--radius-card); box-shadow: var(--elevation-popover); }
 :root:root [data-slot='update-dialog'], :root:root [data-slot='release-notes-dialog'] { border-radius: var(--isl-r-xl) !important; corner-shape: squircle; }
 :root:root [data-slot='update-dialog-version-tabs'], :root:root [data-slot='release-notes-version-tabs'], :root:root [data-slot='tabs-list'] { border-radius: var(--radius); }
-:root:root [data-slot='tabs-trigger'] { border-radius: var(--radius); font-weight: 600; }
-:root:root [data-slot='tabs-trigger']:is([data-active], [data-state='active']) { font-weight: 800; }
+:root:root [data-slot='tabs-trigger'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
+:root:root [data-slot='tabs-trigger']:is([data-active], [data-state='active']) { font-weight: var(--isl-w8); }
 :root:root [data-slot='progress'], :root:root [data-slot='progress-track'], :root:root [data-kettu-slot='progress'] { border-radius: var(--radius-pill); }
-:root:root [data-kettu-slot='toast'] { border-radius: var(--radius-card); font-weight: 700; }
+:root:root [data-kettu-slot='toast'] { border-radius: var(--radius-card); font-weight: var(--isl-w7); }
 :root:root :is([data-slot='kbd'], [data-kettu-slot='kbd'], kbd) { border-radius: var(--radius-sm); }
 :root:root [data-slot='avatar'], :root:root [data-slot='avatar-image'], :root:root [data-slot='avatar-fallback'] { border-radius: 42%; }
-:root:root [data-kettu-slot='row-badge'] { border-radius: var(--radius-pill); font-weight: 700; }
+:root:root [data-kettu-slot='row-badge'] { border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
 :root:root [data-kettu-slot='link-icon'] { border-radius: var(--radius-xs); }
-:root:root [data-slot='dropdown-menu-label'], :root:root [data-slot='context-menu-label'], :root:root [data-slot='combobox-label'], :root:root [data-slot='select-label'], :root:root [data-slot='field-label'], :root:root [data-slot='label'], :root:root [data-slot='empty-title'], :root:root [data-slot='popover-title'], :root:root [data-slot='alert-title'] { font-weight: 700; }
+:root:root [data-slot='dropdown-menu-label'], :root:root [data-slot='context-menu-label'], :root:root [data-slot='combobox-label'], :root:root [data-slot='select-label'], :root:root [data-slot='field-label'], :root:root [data-slot='label'], :root:root [data-slot='empty-title'], :root:root [data-slot='popover-title'], :root:root [data-slot='alert-title'] { font-weight: var(--isl-w7); }
 :root:root [data-slot='worktree-repo-row'], :root:root [data-slot='existing-worktree-row'] { border-radius: var(--radius); }
 :root:root [data-slot='release-notes-highlight'] { border-radius: var(--radius-card); }
 :root:root .react-flow {
@@ -1434,7 +1434,7 @@
 :root:root .ui-as-side__item :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd']) { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] > :not(svg) { color: var(--text-primary); }
 /* 草稿：小纸条，奶白底，不和选中的黄色撞 */
-:root:root .kettu-draft-tag { border-color: transparent !important; border-radius: var(--radius-pill); background: var(--bg-surface) !important; box-shadow: var(--isl-puff); color: var(--text-secondary) !important; font-weight: 700; }
+:root:root .kettu-draft-tag { border-color: transparent !important; border-radius: var(--radius-pill); background: var(--bg-surface) !important; box-shadow: var(--isl-puff); color: var(--text-secondary) !important; font-weight: var(--isl-w7); }
 /* 输入框的菜单也用黄气泡，不和对话气泡糊在一起 */
 :root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; }
 :root:root .ui-ccc__menu-fill { background: var(--isl-menu-mark) !important; }
@@ -1454,11 +1454,11 @@
 /* ===== 56. 推理强度：五种样式同一块黄色；谐波换成小海面，每档一条船，停在当前档位 ===== */
 :root:root:root .k-ef-classic__thumb, :root:root:root .k-ef-morph__thumb, :root:root:root .k-ef-vernier__thumb, :root:root:root .k-ef-spec__thumb, :root:root:root .k-ef-wave__thumb { border-radius: var(--radius); background: var(--isl-mark); box-shadow: none; }
 :root:root:root .k-ef-classic__track, :root:root:root .k-ef-morph__capsule, :root:root:root .k-ef-vernier__well, :root:root:root .k-ef-spec__track, :root:root:root .k-ef-wave__chamber { border-radius: calc(var(--radius) + 3px); background: var(--tab-track-bg); box-shadow: none; }
-:root:root:root .k-ef-classic__btn, :root:root:root .k-ef-morph__btn, :root:root:root .k-ef-vernier__btn, :root:root:root .k-ef-spec__btn, :root:root:root .k-ef-wave__btn { font-weight: 600; }
-:root:root:root :is(.k-ef-classic__btn, .k-ef-morph__btn, .k-ef-vernier__btn, .k-ef-spec__btn, .k-ef-wave__btn)[aria-checked='true'] { color: var(--text-primary); font-weight: 800; }
-:root:root .k-ef-vernier__title, :root:root .k-ef-spec__title, :root:root .k-ef-wave__title, :root:root .k-ef-classic__label { font-weight: 700; }
+:root:root:root .k-ef-classic__btn, :root:root:root .k-ef-morph__btn, :root:root:root .k-ef-vernier__btn, :root:root:root .k-ef-spec__btn, :root:root:root .k-ef-wave__btn { font-weight: var(--isl-w6); }
+:root:root:root :is(.k-ef-classic__btn, .k-ef-morph__btn, .k-ef-vernier__btn, .k-ef-spec__btn, .k-ef-wave__btn)[aria-checked='true'] { color: var(--text-primary); font-weight: var(--isl-w8); }
+:root:root .k-ef-vernier__title, :root:root .k-ef-spec__title, :root:root .k-ef-wave__title, :root:root .k-ef-classic__label { font-weight: var(--isl-w7); }
 :root:root .k-ef-wave__dot { width: 7px; height: 7px; background: var(--isl-sea-c) !important; }
-:root:root .k-ef-wave__freq { font-family: inherit; font-weight: 700; }
+:root:root .k-ef-wave__freq { font-family: inherit; font-weight: var(--isl-w7); }
 :root:root .k-ef-wave__chamber { padding: 3px; }
 :root:root .k-ef-wave__canvas-wrap { height: 46px; margin-bottom: 3px; overflow: hidden; border-radius: var(--radius); background: color-mix(in srgb, var(--isl-sea-c) 18%, var(--bg-surface)); transition: background-color 0.4s var(--isl-ease); }
 :root:root .k-ef-wave__canvas-wrap::before, :root:root .k-ef-wave__canvas-wrap::after {
@@ -1597,7 +1597,7 @@
   background: transparent !important;
   box-shadow: none !important;
   color: var(--text-primary) !important;
-  font-weight: 700;
+  font-weight: var(--isl-w7);
   transform: none !important;
 }
 :root:root:root .ks-reply-pill::before, :root:root:root .kfc-sel-btn::before { display: none !important; }
@@ -1660,11 +1660,11 @@
 :root:root .kb-ctx-pill .kb-meter__fill { background-color: var(--isl-gauge) !important; }
 :root:root .kb-ctx-pill[data-level='warn'] .kb-meter__fill { background-color: #ec9440 !important; }
 :root:root .kb-ctx-pill[data-level='full'] .kb-meter__fill { background-color: #e2604e !important; }
-:root:root .kb-ctx-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 0 !important; border-radius: var(--radius-pill); background: var(--bg-subtle) !important; box-shadow: none !important; color: var(--text-primary); font-weight: 700; }
+:root:root .kb-ctx-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 0 !important; border-radius: var(--radius-pill); background: var(--bg-subtle) !important; box-shadow: none !important; color: var(--text-primary); font-weight: var(--isl-w7); }
 :root:root .kettu-meter-ring { width: 17px; height: 17px; overflow: visible; }
 :root:root .kettu-meter-ring circle { stroke-width: 2.7px; }
 :root:root .kettu-tray-quota__window { color: var(--text-secondary); }
-:root:root .kettu-tray-quota__percent, :root:root .kettu-tray-meter__percent { color: var(--text-primary); font-weight: 700; }
+:root:root .kettu-tray-quota__percent, :root:root .kettu-tray-meter__percent { color: var(--text-primary); font-weight: var(--isl-w7); }
 :root:root .kettu-tray-quota { gap: 6px; }
 /* ===== 62 结束 ===== */
 
@@ -1684,7 +1684,7 @@
 /* ===== 63 结束 ===== */
 
 /* ===== 58. 风景 =====
- * 陆地从侧栏右边开始铺，侧栏自己画海面和小船：窗口多宽都不会把船或树切开。
+ * 风景铺满整个窗口，陆地靠右；侧栏自己画海面和小船，海平线跟窗口对齐：窗口多宽都不会把船或树切开。
  * 单独一层，只画一次；打字、滚动时不会跟着重画。
  */
 :root:root { --isl-sky-a: #a9ddf2; --isl-sky-b: #cdeef5; --isl-sky-c: #f2fbf3; }
@@ -1707,7 +1707,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 var(--side-w, 0px);
+  inset: 0;
   background: var(--isl-land) no-repeat right bottom / var(--isl-land-w) auto, var(--isl-tile) repeat-x left bottom / auto var(--isl-land-h), var(--isl-sky);
   pointer-events: none;
   will-change: transform;
@@ -1715,12 +1715,11 @@
 /* 窗口窄于 760 时 Kettu 自己收起侧栏，不带 data-collapsed；风景从窄条右边铺起，抽屉打开时才画船 */
 @container ui-as (max-width: 759px) {
   :root:root .ui-as-app:not([data-drawer]) [data-kettu-region='sidebar'] { --isl-side-w: 0px; }
-  :root:root .ui-as-app::after { left: 0; --isl-land-w: min(100vw, 118vh); --isl-land-h: calc(var(--isl-land-w) * 0.35); }
-  :root:root .ui-as-app[data-sidebar-style='activity']::after { left: 52px; --isl-land-w: min(calc(100vw - 52px), 118vh); }
+  :root:root .ui-as-app::after { --isl-land-w: min(100vw, 118vh); --isl-land-h: calc(var(--isl-land-w) * 0.35); }
 }
 /* 侧栏：上面实底保证看得清，往下渐渐露出海面；没有选风景、或混搭了别的背景时整条实底 */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
-  background: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 235px), color-mix(in srgb, var(--bg-sidebar) 82%, transparent) calc(100% - 195px), color-mix(in srgb, var(--bg-sidebar) 52%, transparent) calc(100% - 150px), color-mix(in srgb, var(--bg-sidebar) 34%, transparent) calc(100% - 100px), color-mix(in srgb, var(--bg-sidebar) 26%, transparent) 100%), var(--isl-side) no-repeat left 50% bottom calc(var(--isl-land-h) * 0.2) / var(--isl-side-w) auto, var(--isl-tile) repeat-x left bottom / auto var(--isl-land-h), var(--isl-sky) !important;
+  background: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 235px), color-mix(in srgb, var(--bg-sidebar) 82%, transparent) calc(100% - 195px), color-mix(in srgb, var(--bg-sidebar) 52%, transparent) calc(100% - 150px), color-mix(in srgb, var(--bg-sidebar) 34%, transparent) calc(100% - 100px), color-mix(in srgb, var(--bg-sidebar) 26%, transparent) 100%), var(--isl-side) no-repeat left 50% bottom calc(var(--isl-land-h) * 0.2 - 8px) / var(--isl-side-w) auto, var(--isl-tile) repeat-x left bottom -8px / auto var(--isl-land-h), var(--isl-sky) !important;
 }
 /* 首页：整片画面，不套边框 */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: 0; }
@@ -1731,7 +1730,7 @@
 /* ===== 64. 看得清、分得开 ===== */
 /* 输入框上下的沙色托盘里，按钮用奶白底 */
 :root:root .ks-tray, :root:root .kettu-tray, :root:root [data-kettu-slot='composer-tray'] { --isl-btn: var(--bg-surface); }
-:root:root:root .ks-tray-btn { border-color: transparent; border-radius: var(--radius-pill); font-weight: 700; }
+:root:root:root .ks-tray-btn { border-color: transparent; border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
 :root:root:root .ks-tray-btn--amber { background: var(--isl-mark) !important; color: var(--text-primary) !important; box-shadow: var(--isl-lift) !important; }
 /* 主按钮里的彩色磁贴描一圈奶白，不和按钮融在一起 */
 :root:root :is([data-kettu-slot='button'][data-variant='default'], .kb-git-btn[data-highlight='true'], .ui-buttonc[data-variant='primary']) > svg[data-kettu-theme-icon] { border-radius: 42%; box-shadow: 0 0 0 1.5px #fffdf2; }
@@ -1741,43 +1740,46 @@
 :root:root[data-window-blurred] .ui-tcc__icon, :root:root[data-page-hidden] .ui-tcc__icon { animation-play-state: paused !important; }
 /* ===== 64 结束 ===== */
 
-/* ===== 66. 会话板和侧面板连成一张 ===== */
-/* 底板画在 .kettu-sheet::after 上，四角跟 sheet 自己的裁切一致；贴着侧栏的一边不留圆角，免得漏出风景 */
-:root:root .ui-as-app { --isl-sheet-l: 0px; --isl-sheet-lw: 0px; }
-/* 侧栏整个收起时左边就是窗口边，圆角还回去 */
-:root:root .ui-as-app[data-collapsed='true']:not([data-sidebar-style='activity']) { --isl-sheet-l: var(--isl-r-panel); --isl-sheet-lw: var(--border-width); }
+/* ===== 73. 三栏：侧栏、会话、侧面板各是一张卡片 =====
+ * 三张卡片的四个角都用 --isl-r-panel，弧线和描边也一样；缝宽都是 --isl-gap，跟窗口边的留白相同。
+ * 会话和侧面板的底板由 Kettu 画在 .kettu-sheet::after 上。
+ */
+:root:root { --isl-gap: 8px; }
+:root:root:root:root[data-theme] { --sheet-gap: var(--isl-gap); }
+:root:root:root:root:root:root:root .kettu-sheet { overflow: clip; border-radius: var(--isl-r-panel) !important; corner-shape: superellipse(2); }
+:root:root .kettu-sheet::after { border-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
+/* 侧栏让开窗口边，内容位置不动 */
+:root:root:root .ui-as-app > .ui-as-side {
+  margin: var(--isl-gap) 0 var(--isl-gap) var(--isl-gap);
+  border: var(--border-width) solid var(--border-subtle) !important;
+  border-radius: var(--isl-r-panel) !important;
+  corner-shape: superellipse(2);
+}
+:root:root .ui-as-app > .ui-as-side > .ui-as-side__head { translate: 0 calc(-1px - var(--isl-gap)); }
+:root:root .ui-as-app > .ui-as-side > .kettu-ab-body { margin-top: calc(43px - var(--isl-gap)); }
+:root:root .ui-as-app:not([data-collapsed]) > .ui-as-main, :root:root .ui-as-app[data-sidebar-style='activity'] > .ui-as-main { padding-left: calc(var(--isl-gap) * 2); }
+:root:root .ui-as-app > .ui-as-resizer[data-edge='left'] { translate: calc(var(--isl-gap) * 1.5) 0; }
 @container ui-as (max-width: 759px) {
-  :root:root .ui-as-app:not([data-sidebar-style='activity']) > .ui-as-main { --isl-sheet-l: var(--isl-r-panel); --isl-sheet-lw: var(--border-width); }
+  :root:root .ui-as-app:not([data-sidebar-style='activity']) > .ui-as-main { padding-left: var(--isl-gap); }
+  :root:root .ui-as-app[data-sidebar-style='activity'] > .ui-as-main { padding-left: calc(52px * var(--ui-scale) + var(--isl-gap) * 2); }
 }
-:root:root:root:root:root:root:root .kettu-sheet { border-top-left-radius: var(--isl-sheet-l, var(--isl-r-panel)) !important; border-bottom-left-radius: var(--isl-sheet-l, var(--isl-r-panel)) !important; }
-:root:root .kettu-sheet::after { border-left-width: var(--isl-sheet-lw, var(--border-width)); border-radius: var(--isl-sheet-l, var(--isl-r-panel)) var(--isl-r-panel) var(--isl-r-panel) var(--isl-sheet-l, var(--isl-r-panel)); corner-shape: superellipse(2); }
-:root:root .kettu-sheet-head + * { border-start-start-radius: var(--isl-sheet-l, var(--isl-r-panel)); }
-/* 侧面板的左边永远挨着会话板 */
-:root:root .kettu-pane-area > .kp-resizer[aria-orientation='vertical'] + * { --isl-sheet-l: 0px; --isl-sheet-lw: 0px; }
-/* 侧面板打开：中间的空隙填上同一张纸，只留一条细线 */
-:root:root:root:root:root:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
-:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet::after { border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet-head + * { border-start-end-radius: 0; }
-:root:root .kp-resizer[aria-orientation='vertical']::after {
-  content: '';
-  z-index: -1;
-  inset: var(--sheet-head, 44px) -1px 0;
-  width: auto;
-  translate: none;
-  transform: none;
-  border-block: var(--border-width) solid var(--border-subtle);
-  background: linear-gradient(var(--border-default), var(--border-default)) center / 1px 100% no-repeat, var(--bg-app);
-}
-/* 侧面板跟会话板用同一种裁切，下沿的描边才接得上 */
-:root:root .kp-pane.kettu-sheet { overflow: clip; border-bottom-right-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
+/* 卡片里第一层内容按同一种弧线裁；最上面那排工具离圆角远一点，按钮才不会缺角 */
+:root:root .kettu-sheet-head + * { corner-shape: superellipse(2); }
+:root:root .kp-tabpane .kp-ftabs, :root:root .kp-tabpane .kp-ctx, :root:root .kp-tabpane .avs-ctx { padding-inline: 14px; }
+/* 侧栏收起后悬停弹出：图标留在原位，弹出的那块用同样的角 */
+:root:root:root .ui-as-app[data-sidebar-style='activity'][data-peek] > .ui-as-side { margin-top: 0; border-color: transparent !important; border-top-width: 0 !important; }
+:root:root .ui-as-app[data-sidebar-style='activity'][data-peek] > .ui-as-side > .kettu-ab-body { margin-top: 0; }
+:root:root .ui-as-app[data-sidebar-style='activity'][data-peek] > .ui-as-side::before { border-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
+/* 侧面板打开和收起时滑过去的那片底，也用同样的角 */
+:root:root .kp-glide-wing { border-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
 /* 首页是整片画面，不要底板 */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new'])::after { display: none; }
 /* 顶栏浮在天空上时，底板自己有上沿，不再叠一条波浪 */
 :root:root .kp-head.kettu-sheet-head { margin-bottom: min(var(--border-width), var(--sheet-head)); }
 :root:root :is(.kp-head, .k-ov-topbar).kettu-sheet-head::after { display: none; }
-/* ===== 66 结束 ===== */
+/* ===== 73 结束 ===== */
 
-/* ===== 67. 其余几种思考强度样式也有船 =====
+/* ===== 74. 其余几种思考强度样式也有船 =====
  * 经典、游标、光谱：船停在轨道上沿、当前档位的正上方；悬停胶囊只有一行，船放在图标的位置。
  */
 :root:root .k-ef-classic, :root:root .k-ef-vernier, :root:root .k-ef-spec { --isl-at: calc((var(--ef-pos, var(--ef-idx, 0)) + 0.5) / var(--ef-n, 4)); }
@@ -1797,7 +1799,7 @@
   :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-classic::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-vernier::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-spec::before { animation: isl-bob 2.6s ease-in-out infinite; }
 }
 :root:root[data-reduce-motion='always'] .k-ef-classic::before, :root:root[data-reduce-motion='always'] .k-ef-vernier::before, :root:root[data-reduce-motion='always'] .k-ef-spec::before { transition: none; }
-/* ===== 67 结束 ===== */
+/* ===== 74 结束 ===== */
 
 /* ===== 68. 顶栏浮在天空上：图标按钮都垫一块沙色圆托 ===== */
 /* 跟顶栏里“正在看的人数”那颗胶囊同一种底色和软影；侧栏收起后浮到天上的那几个也一样 */
@@ -1842,7 +1844,7 @@
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--attention-dot) 60%, transparent), var(--isl-puff);
   color: var(--text-primary);
 }
-:root:root:root:root:root .kbb-banner[data-tone='warn'] > button:last-child { border-color: transparent !important; background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 700; box-shadow: var(--isl-lift) !important; }
+:root:root:root:root:root .kbb-banner[data-tone='warn'] > button:last-child { border-color: transparent !important; background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: var(--isl-w7); box-shadow: var(--isl-lift) !important; }
 :root:root:root:root:root .kbb-banner[data-tone='warn'] > button:last-child:hover { background: var(--primary-hover-from) !important; }
 :root:root:root .ks-project-config-banner__card, :root:root:root .ks-genui-callout--warn, :root:root .k-notice[data-tone='warning'], :root:root:root .k-tray-warn-banner { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--attention-dot) 50%, transparent); }
 :root:root .kettu-sheet-head + .kbb-banner, :root:root .kbb-banner[data-tone='warn'] { margin-top: 8px; }
@@ -1850,3 +1852,22 @@
 :root:root .kettu-sheet-head .kbw-bar-btn { height: calc(28px * var(--ui-scale)); border-radius: var(--radius-pill) !important; background-color: var(--isl-btn); box-shadow: var(--isl-lift); }
 :root:root .kettu-sheet-head .kbw-bar-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
 /* ===== 70 结束 ===== */
+
+/* ===== 71. 字重：Windows 的渲染偏粗，整体降一档 ===== */
+:root:root { --isl-w5: 500; --isl-w6: 600; --isl-w7: 700; --isl-w8: 800; }
+:root:root:root[data-platform='win32'] {
+  --isl-w5: 420; --isl-w6: 500; --isl-w7: 600; --isl-w8: 700;
+  --weight-normal: 420; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+}
+/* 引用的那段话跟正文只差一点点，不再小一圈 */
+:root:root .ks-user-quote__body { font-size: calc(var(--prose-size) - 0.5px); line-height: 1.5; }
+/* ===== 71 结束 ===== */
+
+/* ===== 72. 排队条右边三个按钮：同样的彩色小底 ===== */
+/* 撤回用的是主题图标，自带黄底；发送和删除是 Kettu 的线条，这里补上同形状、同大小的底 */
+:root:root .kettu-queue__actions { gap: 4px; }
+:root:root .kettu-queue__actions button > svg { box-sizing: border-box; width: 18px !important; height: 18px !important; border-radius: 42%; }
+:root:root .kettu-queue__actions button > svg:not([data-kettu-theme-icon]) { padding: 3.5px; color: #4f3b2c; background: linear-gradient(#98dec9, #8bd3bd); }
+:root:root .kettu-queue__actions button:last-child > svg:not([data-kettu-theme-icon]) { padding: 3px; background: linear-gradient(#f6a68a, #ee987b); }
+:root:root .kettu-queue__actions button:last-child > svg:not([data-kettu-theme-icon]) * { stroke-width: 3; }
+/* ===== 72 结束 ===== */
