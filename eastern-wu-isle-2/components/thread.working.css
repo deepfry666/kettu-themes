@@ -20,16 +20,7 @@
   font-size: var(--ui-size);
   white-space: nowrap;
 }
-.view::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: calc(150px * var(--ui-scale));
-  background: var(--isl-land, none) 100% 88% / 128% auto no-repeat, linear-gradient(var(--isl-sky-a, transparent), var(--isl-sky-c, transparent));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
-  mask-image: linear-gradient(90deg, transparent, #000 55%);
-}
+.view::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--isl-view-now, none) right center / auto 100% no-repeat; }
 .view[data-waiting='true'] { box-shadow: 0 0 0 2px var(--isl-ring, var(--attention-dot)); }
 .words { overflow: hidden; color: var(--text-primary); font-weight: 700; text-overflow: ellipsis; }
 .count { flex: none; font-variant-numeric: tabular-nums; }

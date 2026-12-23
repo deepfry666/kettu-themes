@@ -1942,9 +1942,12 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
   box-shadow: none;
 }
 :root:root :is(.kettu-row-end, [data-kc='sidebar.project']) [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
-/* 项目横幅用的几处风景；横幅在 components/sidebar.project */
-:root:root { --isl-place-0: url('assets/scene/island-light.svg'); --isl-place-1: url('assets/scene/forest-light.svg'); --isl-place-2: url('assets/scene/snow-light.svg'); }
-:root:root[data-theme='dark'] { --isl-place-0: url('assets/scene/island-dark.svg'); --isl-place-1: url('assets/scene/forest-dark.svg'); --isl-place-2: url('assets/scene/snow-dark.svg'); }
+/* 项目横幅和「正在工作」用的小风景，由 bake-views.mjs 烤成图片 */
+:root:root { --isl-view-0: url('assets/scene/view-0-light.webp'); --isl-view-1: url('assets/scene/view-1-light.webp'); --isl-view-2: url('assets/scene/view-2-light.webp'); --isl-view-3: url('assets/scene/view-3-light.webp'); --isl-view-4: url('assets/scene/view-4-light.webp'); }
+:root:root[data-theme='dark'] { --isl-view-0: url('assets/scene/view-0-dark.webp'); --isl-view-1: url('assets/scene/view-1-dark.webp'); --isl-view-2: url('assets/scene/view-2-dark.webp'); --isl-view-3: url('assets/scene/view-3-dark.webp'); --isl-view-4: url('assets/scene/view-4-dark.webp'); }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/island-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-0); }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/forest-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-1); }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/snow-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-2); }
 /* 一个项目一张小卡片：上面是风景，下面是会话 */
 :root:root .kettu-side-sortable:has(> .ui-as-chat-folder-row > [data-kc='sidebar.project']) {
   margin: 0 0 6px;
