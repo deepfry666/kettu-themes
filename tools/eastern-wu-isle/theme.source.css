@@ -3071,10 +3071,15 @@
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text {
   position: relative;
   z-index: 0;
-  flex: 0 1 auto;
+  /* 从 0 长到文字那么宽：荧光条贴着文字，悬停时长标题也先缩短，不把后面的标记挤到下一行 */
+  flex: 1 1 0;
+  max-width: max-content;
   margin-inline: -5px;
   padding-inline: 5px;
 }
+/* 标题不再占满整行，由它后面的第一个标记把右边一串推到行尾，和没选中的行对齐 */
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text + * { margin-left: auto; }
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text + * ~ .kettu-row-end { margin-left: 0; }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before {
   content: '';
   position: absolute;
