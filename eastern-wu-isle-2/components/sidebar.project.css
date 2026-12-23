@@ -1,0 +1,73 @@
+/* 项目是一块插着木路牌的草地；草地由 theme.css 画在会话列表上 */
+:scope {
+  --wood: #d9a871;
+  --wood-ink: #4a2d14;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: calc(36px * var(--ui-scale));
+  padding: 0 6px 0 10px;
+  border-radius: 12px;
+  color: var(--sidebar-item-fg);
+  font-size: var(--text-ui);
+  text-align: left;
+}
+:scope[data-mode='dark'] { --wood: #7a5634; --wood-ink: #fff3d8; }
+:scope[data-away] { opacity: 0.65; }
+:scope:focus-visible { outline: var(--border-width-focus) solid var(--ring); outline-offset: -2px; }
+.sign {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 22px 4px 8px;
+  border-radius: 7px;
+  background: var(--wood);
+  clip-path: polygon(0 9%, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 93%);
+  color: var(--wood-ink);
+  font-weight: 700;
+  transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-origin: 0 50%;
+}
+:scope:hover .sign { transform: rotate(-1.2deg) scale(1.02); }
+.icon { flex: none; display: grid; place-items: center; }
+.name { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.name small { margin-left: 6px; font-size: inherit; font-weight: 500; opacity: 0.8; }
+.sign b { flex: none; font-weight: 700; font-size: var(--text-hint); }
+.missing { flex: none; color: var(--danger); font-size: var(--text-hint); }
+.end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: var(--text-hint);
+}
+em {
+  overflow: hidden;
+  max-width: calc(72px * var(--ui-scale));
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tools { position: absolute; right: 5px; display: flex; opacity: 0; pointer-events: none; }
+.tools button {
+  display: grid;
+  place-items: center;
+  width: calc(24px * var(--ui-scale));
+  height: calc(24px * var(--ui-scale));
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+.tools button:hover { background: var(--isl-mark, var(--bg-selected)); color: var(--text-primary); }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .end { visibility: hidden; }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .sign { max-width: calc(100% - 52px * var(--ui-scale)); }
+:scope:is(:hover, :focus-visible, :has([data-popup-open])) .tools { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .sign { transition: none; } }

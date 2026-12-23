@@ -1,0 +1,20 @@
+# 东吴孙友会 2 的源文件
+
+- 样式改 `theme.source.css`，不要直接改 `eastern-wu-isle-2/theme.css`，后者是生成的
+- 界面部件改 `eastern-wu-isle-2/components/` 里的模板，不用生成
+
+生成脚本和一代共用，第一次用先在 `tools/eastern-wu-isle` 里装依赖：
+
+```sh
+(cd tools/eastern-wu-isle && npm install)
+cd tools/eastern-wu-isle-2 && npm run build
+```
+
+写部件样式时留意：
+
+- 要参照窗口状态（失焦、减弱动态效果）时，选择器里必须写上 `:scope`，例如 `:root:not([data-window-blurred]) :scope .puff`，否则不生效
+- 循环动画只给正在干活或等你处理的行用，窗口失焦、页面隐藏时停住
+- 别人可以单独选用一个部件，所以颜色尽量用 Kettu 的变量，用到主题自己的变量时写上备用值
+- 不要用主题文件夹的名字当选择器，换名字就会失效
+
+第一次上架前：换掉 `assets/preview.png`（现在还是一代的截图），并定好市场链接名。链接名由主题名生成，现在会得到 `2-eastern-wu-isle-2`，发布后不能改。

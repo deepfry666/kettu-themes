@@ -1,8 +1,9 @@
-// 由 theme.source.css 生成 eastern-wu-isle/theme.css
+// 由 tools/<主题>/theme.source.css 生成 <主题>/theme.css。不带参数时是 eastern-wu-isle
 // 等价展开：把末段里的 :is(.a,.b,…) 拆成普通选择器，让浏览器能按类名、属性、标签直接跳过，优先级不变
 const path=require('path');
 const fs=require('fs'),pc=require('postcss'),sp=require('postcss-selector-parser');
-const src=path.join(__dirname,'theme.source.css'),out=path.join(__dirname,'../../eastern-wu-isle/theme.css');
+const name=process.argv[2]||'eastern-wu-isle';
+const src=path.join(__dirname,'..',name,'theme.source.css'),out=path.join(__dirname,'../..',name,'theme.css');
 const root=pc.parse(fs.readFileSync(src,'utf8'));
 const spec=n=>{let a=0,b=0,c=0;n.each(x=>{if(x.type=='id')a++;else if(x.type=='class'||x.type=='attribute')b++;else if(x.type=='tag')c++;else if(x.type=='pseudo'){if(/^::/.test(x.value))c++;else if(/^:(is|not|has)$/.test(x.value)){let m=[0,0,0];x.nodes.forEach(s=>{const q=spec(s);if(q[0]*1e4+q[1]*100+q[2]>m[0]*1e4+m[1]*100+m[2])m=q});a+=m[0];b+=m[1];c+=m[2]}else if(x.value!=':where')b++}});return[a,b,c]};
 const k=s=>s[0]*1e4+s[1]*100+s[2];let ex=0,skip=[];

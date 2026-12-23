@@ -1,0 +1,51 @@
+<span class="home" data-agent="{agent}" data-status="{status}">
+  <svg viewBox="0 0 46 42" aria-hidden="true">
+    <g k-if="status == 'running'">
+      <circle class="puff" cx="34" cy="6" r="3.6" />
+      <circle class="puff late" cx="34" cy="6" r="3" />
+    </g>
+    <rect class="brick" x="31" y="8" width="6" height="11" rx="1.5" />
+    <rect class="wall" x="8" y="19" width="30" height="20" rx="4" />
+    <path class="roof" d="M4.500 21.500 20.800 7.200a3.400 3.400 0 0 1 4.400 0L41.500 21.500a2 2 0 0 1-1.300 3.500H5.800a2 2 0 0 1-1.300-3.500Z" />
+    <rect class="window" x="26" y="28" width="8.500" height="7" rx="2" />
+    <path class="frame" d="M30.250 28v7M26 31.500h8.500" />
+    <g k-if="status == 'waiting'">
+      <path class="pole" d="M43 39V14" />
+      <path class="flag" d="M43 13 31 17.500l12 5Z" />
+    </g>
+    <g k-if="status == 'unread'">
+      <rect class="letter" x="31" y="30.500" width="13.500" height="9.500" rx="2" />
+      <path class="fold-line" d="m32 32.500 5.750 4 5.750-4" />
+    </g>
+  </svg>
+  <k-part class="mark" name="agent" size="14" />
+</span>
+<span class="text">
+  <span class="first">
+    <k-part name="title" class="title" />
+    <k-part name="worktree" class="badge" />
+    <k-part name="pulls" class="badge" />
+    <button class="more-rows" k-if="children" k-action="toggle" aria-label="{labels.toggle}">
+      {children}
+      <k-icon k-if="expanded" name="ArrowDown01" size="11" />
+      <k-icon k-if="!expanded" name="ArrowRight01" size="11" />
+    </button>
+    <k-part name="subagents" class="badge" />
+  </span>
+  <small k-if="statusLabel || context">{statusLabel}{statusLabel && context ? ' · ' : ''}{context}</small>
+</span>
+<span class="end">
+  <em k-if="folder">{folder}</em>
+  <em class="draft" k-if="draft" k-action="draft">{labels.draft}</em>
+  <em k-if="host">{host}</em>
+  <k-part k-if="status != 'running' && status != 'waiting' && status != 'unread'" name="status" />
+  <k-part k-if="showsTime" name="time" />
+</span>
+<span class="tools" k-if="!selecting">
+  <button k-action="more" title="{labels.more}" aria-label="{labels.more}">
+    <k-icon name="MoreHorizontal" size="15" />
+  </button>
+  <button k-if="canArchive" k-action="archive" title="{labels.archive}" aria-label="{labels.archive}">
+    <k-icon name="Archive01" size="14" />
+  </button>
+</span>

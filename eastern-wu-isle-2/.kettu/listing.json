@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "cozy",
+    "kawaii",
+    "island",
+    "light",
+    "dark"
+  ],
+  "locales": {
+    "en": {
+      "name": "Eastern Wu Isle 2",
+      "description": "Sessions live in cabins, projects are signposted lawns."
+    },
+    "zh-CN": {
+      "name": "东吴孙友会 2 · Eastern Wu Isle 2",
+      "description": "整个窗口是一座岛：会话住进小屋，项目是插着路牌的草地。"
+    }
+  }
+}
