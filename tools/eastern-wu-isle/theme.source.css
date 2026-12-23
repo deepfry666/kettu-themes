@@ -1532,6 +1532,8 @@
 :root:root .ui-as-icon-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.06); }
 :root:root .ui-as-icon-btn:active:not(:disabled) { transform: scale(0.94); }
 :root:root .ui-as-chat-row__tool { border-radius: var(--radius); }
+/* 行尾的状态、时间跟悬停时的归档、文件夹的加号落在同一列 */
+:root:root .ui-as-chat-row .kettu-row-end { margin-right: 2px; }
 
 
 /* ===== 2. 工作台纸张 ===== */
@@ -2239,7 +2241,7 @@
 :root:root :is(.k-avatar, [data-kettu-slot='avatar']):hover { transform: rotate(-5deg) scale(1.05); }
 
 /* ===== 27. 提示条 ===== */
-:root:root .ui-ts__card { border: 2px solid color-mix(in srgb, var(--toast-foreground) 22%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 14px 28px -10px rgba(40, 26, 12, 0.4) !important; }
+:root:root .ui-ts__card { border: 1.5px solid color-mix(in srgb, var(--toast-foreground) 18%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 10px 26px -8px rgba(61, 42, 20, 0.34), 0 2px 6px rgba(61, 42, 20, 0.12) !important; }
 :root:root .ui-ts__title { font-weight: var(--isl-w8); }
 :root:root .ui-ts__action { border-radius: var(--radius-pill); font-weight: var(--isl-w8); }
 :root:root .ui-ts__timer { border-radius: var(--radius-pill); }
@@ -2408,41 +2410,29 @@
 :root:root[data-reduce-motion='always'] :is(.ui-ccc, .ui-tcc__icon, .k-weekdots, .kettu-ab-btn, .mk4-railbtn, .ks-reply-pill),
 :root:root[data-reduce-motion='always'] .ui-ccc::before { animation: none !important; transition: none !important; }
 
-/* ===== 65. 黄色选项气泡：淡黄底，选中项划荧光笔、左边冒出小三角 ===== */
+/* ===== 65. 黄色选项气泡：淡黄底，指着的那行整行一块深一点的黄 =====
+ * 荧光笔和小手只给侧栏、导航里当前选中的标题；菜单里不划线、不叠两层。
+ */
 :root:root {
   --isl-menu: #ffeea0;
-  --isl-menu-mark: #ffd23f;
-  --isl-menu-tip: #d9822b;
+  --isl-menu-mark: #ffd95c;
   --isl-ribbon-tail: color-mix(in srgb, var(--primary-from) 80%, #17322e);
 }
 :root:root[data-theme='dark'] {
   --isl-menu: #453a1c;
-  --isl-menu-mark: #8a6a1c;
-  --isl-menu-tip: #f7cd67;
+  --isl-menu-mark: #6e5418;
 }
 :root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { position: relative; isolation: isolate; }
-:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; font-weight: var(--isl-w7); }
+:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 46% 8px 5px;
-  border-radius: var(--radius-pill);
+  inset: 1px 0;
+  border-radius: var(--radius);
   background: var(--isl-menu-mark);
 }
-:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after {
-  content: '';
-  position: absolute;
-  top: calc(50% - 5px);
-  left: -1px;
-  width: 7px;
-  height: 10px;
-  background: var(--isl-menu-tip);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  animation: isl-tip 0.28s var(--isl-spring);
-}
-@keyframes isl-tip { from { opacity: 0; transform: translateX(-6px); } }
 
 /* ===== 66. 弹窗与气泡：不规则的圆润轮廓 ===== */
 :root:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-kettu-slot='dialog']) {
@@ -2454,8 +2444,6 @@
   border-radius: var(--message-user-radius) var(--message-user-radius) var(--radius-xs) var(--message-user-radius);
 }
 
-@media (prefers-reduced-motion: reduce) { :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; } }
-:root:root[data-reduce-motion='always'] :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after { animation: none; }
 
 /* ===== 67. 图标尺寸：磁贴画在图标文件里，不再往外扩，外层怎么裁都不缺边 ===== */
 :root:root svg[data-kettu-theme-icon]:is([width='10'], [width='11'], [width='12'], [width='13'], [width='14'], [width='15'], [width='17'], [width='18'], .size-3, .size-3\.5, .size-3\.75, .size-4, .size-4\.5) { width: 16px; height: 16px; }
@@ -2648,7 +2636,10 @@
 :root:root [data-slot='tabs-trigger'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root [data-slot='tabs-trigger']:is([data-active], [data-state='active']) { font-weight: var(--isl-w8); }
 :root:root :is([data-slot='progress'], [data-slot='progress-track'], [data-kettu-slot='progress']) { border-radius: var(--radius-pill); }
-:root:root [data-kettu-slot='toast'] { border-radius: var(--radius-card); font-weight: var(--isl-w7); }
+:root:root [data-kettu-slot='toast'] { border-radius: var(--radius-card); font-weight: var(--isl-w6); }
+:root:root:root .ui-ts__title { font-weight: var(--isl-w5); }
+:root:root:root .ui-ts__action { border-color: transparent; background: var(--isl-btn); color: var(--text-primary); font-weight: var(--isl-w7); box-shadow: var(--isl-lift); }
+:root:root:root .ui-ts__action:hover { background: var(--isl-mark); }
 :root:root :is([data-slot='kbd'], [data-kettu-slot='kbd'], kbd) { border-radius: var(--radius-sm); }
 :root:root :is([data-slot='avatar'], [data-slot='avatar-image'], [data-slot='avatar-fallback']) { border-radius: 42%; }
 :root:root [data-kettu-slot='row-badge'] { border-radius: var(--radius-pill); font-weight: var(--isl-w7); }
@@ -2697,8 +2688,8 @@
 :root:root .ui-as-menu .kettu-glide-fill::before {
   content: '';
   position: absolute;
-  inset: 46% 8px 5px;
-  border-radius: var(--radius-pill);
+  inset: 1px 0;
+  border-radius: var(--radius);
   background: var(--isl-menu-mark);
 }
 :root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) [data-highlighted]::before { display: none; }
@@ -3106,15 +3097,6 @@
   height: 18px;
   background: var(--isl-hand) no-repeat center / contain;
   pointer-events: none;
-}
-:root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::after {
-  top: auto;
-  bottom: 1px;
-  left: 14px;
-  width: 18px;
-  height: 18px;
-  background: var(--isl-hand) no-repeat center / contain;
-  clip-path: none;
 }
 :root:root .kp-stab:has(> [aria-selected='true']) { background: var(--isl-mark) !important; box-shadow: none !important; border-color: transparent !important; }
 :root:root:root [data-variant='line'] > [role='tab'] { background: transparent !important; }
@@ -3665,3 +3647,10 @@
   100% { transform: none; }
 }
 /* ===== 75 结束 ===== */
+
+/* ===== 76. 奶白弹窗里的列表（分支、工作区……）：指着的那行只有一层底色 ===== */
+:root:root [data-slot='popover-content'] :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: var(--bg-selected) !important; border-radius: var(--radius); }
+:root:root [data-slot='popover-content'] :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted]::before { display: none; }
+:root:root .ui-ccc__option:hover { background: transparent; }
+:root:root [data-highlighted] > :is([data-slot$='shortcut'], kbd) { color: var(--text-secondary); }
+/* ===== 76 结束 ===== */
