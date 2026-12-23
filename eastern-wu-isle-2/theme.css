@@ -1970,3 +1970,18 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 展开的步骤放在一张卡片里 */
 :root:root .ui-tcc-group__list:has(> [data-kc]) { padding: 8px; border-radius: calc(var(--radius-card) * 1.2); background: var(--bg-surface); box-shadow: var(--isl-puff); }
 /* ===== 101 结束 ===== */
+
+/* ===== 102. 二代：用量页 =====
+ * 图表在 components/usage.*。这六个颜色是 Kettu 给图表排的顺序，柱子、圆环和明细表一起换；第一个跟着用户选的配色走。
+ */
+:root:root [data-kettu-region='usage'] {
+  --series-1: color-mix(in srgb, var(--primary-from) 72%, #cfc8b2);
+  --series-2: #ef9a76;
+  --series-3: #f3c552;
+  --series-4: #a3b3f2;
+  --series-5: #f0a9ba;
+  --series-6: #b6b09c;
+}
+/* 四张小卡片各有底色，外面不再垫一整条白底 */
+:root:root:root [data-kettu-slot='usage-chart'][data-kc='usage.totals'] { background: none !important; box-shadow: none !important; }
+/* ===== 102 结束 ===== */

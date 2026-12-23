@@ -12,6 +12,7 @@ Drawn so far:
 - Steps are stops along a path, with the current one highlighted
 - Changed files come on a receipt, with a bar for lines added and removed
 - The working line is a slim strip of the chosen scenery with a small picture: a telescope while the agent thinks, a turnip while it works, an alarm clock while it waits for you
+- The charts of the usage page take the theme's colors and rounded bars, and show a day's number when you point at it
 - The conversation fades out towards the bottom, so the composer sits in the scenery
 
 Everything else still looks like the first Eastern Wu Isle.
