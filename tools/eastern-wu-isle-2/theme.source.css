@@ -3652,26 +3652,23 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root { --isl-flag: url('assets/run/flag.webp'); --isl-letter: url('assets/scene/letter.svg'); }
 :root:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) { --isl-flag: url('assets/run/flag-still.webp'); }
 @media (prefers-reduced-motion: reduce) { :root:root { --isl-flag: url('assets/run/flag-still.webp'); } }
-:root:root :is(.kettu-row-end, [data-kc='sidebar.project']) [data-kettu-slot='status-dot']:is([data-status='waiting'], [data-status='unread']) {
+:root:root .kettu-row-end [data-kettu-slot='status-dot']:is([data-status='waiting'], [data-status='unread']) {
   width: calc(17px * var(--ui-scale));
   height: calc(17px * var(--ui-scale));
   border-radius: 0;
   background: var(--isl-flag) no-repeat center / contain;
   box-shadow: none;
 }
-:root:root :is(.kettu-row-end, [data-kc='sidebar.project']) [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
-/* 项目横幅和「正在工作」用的小风景，由 bake-views.mjs 烤成图片 */
-:root:root { --isl-view-0: url('assets/scene/view-0-light.webp'); --isl-view-1: url('assets/scene/view-1-light.webp'); --isl-view-2: url('assets/scene/view-2-light.webp'); --isl-view-3: url('assets/scene/view-3-light.webp'); --isl-view-4: url('assets/scene/view-4-light.webp'); }
-:root:root[data-theme='dark'] { --isl-view-0: url('assets/scene/view-0-dark.webp'); --isl-view-1: url('assets/scene/view-1-dark.webp'); --isl-view-2: url('assets/scene/view-2-dark.webp'); --isl-view-3: url('assets/scene/view-3-dark.webp'); --isl-view-4: url('assets/scene/view-4-dark.webp'); }
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
+/* 「正在工作」用的小风景，由 bake-views.mjs 烤成图片 */
+:root:root { --isl-view-0: url('assets/scene/view-0-light.webp'); --isl-view-1: url('assets/scene/view-1-light.webp'); --isl-view-2: url('assets/scene/view-2-light.webp'); }
+:root:root[data-theme='dark'] { --isl-view-0: url('assets/scene/view-0-dark.webp'); --isl-view-1: url('assets/scene/view-1-dark.webp'); --isl-view-2: url('assets/scene/view-2-dark.webp'); }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/island-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-0); }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/forest-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-1); }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='scene/snow-']) ~ * .ui-as-app { --isl-view-now: var(--isl-view-2); }
-/* 一个项目一张小卡片：上面是风景，下面是会话 */
-:root:root .kettu-side-sortable:has(> .ui-as-chat-folder-row > [data-kc='sidebar.project']) {
-  margin: 0 0 6px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--bg-surface) 50%, var(--bg-sidebar));
-}
+/* 项目就是一行文件夹：名字稍重一点，项目之间留一点空，不加底色和图画 */
+:root:root .ui-as.ui-as .ui-as-chat-folder .ui-as-side__text { font-weight: var(--isl-w7); }
+:root:root .ui-as.ui-as .kettu-side-sortable + .kettu-side-sortable { margin-top: 8px; }
 /* ===== 100 结束 ===== */
 
 /* ===== 101. 二代：会话页 =====
