@@ -12,7 +12,7 @@ Drawn so far:
 - Changed files come on a receipt, with a bar for lines added and removed
 - The charts of the usage page take the theme's colors and rounded bars, and show a day's number when you point at it
 - The reasoning effort is a stretch of sea: the higher the level, the bigger the ship and the rougher the water
-- The row under the composer and the plan limits share one kind of bar, and turn orange and red as they run out
+- Plan limits have rounded bars that turn orange and red as they run out
 - The overview and sub-agents use the sidebar's small marks, and notices and confirmations start with a picture of what they are
 - Every empty page has a small picture
 
