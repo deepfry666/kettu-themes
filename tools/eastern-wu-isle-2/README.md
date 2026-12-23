@@ -3,6 +3,8 @@
 - 样式改 `theme.source.css`，不要直接改 `eastern-wu-isle-2/theme.css`，后者是生成的
 - 界面部件改 `eastern-wu-isle-2/components/` 里的模板，不用生成
 
+- 分支、合并、issue 这类线条图标由 `icons.py` 生成：深棕粗线、圆点带描边、不加阴影，要在 14 像素下认得出
+
 生成脚本和一代共用，第一次用先在 `tools/eastern-wu-isle` 里装依赖：
 
 ```sh
