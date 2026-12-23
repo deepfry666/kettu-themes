@@ -2,9 +2,9 @@
   "kettuTheme": 2,
   "name": "东吴孙友会 · Eastern Wu Isle",
   "author": "东吴孙友会",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "license": "MIT",
-  "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和按键式控件。",
+  "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和哑光软影控件。",
   "preview": "assets/preview.png",
   "fonts": {
     "ui": "inter",
@@ -957,7 +957,8 @@
             "light": {
               "backgrounds": {
                 "thread": {
-                  "src": "assets/scene/leaves-light.svg"
+                  "src": "assets/scene/leaves-light.svg",
+                  "overlayOpacity": 0.92
                 }
               }
             },
@@ -1326,7 +1327,7 @@
       "border-strong": "#C4B89E",
       "text-primary": "#5A3A1C",
       "text-secondary": "#66492B",
-      "text-tertiary": "#6C5436",
+      "text-tertiary": "#6A5235",
       "text-placeholder": "#755F43",
       "text-disabled": "#725A3D",
       "icon-default": "#66492B",
@@ -1343,7 +1344,7 @@
       "danger-border": "#F2C4BB",
       "success-tint": "#EAF3D8",
       "info-tint": "#DDF4EE",
-      "warning-tint": "#FCF0CB",
+      "warning-tint": "#FFDDAA",
       "info-tint-hover": "#CDEEE6",
       "focus": "#117269",
       "selection": "rgba(25, 200, 185, 0.26)",
@@ -1576,7 +1577,7 @@
         "fit": "tile",
         "opacity": 1,
         "overlay": "#F3EAD3",
-        "overlayOpacity": 0.92
+        "overlayOpacity": 0.95
       }
     }
   },
@@ -1606,7 +1607,7 @@
       "attention-dot": "#F08A55",
       "danger": "#FFA99F",
       "success": "#A6DB7C",
-      "merged": "#D0A8F5",
+      "merged": "#DCBEF9",
       "info": "#6FDDD0",
       "warning": "#F7CD67",
       "link": "#6FDDD0",
@@ -1615,7 +1616,7 @@
       "danger-border": "#6E3E36",
       "success-tint": "#33401F",
       "info-tint": "#1F433E",
-      "warning-tint": "#483A1B",
+      "warning-tint": "#5E421D",
       "info-tint-hover": "#275049",
       "focus": "#6FDDD0",
       "selection": "rgba(25, 200, 185, 0.32)",

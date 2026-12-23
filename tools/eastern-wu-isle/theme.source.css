@@ -2146,9 +2146,9 @@
 :root:root .kettu-queue__card { box-shadow: var(--isl-puff) !important; }
 :root:root [data-streamdown='strong'] { font-weight: 800; }
 :root:root [data-streamdown='image'] { border: 4px solid var(--bg-surface); border-radius: var(--radius-card); box-shadow: var(--isl-puff); }
-/* 智能体工作时，一条小船沿着输入框上沿来回航行 */
-:root:root [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop]):not(:has([data-kettu-slot='composer-tray'][data-open])) .ui-ccc { position: relative; }
-:root:root [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop]):not(:has([data-kettu-slot='composer-tray'][data-open])) .ui-ccc::before {
+/* 智能体工作时，一条小船沿着输入框上沿来回航行。有草稿时停止按钮会换成发送按钮，所以主要看会话里的状态条 */
+:root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc { position: relative; }
+:root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])):not(:has([data-kettu-slot='composer-tray'][data-open]), :has(> .kettu-queue)) .ui-ccc::before {
   content: '';
   position: absolute;
   z-index: 2;
@@ -2161,6 +2161,24 @@
   pointer-events: none;
   animation: isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring);
 }
+/* 有排队消息时，船改到排队条的上沿；几条叠着、悬停展开时跟着升高，不压住字 */
+:root:root .kettu-composer > .kettu-queue { container-type: inline-size; }
+:root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])) > .kettu-queue::after {
+  content: '';
+  position: absolute;
+  z-index: 60;
+  top: calc(-1px - var(--isl-trip-h) - var(--folded-rise, 0px));
+  left: 28px;
+  right: 28px;
+  height: var(--isl-trip-h);
+  background: var(--isl-ship) no-repeat 0 100% / var(--isl-trip-w) var(--isl-trip-h);
+  transform-origin: calc(var(--isl-trip-w) / 2) 100%;
+  pointer-events: none;
+  transition: top 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring);
+}
+:root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])) > .kettu-queue:not([data-single])::after { top: calc(3px - var(--isl-trip-h) - var(--folded-rise, 0px)); }
+:root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])) > .kettu-queue[data-open]:not([data-single])::after { top: calc(-1px - var(--isl-trip-h) - var(--open-rise, 0px)); }
 /* 开到头就掉头。位移用固定长度（输入框自己是容器，56 是左右留白）：含百分比的位移没法交给显卡 */
 @keyframes isl-sail {
   0% { translate: 0; scale: 1 1; }
@@ -3184,10 +3202,10 @@
 @keyframes isl-sea { to { transform: translateX(var(--isl-wave-w)); } }
 @keyframes isl-rock {
   0%, 100% { transform: translateY(0) rotate(calc(var(--isl-tilt) * -1)); }
-  50% { transform: translateY(var(--isl-lift)) rotate(var(--isl-tilt)); }
+  50% { transform: translateY(var(--isl-heave)) rotate(var(--isl-tilt)); }
 }
 /* 菜单关着时收起画布：Kettu 会一直往里画，收起来就不用逐帧提交 */
-:root:root .ui-mdpc:not([data-open]) .k-ef-wave__canvas { display: none; }
+:root:root .ui-mdpc:not([data-open], .k-ef-set *) .k-ef-wave__canvas { display: none; }
 /* ===== 56 结束 ===== */
 
 /* ===== 57. 思考等级对应的船和海况：菜单与输入框共用一套 =====
@@ -3196,64 +3214,64 @@
  */
 :root:root :is(.k-ef-wrap, [data-kettu-region='composer']) {
   --isl-ship: url('assets/scene/ship-sail.svg'); --isl-ship-w: 30px; --isl-ship-h: 21px; --isl-trip-w: 34px; --isl-trip-h: 24px; --isl-trip-in: isl-trip-medium;
-  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-lift: -2px; --isl-sea-c: color-mix(in srgb, #19c8b9 92%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-heave: -2px; --isl-sea-c: color-mix(in srgb, #19c8b9 92%, #2f5fae);
 }
 :root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:first-of-type) {
   --isl-ship: url('assets/scene/ship-raft.svg'); --isl-ship-w: 24px; --isl-ship-h: 18px; --isl-trip-w: 26px; --isl-trip-h: 20px; --isl-trip-in: isl-trip-low;
-  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-heave: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
 }
 :root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 3)) {
   --isl-ship: url('assets/scene/ship-ketch.svg'); --isl-ship-w: 37px; --isl-ship-h: 27px; --isl-trip-w: 41px; --isl-trip-h: 30px; --isl-trip-in: isl-trip-high;
-  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-lift: -2.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 78%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-heave: -2.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 78%, #2f5fae);
 }
 :root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 4):nth-last-of-type(2)) {
   --isl-ship: url('assets/scene/ship-steamer.svg'); --isl-ship-w: 44px; --isl-ship-h: 28px; --isl-trip-w: 50px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-xhigh;
-  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-lift: -3px; --isl-sea-c: color-mix(in srgb, #19c8b9 62%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-heave: -3px; --isl-sea-c: color-mix(in srgb, #19c8b9 62%, #2f5fae);
 }
 :root:root :is(.k-ef-wrap, [data-kettu-region='composer']):has([data-ef-idx][aria-checked='true']:nth-of-type(n + 2):last-of-type) {
   --isl-ship: url('assets/scene/ship-liner.svg'); --isl-ship-w: 56px; --isl-ship-h: 30px; --isl-trip-w: 60px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-max;
-  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-lift: -3.4px; --isl-sea-c: color-mix(in srgb, #19c8b9 46%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-heave: -3.4px; --isl-sea-c: color-mix(in srgb, #19c8b9 46%, #2f5fae);
 }
 /* 按名字 */
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='推理强度 关'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='推理强度 关'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$='思考强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='思考强度 None' i], [title$='推理强度 关'], [title$='思考强度 关'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Off' i], [title$='推理强度 Off' i], [title$='思考强度 Off' i], [title$=' Effort None' i], [title$='推理强度 None' i], [title$='思考强度 None' i], [title$='推理强度 关'], [title$='思考强度 关'])) {
   --isl-ship: url('assets/scene/ship-bottle.svg'); --isl-ship-w: 28px; --isl-ship-h: 17px; --isl-trip-w: 34px; --isl-trip-h: 21px; --isl-trip-in: isl-trip-off;
-  --isl-wave: url('assets/scene/wave-off.svg'); --isl-foam: none; --isl-wave-w: 64px; --isl-sea-h: 7px; --isl-sea-t: 14s; --isl-sink: 3px; --isl-tilt: 1.2deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-off.svg'); --isl-foam: none; --isl-wave-w: 64px; --isl-sea-h: 7px; --isl-sea-t: 14s; --isl-sink: 3px; --isl-tilt: 1.2deg; --isl-heave: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='推理强度 最低'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='推理强度 最低'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='思考强度 Minimal' i], [title$='推理强度 最低'], [title$='思考强度 最低'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Minimal' i], [title$='推理强度 Minimal' i], [title$='思考强度 Minimal' i], [title$='推理强度 最低'], [title$='思考强度 最低'])) {
   --isl-ship: url('assets/scene/ship-logs.svg'); --isl-ship-w: 27px; --isl-ship-h: 19px; --isl-trip-w: 32px; --isl-trip-h: 23px; --isl-trip-in: isl-trip-minimal;
-  --isl-wave: url('assets/scene/wave-minimal.svg'); --isl-foam: none; --isl-wave-w: 62px; --isl-sea-h: 7.5px; --isl-sea-t: 12s; --isl-sink: 3px; --isl-tilt: 0.8deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-minimal.svg'); --isl-foam: none; --isl-wave-w: 62px; --isl-sea-h: 7.5px; --isl-sea-t: 12s; --isl-sink: 3px; --isl-tilt: 0.8deg; --isl-heave: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='推理强度 低'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='推理强度 低'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='思考强度 Low' i], [title$='推理强度 低'], [title$='思考强度 低'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Low' i], [title$='推理强度 Low' i], [title$='思考强度 Low' i], [title$='推理强度 低'], [title$='思考强度 低'])) {
   --isl-ship: url('assets/scene/ship-raft.svg'); --isl-ship-w: 24px; --isl-ship-h: 18px; --isl-trip-w: 26px; --isl-trip-h: 20px; --isl-trip-in: isl-trip-low;
-  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-lift: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-low.svg'); --isl-foam: none; --isl-wave-w: 60px; --isl-sea-h: 8px; --isl-sea-t: 10s; --isl-sink: 3px; --isl-tilt: 0.6deg; --isl-heave: -1px; --isl-sea-c: color-mix(in srgb, #19c8b9 100%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='推理强度 中'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='推理强度 中'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='思考强度 Medium' i], [title$='推理强度 中'], [title$='思考强度 中'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Medium' i], [title$='推理强度 Medium' i], [title$='思考强度 Medium' i], [title$='推理强度 中'], [title$='思考强度 中'])) {
   --isl-ship: url('assets/scene/ship-sail.svg'); --isl-ship-w: 30px; --isl-ship-h: 21px; --isl-trip-w: 34px; --isl-trip-h: 24px; --isl-trip-in: isl-trip-medium;
-  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-lift: -2px; --isl-sea-c: color-mix(in srgb, #19c8b9 92%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-medium.svg'); --isl-foam: none; --isl-wave-w: 44px; --isl-sea-h: 11px; --isl-sea-t: 6.5s; --isl-sink: 4px; --isl-tilt: 1.4deg; --isl-heave: -2px; --isl-sea-c: color-mix(in srgb, #19c8b9 92%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='推理强度 高'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='推理强度 高'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='思考强度 High' i], [title$='推理强度 高'], [title$='思考强度 高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort High' i], [title$='推理强度 High' i], [title$='思考强度 High' i], [title$='推理强度 高'], [title$='思考强度 高'])) {
   --isl-ship: url('assets/scene/ship-ketch.svg'); --isl-ship-w: 37px; --isl-ship-h: 27px; --isl-trip-w: 41px; --isl-trip-h: 30px; --isl-trip-in: isl-trip-high;
-  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-lift: -2.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 78%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-high.svg'); --isl-foam: url('assets/scene/foam-high.svg'); --isl-wave-w: 42px; --isl-sea-h: 14.5px; --isl-sea-t: 4.8s; --isl-sink: 6px; --isl-tilt: 2.2deg; --isl-heave: -2.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 78%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$='推理强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='推理强度 很高'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$='推理强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='推理强度 很高'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$=' Effort Extra' i], [title$='推理强度 Xhigh' i], [title$='思考强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='思考强度 Extra high' i], [title$='推理强度 很高'], [title$='思考强度 极高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Xhigh' i], [title$=' Effort Extra' i], [title$='推理强度 Xhigh' i], [title$='思考强度 Xhigh' i], [title$=' Effort Extra high' i], [title$='推理强度 Extra high' i], [title$='思考强度 Extra high' i], [title$='推理强度 很高'], [title$='思考强度 极高'])) {
   --isl-ship: url('assets/scene/ship-steamer.svg'); --isl-ship-w: 44px; --isl-ship-h: 28px; --isl-trip-w: 50px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-xhigh;
-  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-lift: -3px; --isl-sea-c: color-mix(in srgb, #19c8b9 62%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-xhigh.svg'); --isl-foam: url('assets/scene/foam-xhigh.svg'); --isl-wave-w: 46px; --isl-sea-h: 17.5px; --isl-sea-t: 3.6s; --isl-sink: 7px; --isl-tilt: 3deg; --isl-heave: -3px; --isl-sea-c: color-mix(in srgb, #19c8b9 62%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='推理强度 最高'])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='推理强度 最高'])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='思考强度 Max' i], [title$='推理强度 最高'], [title$='思考强度 最高'])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Max' i], [title$='推理强度 Max' i], [title$='思考强度 Max' i], [title$='推理强度 最高'], [title$='思考强度 最高'])) {
   --isl-ship: url('assets/scene/ship-liner.svg'); --isl-ship-w: 56px; --isl-ship-h: 30px; --isl-trip-w: 60px; --isl-trip-h: 32px; --isl-trip-in: isl-trip-max;
-  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-lift: -3.4px; --isl-sea-c: color-mix(in srgb, #19c8b9 46%, #2f5fae);
+  --isl-wave: url('assets/scene/wave-max.svg'); --isl-foam: url('assets/scene/foam-max.svg'); --isl-wave-w: 52px; --isl-sea-h: 21px; --isl-sea-t: 2.8s; --isl-sink: 9px; --isl-tilt: 3.6deg; --isl-heave: -3.4px; --isl-sea-c: color-mix(in srgb, #19c8b9 46%, #2f5fae);
 }
-:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i])) .k-ef-wrap,
-:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i])) {
+:root:root:root:root .ui-mdpc:has(> .ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i], [title$='思考强度 Ultra' i])) .k-ef-wrap,
+:root:root:root:root [data-kettu-region='composer']:has(.ui-mdpc__trigger:is([title$=' Effort Ultra' i], [title$='推理强度 Ultra' i], [title$='思考强度 Ultra' i])) {
   --isl-ship: url('assets/scene/ship-airship.svg'); --isl-ship-w: 54px; --isl-ship-h: 25px; --isl-trip-w: 62px; --isl-trip-h: 29px; --isl-trip-in: isl-trip-ultra;
-  --isl-wave: url('assets/scene/wave-ultra.svg'); --isl-foam: url('assets/scene/foam-ultra.svg'); --isl-wave-w: 56px; --isl-sea-h: 20px; --isl-sea-t: 2.3s; --isl-sink: 4px; --isl-tilt: 1.8deg; --isl-lift: -1.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 34%, #5144ad);
+  --isl-wave: url('assets/scene/wave-ultra.svg'); --isl-foam: url('assets/scene/foam-ultra.svg'); --isl-wave-w: 56px; --isl-sea-h: 20px; --isl-sea-t: 2.3s; --isl-sink: 4px; --isl-tilt: 1.8deg; --isl-heave: -1.6px; --isl-sea-c: color-mix(in srgb, #19c8b9 34%, #5144ad);
 }
 /* 档位太多时字收小，不截断 */
 :root:root:root .k-ef-wrap:has([data-ef-idx='6']) [data-ef-idx] { padding-inline: 0; font-size: 10.5px; letter-spacing: -0.02em; text-overflow: clip; }
@@ -3435,6 +3453,120 @@
 :root:root :is([data-kettu-slot='button'][data-variant='default'], .kb-git-btn[data-highlight='true'], .ui-buttonc[data-variant='primary']) > svg[data-kettu-theme-icon] { border-radius: 42%; box-shadow: 0 0 0 1.5px #fffdf2; }
 /* 窗口切到后台：还在动的都停下 */
 /* 最后一段是出场动画，要让它走完，不然船会停在看不见的第一帧 */
-:root:root[data-window-blurred] .ui-ccc::before, :root:root[data-page-hidden] .ui-ccc::before { animation-play-state: paused, paused, running !important; }
+:root:root[data-window-blurred] .ui-ccc::before, :root:root[data-page-hidden] .ui-ccc::before, :root:root[data-window-blurred] .kettu-queue::after, :root:root[data-page-hidden] .kettu-queue::after { animation-play-state: paused, paused, running !important; }
 :root:root[data-window-blurred] .ui-tcc__icon, :root:root[data-page-hidden] .ui-tcc__icon { animation-play-state: paused !important; }
 /* ===== 64 结束 ===== */
+
+/* ===== 66. 会话板和侧面板连成一张 ===== */
+/* 底板画在 .kettu-sheet::after 上，四角跟 sheet 自己的裁切一致；贴着侧栏的一边不留圆角，免得漏出风景 */
+:root:root .ui-as-app { --isl-sheet-l: 0px; --isl-sheet-lw: 0px; }
+/* 侧栏整个收起时左边就是窗口边，圆角还回去 */
+:root:root .ui-as-app[data-collapsed='true']:not([data-sidebar-style='activity']) { --isl-sheet-l: var(--isl-r-panel); --isl-sheet-lw: var(--border-width); }
+@container ui-as (max-width: 759px) {
+  :root:root .ui-as-app:not([data-sidebar-style='activity']) > .ui-as-main { --isl-sheet-l: var(--isl-r-panel); --isl-sheet-lw: var(--border-width); }
+}
+:root:root:root:root:root:root:root .kettu-sheet { border-top-left-radius: var(--isl-sheet-l, var(--isl-r-panel)) !important; border-bottom-left-radius: var(--isl-sheet-l, var(--isl-r-panel)) !important; }
+:root:root .kettu-sheet::after { border-left-width: var(--isl-sheet-lw, var(--border-width)); border-radius: var(--isl-sheet-l, var(--isl-r-panel)) var(--isl-r-panel) var(--isl-r-panel) var(--isl-sheet-l, var(--isl-r-panel)); corner-shape: superellipse(2); }
+:root:root .kettu-sheet-head + * { border-start-start-radius: var(--isl-sheet-l, var(--isl-r-panel)); }
+/* 侧面板的左边永远挨着会话板 */
+:root:root .kettu-pane-area > .kp-resizer[aria-orientation='vertical'] + * { --isl-sheet-l: 0px; --isl-sheet-lw: 0px; }
+/* 侧面板打开：中间的空隙填上同一张纸，只留一条细线 */
+:root:root:root:root:root:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet::after { border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+:root:root .kettu-pane-area > :has(+ .kp-resizer[aria-orientation='vertical']) .kettu-sheet-head + * { border-start-end-radius: 0; }
+:root:root .kp-resizer[aria-orientation='vertical']::after {
+  content: '';
+  z-index: -1;
+  inset: var(--sheet-head, 44px) -1px 0;
+  width: auto;
+  translate: none;
+  transform: none;
+  border-block: var(--border-width) solid var(--border-subtle);
+  background: linear-gradient(var(--border-default), var(--border-default)) center / 1px 100% no-repeat, var(--bg-app);
+}
+/* 侧面板跟会话板用同一种裁切，下沿的描边才接得上 */
+:root:root .kp-pane.kettu-sheet { overflow: clip; border-bottom-right-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
+/* 首页是整片画面，不要底板 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new'])::after { display: none; }
+/* 顶栏浮在天空上时，底板自己有上沿，不再叠一条波浪 */
+:root:root .kp-head.kettu-sheet-head { margin-bottom: min(var(--border-width), var(--sheet-head)); }
+:root:root :is(.kp-head, .k-ov-topbar).kettu-sheet-head::after { display: none; }
+/* ===== 66 结束 ===== */
+
+/* ===== 67. 其余几种思考强度样式也有船 =====
+ * 经典、游标、光谱：船停在轨道上沿、当前档位的正上方；悬停胶囊只有一行，船放在图标的位置。
+ */
+:root:root :is(.k-ef-classic, .k-ef-vernier, .k-ef-spec) { --isl-at: calc((var(--ef-pos, var(--ef-idx, 0)) + 0.5) / var(--ef-n, 4)); }
+:root:root :is(.k-ef-classic__head, .k-ef-vernier__head, .k-ef-spec__head) { order: -1; }
+:root:root .k-ef-classic::before, :root:root .k-ef-vernier::before, :root:root .k-ef-spec::before {
+  content: '';
+  height: 31px;
+  margin: -4px 0 -6px;
+  background: var(--isl-ship) no-repeat clamp(0%, calc(var(--isl-at) * 100% + (var(--isl-at) - 0.5) * var(--isl-ship-w)), 100%) 100% / var(--isl-ship-w) var(--isl-ship-h);
+  transform-origin: calc(var(--isl-at) * 100%) 100%;
+  transition: background-position 0.55s var(--isl-ease);
+  pointer-events: none;
+}
+:root:root .k-ef-morph__icon { width: 30px; height: 22px; margin-inline: -5px; background: var(--isl-ship) no-repeat center / contain; }
+:root:root .k-ef-morph__icon > * { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-classic::before,
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-vernier::before,
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-spec::before { animation: isl-bob 2.6s ease-in-out infinite; }
+}
+:root:root[data-reduce-motion='always'] :is(.k-ef-classic, .k-ef-vernier, .k-ef-spec)::before { transition: none; }
+/* ===== 67 结束 ===== */
+
+/* ===== 68. 顶栏浮在天空上：图标按钮都垫一块沙色圆托 ===== */
+/* 跟顶栏里“正在看的人数”那颗胶囊同一种底色和软影；侧栏收起后浮到天上的那几个也一样 */
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']),
+:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn {
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--isl-btn);
+  box-shadow: var(--isl-lift);
+}
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true']:not(.kp-head__toggle), [data-active]):not(:disabled),
+:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+@container ui-as (max-width: 759px) {
+  :root:root .ui-as-app:not([data-drawer]) > .ui-as-corner .ui-as-corner__tools { gap: 5px; }
+  :root:root .ui-as-app:not([data-drawer]) > .ui-as-corner .ui-as-icon-btn { width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale)); border-radius: var(--radius-pill) !important; background-color: var(--isl-btn); box-shadow: var(--isl-lift); }
+  :root:root .ui-as-app:not([data-drawer]) > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+}
+:root:root .kettu-sheet-head :is(.kp-bar-tools, .kp-head__tools, .kp-head__main) { gap: 7px; }
+:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-corner__tools { gap: 5px; }
+/* 同一排一样大 */
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']) { width: calc(28px * var(--ui-scale)) !important; height: calc(28px * var(--ui-scale)) !important; min-width: 0; }
+:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn { width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale)); }
+:root:root .kettu-sheet-head .kp-stab { height: calc(28px * var(--ui-scale)) !important; border-radius: var(--radius-pill) !important; }
+/* 侧面板里没选中的标签也垫上，选中的仍是黄色 */
+:root:root .kettu-sheet-head .kp-stab:not([aria-selected='true'], [data-active='true'], [data-active='']) { background-color: var(--isl-btn); box-shadow: var(--isl-lift); }
+/* ===== 68 结束 ===== */
+
+/* ===== 69. 排队的消息每一条都看得清 ===== */
+/* Kettu 让靠后的几条半透明；这里展开后都给足，收起时（--c 为 0）仍然隐藏。底色跟输入框下沿一致，层与层之间一道细边 */
+:root:root .kettu-queue__card {
+  background: color-mix(in srgb, var(--bg-app) calc(var(--mix, 0%) * 0.4), var(--composer-tray-bg, var(--isl-btn)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 70%, transparent), var(--isl-puff) !important;
+}
+:root:root[data-theme='dark'] .kettu-queue__card { background: color-mix(in srgb, var(--bg-app) calc(var(--mix, 0%) * 0.4), var(--bg-subtle)); }
+:root:root .kettu-queue__card > * { opacity: min(1, var(--c) * 4); }
+:root:root .kettu-queue__card > .kettu-queue__count { opacity: calc(min(1, var(--c) * 4) * var(--count)); }
+:root:root .kettu-queue__text { color: var(--text-primary); }
+:root:root :is(.kettu-queue__dim, .kettu-queue__from, .kettu-queue__count, .kettu-queue__report-time, .kettu-queue__report-round) { color: var(--text-secondary); }
+:root:root .kettu-queue__n { background: var(--bg-surface); color: var(--text-primary); }
+/* ===== 69 结束 ===== */
+
+/* ===== 70. 要你处理的横条：杏橙底、橙色描边，按钮用主色 ===== */
+:root:root .kbb-banner[data-tone='warn'] {
+  background: var(--warning-tint);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--attention-dot) 60%, transparent), var(--isl-puff);
+  color: var(--text-primary);
+}
+:root:root:root:root:root .kbb-banner[data-tone='warn'] > button:last-child { border-color: transparent !important; background: var(--primary-from) !important; color: var(--primary-foreground) !important; font-weight: 700; box-shadow: var(--isl-lift) !important; }
+:root:root:root:root:root .kbb-banner[data-tone='warn'] > button:last-child:hover { background: var(--primary-hover-from) !important; }
+:root:root :is(.ks-project-config-banner__card, .ks-genui-callout--warn, .k-notice[data-tone='warning'], .k-tray-warn-banner) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--attention-dot) 50%, transparent); }
+:root:root .kettu-sheet-head + .kbb-banner, :root:root .kbb-banner[data-tone='warn'] { margin-top: 8px; }
+/* Bot 顶栏里带字的按钮也垫底托 */
+:root:root .kettu-sheet-head .kbw-bar-btn { height: calc(28px * var(--ui-scale)); border-radius: var(--radius-pill) !important; background-color: var(--isl-btn); box-shadow: var(--isl-lift); }
+:root:root .kettu-sheet-head .kbw-bar-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+/* ===== 70 结束 ===== */

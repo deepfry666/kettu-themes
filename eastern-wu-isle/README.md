@@ -13,7 +13,7 @@ A cozy island theme: daytime in light mode, night in dark mode.
 - Built to stay light: typing and switching are not slowed, and looping motion pauses when the window or menu is not in use
 - Five mallet notification sounds
 
-Tested on macOS only so far.
+Runs on macOS and Windows.
 
 `theme.css` is generated; edit the source in [tools/eastern-wu-isle](../tools/eastern-wu-isle).
 

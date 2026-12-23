@@ -13,6 +13,6 @@
 - 输入和切换不拖慢界面；窗口失焦或菜单关上时，循环动画会停
 - 5 段木琴提示音
 
-目前只在 macOS 上实测过。
+macOS 和 Windows 上都跑过。
 
 授权信息见 README.md 的 Credits and licenses。
