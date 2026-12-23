@@ -3654,6 +3654,17 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root:root .ui-cmc__item[aria-selected='true'] { background-color: transparent; }
 /* ===== 78 结束 ===== */
 
+/* ===== 79. 直接写在面板底色上的强调字 ===== */
+/* 主按钮的字色是配亮色按钮的深色。Git 面板的推送状态、发布按钮、提交圆点等没有主色底，换成链接色才看得清。
+   有主色底的和主按钮里的键帽（.text-key）保持原样 */
+:root:root .text-\(--primary-foreground\):not([class*='bg-(--primary-from)'], [class*='--primary-gradient'], .text-key),
+:root:root .bg-\(--primary-foreground\),
+:root:root .shadow-\[0_0_0_1\.5px_var\(--primary-foreground\)\],
+:root:root .kettu-imp__continue-link,
+:root:root .ks-genui-chart__bar,
+:root:root .ks-genui-chart__bar ~ text { --primary-foreground: var(--link); }
+/* ===== 79 结束 ===== */
+
 /* ===== 100. 二代：草地 =====
  * 路牌和小屋在 components/ 里画，这里只画它们脚下的草地。
  */
