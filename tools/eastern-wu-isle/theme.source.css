@@ -1712,7 +1712,7 @@
 :root:root .ui-ccc__menu-fill { border-radius: var(--radius) !important; background: var(--bg-selected) !important; }
 :root:root [data-kettu-slot='menu-item'][data-highlighted]:not([data-variant='destructive']) { background: var(--bg-selected); }
 :root:root [data-kettu-slot='dialog'] { border: 2px solid transparent; border-radius: var(--isl-r-xl); corner-shape: squircle; }
-:root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: var(--isl-w7); padding: 6px 13px; }
+:root:root [data-kettu-slot='tooltip'] { border-radius: var(--radius); font-weight: var(--isl-w5); padding: 6px 13px; }
 :root:root [data-kettu-slot='kbd'],
 :root:root kbd { border-radius: var(--radius-sm); font-weight: var(--isl-w7); }
 :root:root [data-kettu-slot='badge'] { font-weight: var(--isl-w7); }
@@ -2079,7 +2079,7 @@
 :root:root :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) { font-weight: var(--isl-w8); }
 :root:root [data-slot='alert-dialog-media'] { border-radius: 50% 50% 50% 14px; }
 :root:root [data-slot='alert'] { border-width: 2px; border-radius: var(--radius-card); }
-:root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: var(--isl-w7); }
+:root:root [data-slot='tooltip-content'] { border-radius: var(--radius); font-weight: var(--isl-w5); }
 :root:root [data-slot='toggle-group'] { border-radius: var(--radius-card); background-color: var(--tab-track-bg); box-shadow: none; }
 :root:root [data-slot='toggle-group-item'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root [data-slot='checkbox'] { transition: transform 0.2s var(--isl-spring); }
@@ -2422,7 +2422,7 @@
   --isl-menu: #453a1c;
   --isl-menu-mark: #6e5418;
 }
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content'], .ui-as-menu.ui-as-popover) { background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], .ui-as-menu.ui-as-popover) { --popover: var(--isl-menu); background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { position: relative; isolation: isolate; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
@@ -2682,9 +2682,9 @@
 
 /* ===== 47. 动画：保留 Kettu 自带的滑动 ===== */
 /* 菜单荧光条画在滑块上，跟着选中项滑动；有滑块时每项自己的荧光条让位 */
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden],
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden],
 :root:root .ui-as-menu .kettu-glide-fill { background: transparent !important; }
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden]::before,
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content']) span.bg-selected.absolute.pointer-events-none[aria-hidden]::before,
 :root:root .ui-as-menu .kettu-glide-fill::before {
   content: '';
   position: absolute;
@@ -2692,7 +2692,7 @@
   border-radius: var(--radius);
   background: var(--isl-menu-mark);
 }
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], [data-slot='combobox-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) [data-highlighted]::before { display: none; }
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) [data-highlighted]::before { display: none; }
 /* 活动栏拖动排序：抬起时有影子 */
 :root:root .kettu-ab-sortable[data-dragging] .kettu-ab-btn > svg:first-child { box-shadow: var(--elevation-float); transform: scale(1.08); }
 /* 侧面板展开、收起：过渡用的边角和主面板同一形状 */
@@ -3579,78 +3579,46 @@
 /* ===== 72 结束 ===== */
 
 /* ===== 75. 运行小动画 =====
- * Kettu 用九个小点表示智能体在干活；这里把九个点当图层，换成岛上的小事。
- * 选项改的是 --blur-strong（12 / 12.01 / 12.02 / 12.03px，肉眼看不出差别），样式按它的值切换；12.03 用回原来的圆点。
- * 画布 32 格，--isl-u 是一格的长度。没有动画时停在完整的那一帧。
+ * Kettu 用九个小点表示智能体在干活；这里把点收起来，放一张会动的 WebP。
+ * 不用 CSS 动画：Kettu 有常驻的逐帧循环，页面上每个 CSS 动画每一帧都会重算样式，几层叠起来就慢了。
+ * 选项改的是 --blur-strong（12 / 12.01 / 12.02 / 12.03px，肉眼看不出差别）。只在 body 上判断一次，下面都用变量。
  */
-@container not style(--blur-strong: 12.03px) {
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) { --isl-u: 0.625px; position: relative; display: inline-block; width: 20px !important; height: 20px !important; margin: -4px !important; contain: layout !important; overflow: visible; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span { display: none; position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; background: none center / 100% 100% no-repeat; opacity: 1 !important; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *).text-secondary { filter: saturate(0.5) opacity(0.75); }
-}
-@container style(--blur-strong: 12px) {
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) { background: url('assets/run/hole.svg') center / 100% 100% no-repeat; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(-n + 4) { display: block; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1) { inset: calc(-12 * var(--isl-u)) calc(-4 * var(--isl-u)) calc(5.5 * var(--isl-u)); width: auto; height: auto; overflow: hidden; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1)::before { content: ''; position: absolute; top: calc(12 * var(--isl-u)); left: calc(4 * var(--isl-u)); width: calc(32 * var(--isl-u)); height: calc(32 * var(--isl-u)); background: url('assets/run/turnip.svg') center / 100% 100% no-repeat; transform-origin: 50% 84%; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(2) { background-image: url('assets/run/soil.svg'); }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(n + 3) { inset: calc(23.5 * var(--isl-u)) auto auto calc(7.5 * var(--isl-u)); width: calc(3 * var(--isl-u)); height: calc(3 * var(--isl-u)); border-radius: 50%; background: #96622f; opacity: 0 !important; --isl-x: calc(-6 * var(--isl-u)); }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(4) { left: calc(21.5 * var(--isl-u)); --isl-x: calc(6 * var(--isl-u)); }
-}
-@container style(--blur-strong: 12.01px) {
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1) { display: block; background-image: url('assets/run/balloon.svg'); transform-origin: 50% 6%; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1)::before { content: ''; position: absolute; inset: 0; background: url('assets/run/gift.svg') center / 100% 100% no-repeat; transform-origin: 50% 53%; }
-}
-@container style(--blur-strong: 12.02px) {
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) { background: url('assets/run/grass.svg') center / 100% 100% no-repeat; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(-n + 2) { display: block; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1) { background-image: url('assets/run/tree.svg'); transform-origin: 50% 88%; }
-  :root:root [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(2) { background-image: url('assets/run/apple.svg'); transform-origin: 69% 41%; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @container style(--blur-strong: 12px) {
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1)::before { animation: isl-turnip 2.6s infinite; }
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(3), :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(4) { opacity: 1 !important; animation: isl-dirt 2.6s infinite; }
-  }
-  @container style(--blur-strong: 12.01px) {
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1) { animation: isl-balloon 2.8s ease-in-out infinite; }
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1)::before { animation: isl-gift 2.8s ease-in-out -0.25s infinite; }
-  }
-  @container style(--blur-strong: 12.02px) {
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(1) { animation: isl-tree 2.4s ease-in-out infinite; }
-    :root:root:not([data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) > span:nth-child(2) { animation: isl-apple 2.4s infinite; }
-  }
-}
-:root:root:root:is([data-window-blurred], [data-page-hidden]) [data-turn-dots] > span, :root:root:root:is([data-window-blurred], [data-page-hidden]) [data-turn-dots] > span::before { animation-play-state: paused !important; }
-@keyframes isl-turnip {
-  0%, 14% { transform: translateY(calc(9 * var(--isl-u))); }
-  20%, 32% { transform: translateY(calc(8 * var(--isl-u))) rotate(-7deg); }
-  26% { transform: translateY(calc(8 * var(--isl-u))) rotate(7deg); }
-  32% { animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
-  44% { transform: translateY(calc(-3 * var(--isl-u))) scale(0.94, 1.08); }
-  52% { transform: scale(1.08, 0.92); }
-  58%, 84% { transform: none; }
-  96%, 100% { transform: translateY(calc(9 * var(--isl-u))); }
-}
-/* 土粒用缩放收尾，不动透明度：Kettu 每拍都会改它 */
-@keyframes isl-dirt { 0%, 34% { transform: scale(0); } 37% { transform: scale(1); } 56%, 100% { transform: translate(var(--isl-x), calc(-8 * var(--isl-u))) scale(0); } }
-@keyframes isl-balloon { 0%, 100% { transform: translate(calc(-1.5 * var(--isl-u)), calc(1 * var(--isl-u))) rotate(6deg); } 50% { transform: translate(calc(1.5 * var(--isl-u)), calc(-1.5 * var(--isl-u))) rotate(-6deg); } }
-@keyframes isl-gift { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
-@keyframes isl-tree { 0%, 8%, 44%, 100% { transform: rotate(0); } 13% { transform: rotate(-5deg); } 19% { transform: rotate(5deg); } 25% { transform: rotate(-4deg); } 31% { transform: rotate(3deg); } 37% { transform: rotate(-1.5deg); } }
-@keyframes isl-apple {
-  0%, 26% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
-  46% { transform: translate(calc(1 * var(--isl-u)), calc(13.5 * var(--isl-u))); animation-timing-function: ease-out; }
-  54% { transform: translate(calc(2 * var(--isl-u)), calc(10 * var(--isl-u))); animation-timing-function: ease-in; }
-  62%, 86% { transform: translate(calc(3 * var(--isl-u)), calc(13.5 * var(--isl-u))); }
-  92% { transform: translate(calc(3 * var(--isl-u)), calc(13.5 * var(--isl-u))) scale(0); animation-timing-function: step-end; }
-  93% { transform: scale(0); }
-  100% { transform: none; }
-}
+body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/run/turnip-still.webp'); --isl-run-dot: none; --isl-run-size: 22px; --isl-run-gap: -5px; }
+@container style(--blur-strong: 12.01px) { body { --isl-run: url('assets/run/balloon.webp'); --isl-run-still: url('assets/run/balloon-still.webp'); } }
+@container style(--blur-strong: 12.02px) { body { --isl-run: url('assets/run/tree.webp'); --isl-run-still: url('assets/run/tree-still.webp'); } }
+@container style(--blur-strong: 12.03px) { body { --isl-run: none; --isl-run-still: none; --isl-run-dot: block; --isl-run-size: 12px; --isl-run-gap: 0px; } }
+:root:root [data-turn-dots]:not(.kbf-mark--run *) { width: var(--isl-run-size) !important; height: var(--isl-run-size) !important; margin: var(--isl-run-gap) !important; background: var(--isl-run) center / 100% 100% no-repeat; }
+:root:root [data-turn-dots]:not(.kbf-mark--run *) > span { display: var(--isl-run-dot); }
+:root:root [data-turn-dots].text-secondary { filter: saturate(0.5) opacity(0.75); }
+/* 窗口失焦、页面隐藏、减弱动态效果：换成静止的一张 */
+:root:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) { background-image: var(--isl-run-still); }
+@media (prefers-reduced-motion: reduce) { :root:root [data-turn-dots]:not(.kbf-mark--run *) { background-image: var(--isl-run-still); } }
 /* ===== 75 结束 ===== */
 
-/* ===== 76. 奶白弹窗里的列表（分支、工作区……）：指着的那行只有一层底色 ===== */
-:root:root [data-slot='popover-content'] :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: var(--bg-selected) !important; border-radius: var(--radius); }
-:root:root [data-slot='popover-content'] :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted]::before { display: none; }
+/* ===== 76. 带搜索框的面板（换智能体、选项目、选字体、选分支……）：奶白底，指着的那行只有一层底色 =====
+ * 淡黄底只给右键、下拉这类小菜单；大面板铺黄太刺眼。
+ */
+:root:root:root:root:root [data-slot='combobox-content'] { border: 1.5px solid var(--border-default) !important; border-radius: var(--radius-card) !important; background: var(--popover) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
+:root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: var(--bg-selected) !important; border-radius: var(--radius); }
+:root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted]::before { display: none; }
 :root:root .ui-ccc__option:hover { background: transparent; }
 :root:root [data-highlighted] > :is([data-slot$='shortcut'], kbd) { color: var(--text-secondary); }
+/* 指着的那行，副文字跟着深一档 */
+:root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) [data-highlighted] { --text-tertiary: var(--text-secondary); --muted-foreground: var(--text-secondary); }
 /* ===== 76 结束 ===== */
+
+/* ===== 77. 全面检查后补的小处 ===== */
+/* 文件状态字母、本机标签：字色加深，压在带色小底上也看得清 */
+:root:root:not([data-theme='dark']) .kp-badge > span { color: color-mix(in srgb, currentColor 74%, #2a1a08); }
+:root:root:not([data-theme='dark']) .topo-badge { color: color-mix(in srgb, var(--control-on) 66%, #17322e); }
+/* 指着的搜索结果：底色够了，不加粗 */
+:root:root:root .ui-cmc__item { font-weight: inherit; }
+:root:root .ui-cmc__item[aria-selected='true'] :is(.ui-cmc__hint, .ui-cmc__trail) { color: var(--text-secondary); }
+/* 悬停提示里的快捷键别太淡 */
+:root:root [data-slot='tooltip-content'] .opacity-60 { opacity: 0.85; }
+/* 市场收成窄条时没有文字可划线，跟活动栏一样用一圈黄 */
+:root:root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page']::after { display: none; }
+:root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page'] > svg { outline: 2px solid var(--isl-focus); outline-offset: 2px; border-radius: 42%; }
+/* 返回按钮只占自己的宽度 */
+:root:root .k-back { width: fit-content; padding-inline: 10px 14px; border-radius: var(--radius-pill); }
+/* ===== 77 结束 ===== */
