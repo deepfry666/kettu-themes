@@ -1,0 +1,162 @@
+/* 行尾的小图案和侧栏一致：红旗等你处理，大头菜在干活，信封有新东西 */
+:scope {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 16px;
+  color: var(--text-secondary);
+  font-size: calc(12px * var(--ui-scale));
+  text-align: left;
+  cursor: default;
+}
+:scope:hover {
+  background: var(--hover);
+}
+:scope[data-selected] {
+  background: var(--bg-selected);
+}
+.mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.mark[data-size='large'] {
+  width: 28px;
+  height: 28px;
+}
+.check {
+  position: absolute;
+  inset: 2px;
+  display: none;
+  place-items: center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-surface);
+}
+.check[aria-checked='true'] {
+  border-color: var(--control-on);
+  background: var(--control-on);
+  color: var(--on-fill);
+}
+:scope:hover .check,
+.check[aria-checked='true'] {
+  display: grid;
+}
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.line,
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.title {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.title[data-code='true'] {
+  font-family: var(--font-mono);
+}
+.badge {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--bg-subtle);
+  font-size: calc(11px * var(--ui-scale));
+}
+.facts {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.facts > * {
+  flex: none;
+}
+.facts > * + * {
+  position: relative;
+  padding-left: 8px;
+}
+.facts > * + *::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  content: '';
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+}
+[data-tone='danger'] { color: var(--danger); }
+[data-tone='waiting'] { color: var(--attention); font-weight: 600; }
+.time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.time[data-place='queue'] {
+  align-self: flex-start;
+}
+.buttons {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.buttons button {
+  height: calc(28px * var(--ui-scale));
+  padding: 0 13px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--button-secondary-bg, var(--bg-subtle));
+  font-weight: 700;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 700;
+}
+.buttons button:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+.buttons[data-place='queue'] button[data-main='true'] {
+  background: var(--primary-from);
+  color: var(--primary-foreground);
+}
+.buttons button[data-danger='true'] {
+  color: var(--danger);
+}
+.buttons button[aria-disabled='true'] {
+  opacity: 0.5;
+}
+/* Narrow, the name keeps its room: the buttons show while the row is pointed at. */
+@container (max-width: 300px) {
+  .time,
+  .buttons {
+    display: none;
+  }
+  :scope:is(:hover, :focus-within) .buttons {
+    display: flex;
+  }
+}
+.state { display: grid; flex: none; place-items: center; width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); }
+.state:empty { display: none; }
+.state > * { width: 100%; height: 100%; object-fit: contain; }
+.state i { background: var(--isl-run, none) center / contain no-repeat; }
+:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .state i { background-image: var(--isl-run-still, none); }

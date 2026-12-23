@@ -1,0 +1,15 @@
+<div class="head" k-if="titled || described || closable">
+  <img class="badge" k-if="danger" src="assets/icons/ui/trash.svg" alt="" />
+  <img class="badge" k-if="!danger && trust" src="assets/icons/ui/shield-check.svg" alt="" />
+  <img class="badge" k-if="!danger && !trust && kind == 'alert'" src="assets/icons/ui/message-question.svg" alt="" />
+  <div class="text">
+    <k-part class="title" name="title" />
+    <k-part class="description" name="description" />
+  </div>
+  <k-part name="tools" />
+  <k-part name="close" />
+</div>
+<div class="body" data-own="{own}" data-empty="{empty}" data-actions="{actions}">
+  <k-part class="content" name="body" />
+</div>
+<k-part class="foot" k-if="actions" name="footer" />

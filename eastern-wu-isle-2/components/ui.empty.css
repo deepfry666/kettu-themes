@@ -1,0 +1,7 @@
+/* 每个空页面都有一幅小景；画哪一幅由所在的页面定，写在 theme.css 的 --isl-empty */
+:scope { gap: 5px; padding: 24px; color: var(--text-secondary); font-size: var(--text-small); text-align: center; text-wrap: balance; }
+:scope[data-card] { margin-top: 16px; padding: 34px 24px; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); }
+.art { width: min(128px, 60%); height: 88px; margin: 0 auto 6px; background: var(--isl-empty, var(--isl-art-bottle, none)) center / contain no-repeat; }
+.title { color: var(--text-primary); font-size: var(--text-ui); font-weight: 700; }
+.text { max-width: calc(360px * var(--ui-scale)); }
+.actions { gap: 8px; margin-top: 10px; }

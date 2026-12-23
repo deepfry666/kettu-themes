@@ -1,0 +1,14 @@
+<span class="icon">
+  <img k-if="tone == 'success'" src="assets/icons/ui/state-ok.svg" alt="" />
+  <img k-if="tone == 'warning'" src="assets/icons/ui/bell.svg" alt="" />
+  <img k-if="tone == 'error'" src="assets/icons/ui/state-fail.svg" alt="" />
+  <img k-if="tone == 'info'" src="assets/scene/letter.svg" alt="" />
+  <k-part k-if="tone == 'loading' || tone == 'plain'" name="icon" />
+</span>
+<div class="text">
+  <div class="title">{title}</div>
+  <div class="more" k-if="description">{description}</div>
+</div>
+<k-each of="buttons" as="button"><button class="do" k-action="{button.id}">{button.label}</button></k-each>
+<button class="close" k-action="close" aria-label="{closeLabel}"><k-icon name="Cancel01" size="12" width="2.4" /></button>
+<k-part name="timer" class="timer" />

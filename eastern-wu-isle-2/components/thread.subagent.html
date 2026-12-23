@@ -1,0 +1,11 @@
+<button class="row" k-action="open" data-state="{state}">
+  <span class="who"><k-part name="agent" size="20" /></span>
+  <span class="words"><b>{name}</b><span class="about" k-if="about">{about}</span></span>
+  <span class="meta" k-if="meta">{meta}</span>
+  <img class="mark" k-if="state == 'waiting'" src="assets/run/flag-still.webp" alt="" />
+  <img class="mark" k-if="state == 'failed'" src="assets/icons/ui/state-fail.svg" alt="" />
+  <img class="mark" k-if="state == 'done'" src="assets/icons/ui/state-ok.svg" alt="" />
+  <img class="mark" k-if="state == 'stopped'" src="assets/icons/ui/state-stopped.svg" alt="" />
+  <i class="mark run" k-if="state == 'running'"></i>
+  <k-icon class="chevron" name="ArrowRight01" size="15" />
+</button>

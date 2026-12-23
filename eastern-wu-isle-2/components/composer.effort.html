@@ -1,0 +1,11 @@
+<div class="top"><span class="label">{label}</span><b>{level}</b></div>
+<div class="sea" aria-hidden="true" style="--count: {count}; --index: {index}" data-tier="{count > 1 ? index * 4 / (count - 1) : 2 | round}" data-name="{level | lower}">
+  <i class="wave back"></i>
+  <k-each of="levels" as="step"><i class="buoy" data-passed="{step.passed}" style="left: {(index + 0.5) / count * 100}%"></i></k-each>
+  <span class="ship"><i></i></span>
+  <i class="wave"></i>
+</div>
+<div class="levels" style="--count: {count}; --index: {index}">
+  <span class="thumb"></span>
+  <k-each of="levels" as="step"><button class="level" k-action="{step.id}" data-chosen="{step.chosen}" data-many="{count > 5}">{step.name}</button></k-each>
+</div>

@@ -1,0 +1,14 @@
+<div class="top">
+  <img k-if="id == 'review'" src="assets/icons/ui/bell.svg" alt="" />
+  <img k-if="id == 'live'" src="assets/icons/ui/activity.svg" alt="" />
+  <img k-if="id == 'computers'" src="assets/icons/ui/computer.svg" alt="" />
+  <img k-if="id == 'limits'" src="assets/icons/ui/gauge.svg" alt="" />
+  <span>{title}</span>
+  <i class="dot" k-if="tone == 'waiting' || tone == 'danger' || tone == 'new'" data-tone="{tone}"></i>
+</div>
+<div class="value"><b data-tone="{tone}">{value}</b> <span k-if="unit">{unit}</span></div>
+<span class="gauge" k-if="id == 'limits' && percent != null"><i class="fill" data-level="{tone == 'danger' ? 'full' : tone == 'waiting' ? 'high' : 'ok'}" style="width: {percent}%"></i></span>
+<div class="meters" k-if="meters.length > 0">
+  <k-each of="meters" as="meter"><span>{meter.label}</span><k-bar value="{meter.percent / 100}" height="9" level="{meter.percent > 90 ? 'full' : meter.percent > 75 ? 'high' : 'ok'}" /></k-each>
+</div>
+<div class="detail" k-if="meters.length == 0" title="{detail}">{detail}</div>

@@ -1,0 +1,41 @@
+/* 推理强度是一片海：档位越高，船越大、浪越急。拖动、方向键都由 Kettu 管 */
+:scope { display: grid; gap: 7px; padding: 6px 8px 8px; touch-action: none; }
+.top { display: flex; align-items: baseline; justify-content: space-between; color: var(--text-secondary); }
+.top b { color: var(--text-primary); font-weight: 800; }
+.sea {
+  --ship: var(--isl-ship-sail); --w: 34px; --h: 24px; --wave: var(--isl-wave-medium); --ww: 44px; --deep: 23px; --speed: 6.5s; --tilt: 1.6deg; --water: #22c0b4;
+  position: relative;
+  height: calc(62px * var(--ui-scale));
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 67% 27%, var(--sun) 0 8px, transparent 9px), linear-gradient(var(--isl-sky-a, #a9ddf2), var(--isl-sky-c, #f2fbf3));
+  --sun: #ffe6a0;
+}
+:scope[data-mode='dark'] .sea { --sun: #f4e2b0; }
+.sea:is([data-tier='0'], [data-name='low'], [data-name='低']) { --ship: var(--isl-ship-raft); --w: 27px; --h: 20px; --wave: var(--isl-wave-low); --ww: 60px; --deep: 20px; --speed: 10s; --tilt: 0.7deg; --water: #2ec9bb; }
+.sea:is([data-tier='3'], [data-name='high'], [data-name='高']) { --ship: var(--isl-ship-ketch); --w: 41px; --h: 30px; --wave: var(--isl-wave-high); --ww: 42px; --deep: 25px; --speed: 4.8s; --tilt: 2.4deg; --water: #27aeb6; }
+.sea:is([data-name='xhigh'], [data-name='extra'], [data-name='extra high'], [data-name='很高'], [data-name='极高']) { --ship: var(--isl-ship-steamer); --w: 50px; --h: 32px; --wave: var(--isl-wave-xhigh); --ww: 46px; --deep: 26px; --speed: 3.6s; --tilt: 3deg; --water: #2b9cb8; }
+.sea:is([data-tier='4']:not([data-name='high'], [data-name='高']), [data-name='max'], [data-name='最高']) { --ship: var(--isl-ship-liner); --w: 60px; --h: 32px; --wave: var(--isl-wave-max); --ww: 52px; --deep: 28px; --speed: 2.8s; --tilt: 3.4deg; --water: #2f8fbc; }
+.sea[data-name='medium'], .sea[data-name='中'] { --ship: var(--isl-ship-sail); --w: 34px; --h: 24px; --wave: var(--isl-wave-medium); --ww: 44px; --deep: 23px; --speed: 6.5s; --tilt: 1.6deg; --water: #22c0b4; }
+.sea[data-name='ultra'] { --ship: var(--isl-ship-airship); --w: 62px; --h: 29px; --wave: var(--isl-wave-ultra); --ww: 56px; --deep: 26px; --speed: 2.3s; --water: #5f7bc4; }
+.wave { position: absolute; right: calc(var(--ww) * -1); bottom: 0; left: 0; height: calc(var(--deep) * var(--ui-scale)); background: var(--water); -webkit-mask: var(--wave) 0 0 / var(--ww) 46px repeat-x; mask: var(--wave) 0 0 / var(--ww) 46px repeat-x; transition: height 0.35s, background-color 0.35s; }
+.wave.back { height: calc((var(--deep) + 5px) * var(--ui-scale)); opacity: 0.45; }
+.ship { position: absolute; bottom: calc((var(--deep) - 7px) * var(--ui-scale)); left: calc((var(--index) + 0.5) / var(--count) * 100%); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.ship i { display: block; width: 100%; height: 100%; background: var(--ship) center bottom / contain no-repeat; transform-origin: 50% 90%; }
+.buoy { position: absolute; bottom: calc((var(--deep) - 5px) * var(--ui-scale)); width: 6px; height: 9px; margin-left: -3px; border-radius: 3px 3px 2px 2px; background: linear-gradient(#fffdf4 40%, #c8bfa8 40%); }
+.buoy[data-passed='true'] { background: linear-gradient(#fffdf4 40%, #ef7f62 40%); }
+.levels { position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); padding: 2px; border-radius: 99px; background: var(--bg-subtle); }
+.thumb { position: absolute; inset: 2px auto 2px 2px; width: calc((100% - 4px) / var(--count)); border-radius: 99px; background: var(--isl-mark, var(--bg-selected)); transform: translateX(calc(var(--index) * 100%)); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.level { position: relative; height: calc(24px * var(--ui-scale)); padding: 0 3px; overflow: hidden; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-small); font-weight: 500; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.level[data-many='true'] { padding: 0; font-size: calc(10.5px * var(--ui-scale)); }
+.level:focus-visible { border-radius: 99px; outline: 2px solid var(--focus); outline-offset: -2px; }
+.level:hover { color: var(--text-primary); }
+.level[data-chosen='true'] { color: var(--text-primary); font-weight: 800; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .wave { animation: roll var(--speed) linear infinite; }
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .wave.back { animation-duration: calc(var(--speed) * 1.7); animation-direction: reverse; }
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .ship i { animation: rock calc(var(--speed) * 0.55) ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .ship, .wave, .thumb { transition: none; } }
+@keyframes roll { to { transform: translateX(calc(var(--ww) * -1)); } }
+@keyframes rock { from { transform: rotate(calc(var(--tilt) * -1)); } to { transform: translateY(-2px) rotate(var(--tilt)); } }

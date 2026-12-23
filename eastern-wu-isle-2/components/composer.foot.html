@@ -1,0 +1,29 @@
+<div class="row">
+  <k-part name="place" />
+  <k-part name="branch" />
+  <span class="error" k-if="error" role="alert" title="{error}">{error}</span>
+  <k-part name="plugins" />
+  <k-space />
+  <k-part class="mode" name="mode" />
+  <button class="link" k-if="speed" k-action="speed" k-fold="2">
+    <img src="assets/icons/ui/gauge.svg" alt="" />
+    <span>{speed.rate | round}<small> tok/s</small></span>
+  </button>
+  <button class="link" k-if="cache" k-action="cache" data-state="{cache.state}" k-fold="3">
+    <k-ring k-if="cache.state != 'expired'" value="{cache.left / cache.ttl}" size="15" width="3" level="{cache.state == 'ending' ? 'high' : 'ok'}" />
+    <img k-if="cache.state == 'expired'" src="assets/icons/ui/timer.svg" alt="" />
+    <span k-if="cache.state != 'expired'">{cache.left | clock}</span>
+  </button>
+  <button class="link meters" k-if="context || tightest" k-action="usage">
+    <span class="meter" k-if="tightest" data-level="{tightest.level}" k-fold="4">
+      <span class="word">{tightest.label}</span>
+      <span class="gauge" style="width: 44px"><i class="fill" data-level="{tightest.level}" style="width: {tightest.used}%"></i></span>
+      <b>{tightest.used | percent}</b>
+    </span>
+    <span class="meter" k-if="context" data-level="{context.level}">
+      <img src="assets/icons/ui/brain.svg" alt="" />
+      <span class="gauge" k-fold="1" style="width: 30px"><i class="fill" data-level="{context.level}" style="width: {context.percent}%"></i></span>
+      <b>{context.percent | percent}</b>
+    </span>
+  </button>
+</div>

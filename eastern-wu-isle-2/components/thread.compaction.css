@@ -1,0 +1,9 @@
+/* 收拾行李：前面的对话打包收好，一条虚线隔开 */
+.line { display: flex; align-items: center; gap: 12px; color: var(--thread-muted); font-size: var(--text-small); }
+.line i { flex: 1; height: 3px; background: radial-gradient(circle, var(--border-strong) 1.3px, transparent 1.7px) center / 9px 3px repeat-x; }
+.words { display: inline-flex; align-items: center; gap: 7px; height: calc(30px * var(--ui-scale)); padding: 0 13px 0 6px; border: 0; border-radius: 99px; background: var(--bg-surface); box-shadow: var(--isl-lift, 0 1px 3px rgba(91, 58, 30, 0.22)); color: var(--thread-ink); font: inherit; font-weight: 600; }
+.words img { width: calc(20px * var(--ui-scale)); height: calc(20px * var(--ui-scale)); }
+button.words:hover { background: var(--bg-selected); }
+[data-state='failed'] { color: var(--danger); }
+.summary { margin-top: 10px; padding: 14px 20px; border-radius: 20px; background: var(--bg-surface); box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); }
+.summary b { display: block; margin-bottom: 4px; font-weight: 800; }

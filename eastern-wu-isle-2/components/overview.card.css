@@ -1,0 +1,22 @@
+:scope { --k-ok: var(--isl-gauge, #74bd45); --k-mid: #edb843; --k-high: #ec9440; --k-full: #e2604e; --k-track: var(--isl-gauge-track, rgba(110, 78, 36, 0.17)); display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); color: var(--text-secondary); font-size: calc(12px * var(--ui-scale)); text-align: left; transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
+:scope:is(button):hover { transform: translateY(-2px); }
+:scope:focus-visible { outline: var(--border-width-focus) solid var(--focus); outline-offset: 2px; }
+.top, .value { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.top { color: var(--text-primary); font-weight: 600; }
+.top img { width: calc(22px * var(--ui-scale)); height: calc(22px * var(--ui-scale)); }
+.dot { width: 9px; height: 9px; margin-left: auto; border-radius: 50%; background: var(--attention-dot); }
+.dot[data-tone='danger'] { background: var(--danger); }
+.dot[data-tone='new'] { background: var(--control-on); }
+.value { align-items: baseline; }
+.value b { color: var(--text-primary); font-size: calc(23px * var(--ui-scale)); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.value b[data-tone='danger'] { color: var(--danger); }
+.value span, .detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail, .meters { margin-top: auto; }
+.meters { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 5px 9px; font-size: calc(11.5px * var(--ui-scale)); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { :scope { transition: none; } }
+.gauge { display: flex; flex: none; height: 9px; overflow: hidden; border-radius: 99px; background: var(--k-track); }
+.fill { min-width: 9px; border-radius: 99px; background: var(--k-ok); }
+.fill[data-level='mid'] { background: var(--k-mid); }
+.fill[data-level='high'] { background: var(--k-high); }
+.fill[data-level='full'] { background: var(--k-full); }
+.fill[style*='width: 0%'] { min-width: 0; }

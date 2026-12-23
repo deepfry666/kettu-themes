@@ -3703,3 +3703,15 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 四张小卡片各有底色，外面不再垫一整条白底 */
 :root:root:root [data-kettu-slot='usage-chart'][data-kc='usage.totals'] { background: none !important; box-shadow: none !important; }
 /* ===== 102 结束 ===== */
+
+/* ===== 103. 二代：给部件用的画 ===== */
+:root:root { --isl-ship-raft: url('assets/scene/ship-raft.svg'); --isl-ship-sail: url('assets/scene/ship-sail.svg'); --isl-ship-ketch: url('assets/scene/ship-ketch.svg'); --isl-ship-steamer: url('assets/scene/ship-steamer.svg'); --isl-ship-liner: url('assets/scene/ship-liner.svg'); --isl-ship-airship: url('assets/scene/ship-airship.svg'); --isl-wave-low: url('assets/scene/wave-low.svg'); --isl-wave-medium: url('assets/scene/wave-medium.svg'); --isl-wave-high: url('assets/scene/wave-high.svg'); --isl-wave-xhigh: url('assets/scene/wave-xhigh.svg'); --isl-wave-max: url('assets/scene/wave-max.svg'); --isl-wave-ultra: url('assets/scene/wave-ultra.svg'); }
+/* 空页面画哪一幅：看它在哪个页面里 */
+:root:root { --isl-empty: var(--isl-art-bottle); }
+:root:root [data-kettu-region='overview'] { --isl-empty: var(--isl-art-hammock); }
+:root:root [data-kettu-region='routines'] { --isl-empty: var(--isl-art-bell); }
+:root:root :is([data-kettu-region='artifacts'], [data-kettu-region='bot'], [data-kettu-region='settings']) { --isl-empty: var(--isl-art-sprout); }
+:root:root :is([data-kettu-region='usage'], [data-kettu-region='search'], [data-kettu-region='marketplace'], [data-kettu-region='remote-desktop']) { --isl-empty: var(--isl-art-telescope); }
+:root:root [data-kettu-region='side-panel'] { --isl-empty: var(--isl-art-chest); }
+:root:root [data-kc='ui.empty']::before { display: none !important; }
+/* ===== 103 结束 ===== */
