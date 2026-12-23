@@ -3649,17 +3649,18 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* ===== 100. 二代：草地 =====
  * 路牌和小屋在 components/ 里画，这里只画它们脚下的草地。
  */
-:root:root { --isl-lawn: #d8e7b2; --isl-lawn-deep: #c8dc9d; }
-:root:root[data-theme='dark'] { --isl-lawn: #2f3d28; --isl-lawn-deep: #394a30; }
+:root:root { --isl-lawn: #dcebb6; --isl-lawn-deep: #cfe2a2; --isl-lawn-top: url('assets/scene/lawn-top-light.svg'); --isl-lawn-foot: url('assets/scene/lawn-foot-light.svg'); }
+:root:root[data-theme='dark'] { --isl-lawn: #34472f; --isl-lawn-deep: #2c3d29; --isl-lawn-top: url('assets/scene/lawn-top-dark.svg'); --isl-lawn-foot: url('assets/scene/lawn-foot-dark.svg'); }
 :root:root .ui-as.ui-as .ui-as-chat-folder__chats:not(:empty) {
-  margin: 0 4px 8px;
-  padding: 16px 4px 6px;
+  margin: 0 4px 10px;
+  padding: calc(24px * var(--ui-scale)) 4px calc(22px * var(--ui-scale));
   border: 0;
-  border-radius: 22px;
-  background: radial-gradient(circle at 96% 20px, var(--isl-lawn-deep) 0 20px, transparent 21px), radial-gradient(circle at 24px 100%, var(--isl-lawn-deep) 0 26px, transparent 27px), var(--isl-lawn);
+  border-radius: 24px;
+  corner-shape: squircle;
+  background: var(--isl-lawn-top) no-repeat right 6px top 0 / auto calc(26px * var(--ui-scale)), var(--isl-lawn-foot) repeat-x left bottom / auto calc(24px * var(--ui-scale)), linear-gradient(var(--isl-lawn), var(--isl-lawn-deep));
 }
 /* 路牌插在草地上沿。收缩量放在路牌这一行，折叠动画裁切时不会切到草地 */
-:root:root .ui-as.ui-as .ui-as-chat-folder-row:has(> [data-kc='sidebar.project'][data-open]) { z-index: 1; margin-bottom: calc(-18px * var(--ui-scale)); }
+:root:root .ui-as.ui-as .ui-as-chat-folder-row:has(> [data-kc='sidebar.project'][data-open]) { z-index: 1; margin-bottom: calc(-20px * var(--ui-scale)); }
 /* ===== 100 结束 ===== */
 
 /* ===== 101. 二代：会话页 =====

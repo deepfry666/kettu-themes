@@ -1,24 +1,34 @@
 <span class="home" data-agent="{agent}" data-status="{status}">
-  <svg viewBox="0 0 46 42" aria-hidden="true">
-    <g k-if="status == 'running'">
-      <circle class="puff" cx="34" cy="6" r="3.6" />
-      <circle class="puff late" cx="34" cy="6" r="3" />
-    </g>
-    <rect class="brick" x="31" y="8" width="6" height="11" rx="1.5" />
-    <rect class="wall" x="8" y="19" width="30" height="20" rx="4" />
-    <path class="roof" d="M4.500 21.500 20.800 7.200a3.400 3.400 0 0 1 4.400 0L41.500 21.500a2 2 0 0 1-1.300 3.500H5.800a2 2 0 0 1-1.300-3.500Z" />
-    <rect class="window" x="26" y="28" width="8.500" height="7" rx="2" />
-    <path class="frame" d="M30.250 28v7M26 31.500h8.500" />
+  <svg viewBox="0 0 60 52" aria-hidden="true">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.3"><stop class="wall-a" offset="0.45" /><stop class="wall-b" offset="1" /></linearGradient>
+      <linearGradient id="roof" x1="0.2" y1="0" x2="0.6" y2="1"><stop class="roof-a" offset="0" /><stop class="roof-b" offset="1" /></linearGradient>
+    </defs>
+    <ellipse class="shade" cx="32" cy="47" rx="25" ry="3.4" />
+    <path class="brick" d="M39 8.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V18h-8Z" />
+    <path class="brick-top" d="M38 6.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 0 3.5h-7A1.5 1.5 0 0 1 38 7Z" />
+    <path fill="url(#wall)" d="M13 24h38v20a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3Z" />
+    <path class="eave" d="M13 27h38v4.5H13Z" />
+    <path class="door" d="M38 47V37.5a4.5 4.5 0 0 1 9 0V47Z" />
+    <circle class="knob" cx="44.6" cy="41.5" r="0.9" />
+    <rect class="sill" x="23" y="32.5" width="11" height="10" rx="2.6" />
+    <rect class="window" x="24.5" y="34" width="8" height="7" rx="1.4" />
+    <path class="frame" d="M28.5 34v7M24.5 37.5h8" />
+    <path fill="url(#roof)" d="M6.8 25.3 20.6 10.4A5 5 0 0 1 24.3 8.8h16.2a5 5 0 0 1 3.9 1.9l11.3 14.6c1.5 2 .6 4.2-1.9 4.2H8.7c-2.6 0-3.7-2.3-1.9-4.2Z" />
+    <path class="tile" d="M15.5 18.6q3 2.6 6 0t6 0 6 0 6 0 6 0 5 -.6M10.8 24q3 2.6 6 0t6 0 6 0 6 0 6 0 6 0 6 0" />
+    <path class="shine" d="M12.5 21.8 21.8 11.8a3.5 3.5 0 0 1 2.6-1.2h7" />
     <g k-if="status == 'waiting'">
-      <path class="pole" d="M43 39V14" />
-      <path class="flag" d="M43 13 31 17.500l12 5Z" />
+      <path class="pole" d="M22 12V-1" />
     </g>
     <g k-if="status == 'unread'">
-      <rect class="letter" x="31" y="30.500" width="13.500" height="9.500" rx="2" />
-      <path class="fold-line" d="m32 32.500 5.750 4 5.750-4" />
+      <rect class="letter" x="38" y="33" width="20" height="14" rx="2.6" />
+      <path class="fold-line" d="m39.5 35.3 8.5 6 8.5-6" />
+      <circle class="seal" cx="48" cy="41.3" r="2.4" />
     </g>
   </svg>
-  <k-part class="mark" name="agent" size="14" />
+  <span class="smoke" k-if="status == 'running'"><img src="assets/run/smoke.webp" alt="" /><img class="still" src="assets/run/smoke-still.webp" alt="" /></span>
+  <span class="flag" k-if="status == 'waiting'"><img src="assets/run/flag.webp" alt="" /><img class="still" src="assets/run/flag-still.webp" alt="" /></span>
+  <span class="mark"><k-part name="agent" size="13" /></span>
 </span>
 <span class="text">
   <span class="first">

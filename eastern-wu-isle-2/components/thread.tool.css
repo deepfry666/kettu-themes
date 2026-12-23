@@ -36,7 +36,7 @@
 .said + .time { margin-left: 0; }
 .said { margin-left: auto; padding: 1px 9px; border-radius: 10px; background: var(--bg-subtle); font-weight: 700; }
 .chevron { flex: none; color: var(--thread-faint); }
-/* 正在走的这一站：荧光笔划过，站牌轻轻跳 */
+/* 正在走的这一站：荧光笔划过 */
 [data-status='running'] .head { background: color-mix(in srgb, var(--bg-selected) 62%, var(--bg-surface)); color: var(--text-primary); }
 [data-status='running'] :is(.name, .time) { color: var(--text-primary); }
 [data-status='error'] .said { background: var(--danger-tint); color: var(--danger); }
@@ -44,6 +44,3 @@
 [data-status='cancelled'] .stop { filter: saturate(0.3); opacity: 0.7; }
 .pictures { flex: none; margin-left: 4px; }
 .body { margin: 2px 8px 10px calc(8px + 36px * var(--ui-scale)); overflow: hidden; border-radius: 14px; background: var(--bg-code-block); }
-:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope [data-status='running'] .stop { animation: hop 1.6s ease-in-out infinite; }
-@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { :root :scope [data-status='running'] .stop { animation: none !important; } }

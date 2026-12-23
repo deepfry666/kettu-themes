@@ -6,7 +6,7 @@ Needs Kettu 0.1.98 or later, whose themes can draw parts of the interface themse
 
 Drawn so far:
 
-- Sessions are cabins: the chimney smokes while an agent works, a flag goes up when it waits for you, a letter lies at the door when there is something to read. The roof follows the agent
+- Sessions are cabins: the chimney smokes while an agent works, a flag goes up when it waits for you, a letter lies at the door when there is something to read. The roof follows the agent, and idle sessions are smaller cabins with the lights out
 - Projects are lawns with a wooden signpost
 - Bots stand beside a speech bubble that says what they are doing
 - Replies carry a name tag with the agent's name

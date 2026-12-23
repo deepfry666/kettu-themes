@@ -6,8 +6,8 @@
   align-items: center;
   gap: 7px;
   min-width: 0;
-  min-height: calc(40px * var(--ui-scale));
-  padding: 1px 8px 1px max(4px, calc(var(--indent, 6px) - 26px));
+  min-height: calc(34px * var(--ui-scale));
+  padding: 2px 8px 2px max(4px, calc(var(--indent, 6px) - 26px));
   border-radius: 14px;
   color: var(--sidebar-item-fg);
   font-size: var(--text-ui);
@@ -28,47 +28,68 @@
 :scope[data-selected] {
   background: var(--row-picked);
 }
-:scope[data-away] .home {
-  filter: saturate(0.35);
-  opacity: 0.7;
-}
-:scope:focus-visible {
-  outline: var(--border-width-focus) solid var(--ring);
-  outline-offset: -2px;
-}
+:scope[data-away] .home { filter: saturate(0.35); opacity: 0.7; }
+:scope:focus-visible { outline: var(--border-width-focus) solid var(--ring); outline-offset: -2px; }
 
+/* 活跃的是大屋，闲着的缩成矮屋、熄灯，一屏能多看几条 */
 .home {
-  --roof: #f0a27e;
+  --roof: #ef9f7b;
+  --roof-deep: #d97b58;
   position: relative;
   flex: none;
-  width: calc(40px * var(--ui-scale));
-  height: calc(36px * var(--ui-scale));
+  width: calc(46px * var(--ui-scale));
+  height: calc(40px * var(--ui-scale));
 }
-.home[data-agent^='codex'] { --roof: #74cdb5; }
-.home[data-agent^='gemini'], .home[data-agent^='deepseek'] { --roof: #9dadf3; }
-.home[data-agent^='kimi'] { --roof: #86c5dd; }
-.home[data-agent^='copilot'], .home[data-agent^='qwen'] { --roof: #c6a4ef; }
-.home[data-agent^='opencode'], .home[data-agent^='grok'] { --roof: #b3b09f; }
-.home svg { display: block; width: 100%; height: 100%; }
-.roof { fill: var(--roof); }
-.brick { fill: #a9683f; }
-.wall { fill: #fff3d3; }
-.window { fill: #8a9aa0; }
-.frame { fill: none; stroke: #fff3d3; stroke-width: 1.2; }
-.home:is([data-status='running'], [data-status='waiting'], [data-status='unread'], [data-status='background'], [data-status='starting']) .window { fill: #ffcf3f; }
-.puff { fill: #fffdf4; stroke: #d9ccae; stroke-width: 0.8; opacity: 0.9; }
-.puff.late { opacity: 0; }
+.home[data-agent^='codex'] { --roof: #7fd3bc; --roof-deep: #4dae96; }
+.home[data-agent^='gemini'], .home[data-agent^='deepseek'] { --roof: #a9b8f7; --roof-deep: #7f90e0; }
+.home[data-agent^='kimi'] { --roof: #93cfe6; --roof-deep: #5fa9c8; }
+.home[data-agent^='copilot'], .home[data-agent^='qwen'] { --roof: #cdaef2; --roof-deep: #a883d8; }
+.home[data-agent^='opencode'], .home[data-agent^='grok'] { --roof: #c2bfae; --roof-deep: #98947f; }
+.home:is([data-status=''], [data-status='expiring']) { width: calc(46px * var(--ui-scale)); height: calc(30px * var(--ui-scale)); }
+.home > svg:first-child { display: block; overflow: visible; width: 100%; height: 100%; }
+.shade { fill: #3f6a35; opacity: 0.2; }
+.wall-a { stop-color: #fff8e4; }
+.wall-b { stop-color: #f0dcb2; }
+.roof-a { stop-color: var(--roof); }
+.roof-b { stop-color: var(--roof-deep); }
+.eave { fill: #8a5f3c; opacity: 0.2; }
+.tile { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; opacity: 0.32; }
+.shine { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: 0.5; }
+.brick { fill: #b0704c; }
+.brick-top { fill: #c98a63; }
+.door { fill: #a86f45; }
+.knob { fill: #ffd968; }
+.sill { fill: #c6925f; }
+.window { fill: #93aab0; }
+:scope[data-mode='dark'] .window { fill: #56686f; }
+.frame { fill: none; stroke: #fff8e4; stroke-width: 1.1; }
+:scope[data-mode] .home:is([data-status='running'], [data-status='waiting'], [data-status='unread'], [data-status='background'], [data-status='starting']) .window { fill: #ffd34d; }
+/* 炊烟和旗子是小动图：样式动画会让整个窗口每一帧都重算 */
+.smoke, .flag { position: absolute; }
+.smoke { top: calc(-16px * var(--ui-scale)); left: 63%; width: calc(17px * var(--ui-scale)); }
+.flag { top: calc(-3px * var(--ui-scale)); left: calc(37% + 0.5px); width: calc(15px * var(--ui-scale)); }
+:is(.smoke, .flag) img { display: block; width: 100%; }
+:is(.smoke, .flag) .still { display: none; }
 .pole { fill: none; stroke: #8a5f3c; stroke-width: 2.2; stroke-linecap: round; }
-.flag { fill: #e0604a; transform-box: fill-box; transform-origin: 100% 50%; }
-.letter { fill: #fffdf4; stroke: #c08c56; stroke-width: 1.2; }
-.fold-line { fill: none; stroke: #c08c56; stroke-width: 1.2; }
-/* 智能体的标志挂在门的位置 */
+.letter { fill: #fffdf4; stroke: #c9a06f; stroke-width: 1.3; }
+.fold-line { fill: none; stroke: #c9a06f; stroke-width: 1.3; stroke-linejoin: round; }
+.seal { fill: #e5594a; }
+:scope[data-mode='dark'] .wall-a { stop-color: #dcccaa; }
+:scope[data-mode='dark'] .wall-b { stop-color: #ab9770; }
+:scope[data-mode='dark'] .home { filter: brightness(0.93); }
+:scope[data-mode='dark'] .shade { fill: #000; opacity: 0.3; }
+/* 智能体的标志是门口的圆招牌 */
 .mark {
   position: absolute;
-  left: calc(9.5px * var(--ui-scale));
-  bottom: calc(3px * var(--ui-scale));
+  left: 0;
+  bottom: 0;
   display: grid;
   place-items: center;
+  width: calc(18px * var(--ui-scale));
+  height: calc(18px * var(--ui-scale));
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2.5px rgba(61, 42, 20, 0.3);
 }
 
 .text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
@@ -133,21 +154,11 @@ em {
 :scope:is(:hover, :focus-visible, :has([data-popup-open])):not([data-selecting], :has([data-kc-action='archive'])) .text { margin-right: calc(26px * var(--ui-scale)); }
 :scope:is(:hover, :focus-visible, :has([data-popup-open])) .tools { opacity: 1; pointer-events: auto; }
 
-/* 只有干活和等你的小屋会动；窗口失焦、页面隐藏、减弱动态效果时停住 */
-@media (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .puff {
-    animation: puff 2.6s ease-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .puff.late { animation-delay: -1.3s; }
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .flag { animation: flag 1.4s ease-in-out infinite; }
+/* 窗口失焦、页面隐藏、减弱动态效果时换成静止的 */
+:root:is([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope :is(.smoke, .flag) img { display: none; }
+:root:is([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope :is(.smoke, .flag) .still { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  :scope :is(.smoke, .flag) img { display: none; }
+  :scope :is(.smoke, .flag) .still { display: block; }
 }
-@keyframes puff {
-  0% { transform: translateY(5px) scale(0.4); opacity: 0; }
-  30% { opacity: 0.95; }
-  100% { transform: translate(4px, -4px) scale(1.15); opacity: 0; }
-}
-@keyframes flag { 50% { transform: rotate(8deg) scaleX(0.92); } }
-
 .end:empty { display: none; }

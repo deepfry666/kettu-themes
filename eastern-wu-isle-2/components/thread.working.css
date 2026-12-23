@@ -31,7 +31,7 @@
 b { overflow: hidden; font-size: calc(14px * var(--ui-scale)); font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
 .count { display: flex; gap: 10px; color: var(--text-secondary); font-size: calc(12.5px * var(--ui-scale)); font-variant-numeric: tabular-nums; white-space: nowrap; }
 :root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .art[data-art='run'] { background-image: var(--isl-run-still, none); }
-:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .art[data-art='bell'] { transform-origin: 50% 90%; animation: ring 1.8s ease-in-out infinite; }
+:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .art[data-art='bell'] { transform-origin: 50% 90%; animation: ring 1.8s ease-in-out 3; }
 @keyframes ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } }
 @media (prefers-reduced-motion: reduce) {
   :root :scope .art[data-art='bell'] { animation: none !important; }
