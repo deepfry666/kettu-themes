@@ -209,7 +209,7 @@
 :root:root .ui-as-icon-btn:active:not(:disabled) { transform: scale(0.94); }
 :root:root .ui-as-chat-row__tool { border-radius: var(--radius); }
 /* 行尾的状态、时间跟悬停时的归档、文件夹的加号落在同一列 */
-:root:root .ui-as-chat-row .kettu-row-end { margin-right: 2px; }
+:root:root .ui-as-side .kettu-row-end { margin-right: calc(2px + 3.9px * (var(--ui-scale) - 1)); }
 
 
 /* ===== 2. 工作台纸张 ===== */
