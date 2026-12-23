@@ -6,8 +6,9 @@ A cozy island theme: daytime in light mode, night in dark mode.
 - 201 hand-drawn icons on pastel tiles, shared by light and dark
 - Matte surfaces with one set of soft shadows, wavy dividers and empty-state drawings
 - A boat sails along the composer while an agent works, and the thinking level picks which one: from a bottle and a paper boat to a liner and an airship (stops with Reduce motion)
+- While an agent works, the sidebar and thread show a turnip being pulled, or a balloon gift, a shaking tree or plain dots
 - Phone-style colored nav tiles, speech bubbles for the agent, yellow marker selection with a little hand, and a folded ribbon title
-- Eight options: accent, pattern, pattern strength, scenery, corners, code colors, density and system font
+- Eight options: accent, pattern, scenery, working animation, corners, code colors, density and system font
 - Rounded Chinese type, puffy superellipse dialogs and panels, one corner scale throughout
 - Every toggle animates: folders open and sprout, selections slide, pages float in
 - Built to stay light: typing and switching are not slowed, and looping motion pauses when the window or menu is not in use

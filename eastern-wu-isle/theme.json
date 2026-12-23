@@ -2,7 +2,7 @@
   "kettuTheme": 2,
   "name": "东吴孙友会 · Eastern Wu Isle",
   "author": "东吴孙友会",
-  "version": "3.4.2",
+  "version": "3.5.0",
   "license": "MIT",
   "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和哑光软影控件。",
   "preview": "assets/preview.png",
@@ -948,6 +948,29 @@
           }
         },
         {
+          "value": "faint",
+          "label": {
+            "zh-CN": "淡波点",
+            "en": "Faint dots"
+          },
+          "patch": {
+            "light": {
+              "backgrounds": {
+                "thread": {
+                  "opacity": 0.5
+                }
+              }
+            },
+            "dark": {
+              "backgrounds": {
+                "thread": {
+                  "opacity": 0.5
+                }
+              }
+            }
+          }
+        },
+        {
           "value": "leaves",
           "label": {
             "zh-CN": "落叶",
@@ -991,19 +1014,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "pattern-strength",
-      "type": "range",
-      "label": {
-        "zh-CN": "底纹浓度",
-        "en": "Pattern strength"
-      },
-      "default": 1,
-      "min": 0,
-      "max": 1,
-      "step": 0.05,
-      "target": "backgrounds.thread.opacity"
     },
     {
       "id": "scenery",
@@ -1150,6 +1160,64 @@
               "backgrounds": {
                 "window": null
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "choice",
+      "label": {
+        "zh-CN": "运行小动画",
+        "en": "Working animation"
+      },
+      "description": {
+        "zh-CN": "智能体干活时，侧边栏和会话里的小动画",
+        "en": "Shown in the sidebar and thread while an agent works"
+      },
+      "default": "turnip",
+      "choices": [
+        {
+          "value": "turnip",
+          "label": {
+            "zh-CN": "拔大头菜",
+            "en": "Turnip"
+          }
+        },
+        {
+          "value": "balloon",
+          "label": {
+            "zh-CN": "气球礼物",
+            "en": "Balloon gift"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.01
+            }
+          }
+        },
+        {
+          "value": "tree",
+          "label": {
+            "zh-CN": "摇树",
+            "en": "Shaking tree"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.02
+            }
+          }
+        },
+        {
+          "value": "dots",
+          "label": {
+            "zh-CN": "原来的圆点",
+            "en": "Plain dots"
+          },
+          "patch": {
+            "tokens": {
+              "blur-strong": 12.03
             }
           }
         }
