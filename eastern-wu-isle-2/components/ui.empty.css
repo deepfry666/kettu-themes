@@ -5,3 +5,7 @@
 .title { color: var(--text-primary); font-size: var(--text-ui); font-weight: 700; }
 .text { max-width: calc(360px * var(--ui-scale)); }
 .actions { gap: 8px; margin-top: 10px; }
+.actions { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+/* 网页的空白页把地址栏、带来登录和浏览器选择都放在这里，竖着排 */
+.actions:has(.kp-addr-row) { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+.actions .ksi-offer { width: 300px; max-width: 100%; }

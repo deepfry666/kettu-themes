@@ -8,7 +8,7 @@
     <k-part class="summary" name="summary" />
     <span class="said" k-if="said">{said}</span>
     <span class="time" k-if="seconds >= 1">{seconds < 60 ? (seconds | round(1)) : ''}{seconds < 60 ? 's' : (seconds | span)}</span>
-    <k-icon class="chevron" name="{open ? 'ArrowUp01' : 'ArrowDown01'}" size="12" />
+    <k-icon class="chevron" name="{open ? 'ArrowUp01' : 'ArrowDown01'}" size="14" />
   </div>
   <div class="head" k-if="!more">
     <span class="stop">

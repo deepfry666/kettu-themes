@@ -1,7 +1,9 @@
-"""线条类图标：分支、合并、issue 这些缩到 16 像素也要一眼认出。运行：python3 -I tools/eastern-wu-isle-2/icons.py
-图形用棕色粗线，圆点是深色描边的圈，不加阴影；圆点用奶白、黄、珊瑚红、青搭配，靠细描边分开。"""
-import pathlib
-OUT = pathlib.Path(__file__).resolve().parents[2] / 'eastern-wu-isle-2/assets/icons/ui'
+"""界面图标：缩到 16 像素、离远一点也要一眼认出。运行：python3 -I tools/eastern-wu-isle-2/icons.py
+1. 有图形的（文档、上传、信封……）取一代的画，去掉让边缘发虚的阴影，放大一点，外围加一圈棕色细边，浅色图形才不会糊进浅色底。
+2. 线条类（分支、合并、issue……）和一代画得不清楚的（网页、请求……）在这里重画：棕色粗线，圆点用奶白、黄、珊瑚红、青。"""
+import pathlib, re
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT, OLD = ROOT / 'eastern-wu-isle-2/assets/icons/ui', ROOT / 'eastern-wu-isle/assets/icons/ui'
 INK, CREAM, RED, SUN, SEA = '#5E4634', '#FFFDF2', '#F2705A', '#FFD54A', '#35B9A8'
 TILE = dict(teal=('#8FDCC5', '#7BCBB3'), green=('#A2DA9C', '#8CCB87'), purple=('#CDA9F2', '#BA92E4'), red=('#F9A58A', '#EF8F72'), gray=('#D2CEC0', '#C0BBAB'), blue=('#A9B9F5', '#94A6EA'), lime=('#CFDC7C', '#BFCD66'), pink=('#F8B2C0', '#EF9DAF'), sun=('#F9DB85', '#F0CB66'), peach=('#F9C79A', '#F1B37E'))
 
@@ -16,6 +18,38 @@ def save(name, tile, body, scale=.8, round_=False):
     view = '0 0 48 48' if round_ else '1 1 46 46'
     (OUT / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}"><defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>{ground}<g transform="translate(24 24) scale({scale}) translate(-24 -24)">{body}</g></svg>')
 
+def outlined(src, edge=2.3, grow=1.1):
+    """给一代的图标加外围细边：把浅色图形照原样再画一份棕色的、粗一圈的垫在底下。"""
+    svg = src.read_text()
+    m = re.search(r'<g filter="url\(#s\)"><g transform="translate\(24 24\) scale\(([\d.]+)\) translate\(-24 -24\)">(.*)</g></g></svg>$', svg, re.S)
+    if not m: return None
+    size, body = float(m[1]), m[2]
+    def under(tag):
+        t = tag[0]
+        t = re.sub(r'(stroke-width=")([\d.]+)"', lambda w: f'{w[1]}{float(w[2]) + 2 * edge:g}"', t)
+        if (f := re.search(r' fill="(#\w+)"', t)) and 'stroke=' not in t:
+            t = t.replace(f[0], f'{f[0]} stroke="{INK}" stroke-width="{2 * edge:g}" stroke-linejoin="round"')
+        return re.sub(r'(fill|stroke)="#\w+"', lambda c: f'{c[1]}="{INK}"', t)
+    # 本来就是深棕色的图形已经够清楚，不再加粗
+    light = re.sub(r'<g fill="#4F3B2C">.*?</g>|<\w+[^>]*(?:fill|stroke)="#4F3B2C"[^>]*/>', '', body, flags=re.S)
+    base = re.sub(r'<\w+[^>]*>', under, light)
+    svg = re.sub(r'<filter.*?</filter>', '', svg, flags=re.S)
+    return svg[:svg.index('<g filter=')] + f'<g transform="translate(24 24) scale({size * grow:.3g}) translate(-24 -24)">{base}{body}</g></svg>'
+
+def folder(src, edge=1.9):
+    """文件夹没有底板，直接沿着外形描一圈细边。"""
+    svg = re.sub(r'<defs>.*?</defs>', '', src.read_text(), flags=re.S).replace('<g filter="url(#s)">', '<g>')
+    body = svg[svg.index('<g>') + 3:svg.rindex('</g>')]
+    base = re.sub(r'<path[^>]*fill="#(?:D9962F|F5C451)"[^>]*>', lambda t: re.sub(r'fill="#\w+"', f'fill="{INK}" stroke="{INK}" stroke-width="{2 * edge:g}" stroke-linejoin="round"', t[0]), ''.join(re.findall(r'<path[^>]*fill="#(?:D9962F|F5C451)"[^>]*/>', body)))
+    return svg.replace('<g>', f'<g>{base}', 1)
+
+# 齿轮和芯片的细齿加了边会糊成一团，原画已经够深
+PLAIN = {'settings', 'chip', 'ai-chip'}
+for src in sorted(OLD.glob('*.svg')):
+    if src.stem.startswith('folder'): (OUT / src.name).write_text(folder(src))
+    elif src.stem in PLAIN: (OUT / src.name).write_text(src.read_text())
+    elif art := outlined(src): (OUT / src.name).write_text(art)
+
 left = line('M13 16v16') + node(13, 10.5) + node(13, 37.5, SUN)
 save('branch', 'teal', line('M13 16v16M35 17c0 10-22 6-22 15') + node(13, 10.5) + node(13, 37.5, SUN) + node(35, 11.5, RED))
 save('merge', 'purple', line('M13 16v16M13 16c1 9 8 11.5 16 11.5') + node(13, 10.5) + node(13, 37.5, SUN) + node(35.5, 27.5, RED))
@@ -25,10 +59,33 @@ save('pull-closed', 'red', left + line('M35.5 24v7') + line('M29.5 5.5l12 12M41.
 save('fork', 'blue', line('M12.5 16v2.5a6 6 0 0 0 6 6h11a6 6 0 0 0 6-6V16M24 25v7') + node(12.5, 10.5) + node(35.5, 10.5, RED) + node(24, 37.5, SUN))
 save('commit', 'sun', line('M3.5 24h41', 4.8) + node(24, 24, CREAM, 9.8, 3.6) + f'<circle cx="24" cy="24" r="4" fill="{RED}"/>')
 save('share', 'pink', line('M13 24 35 12M13 24l22 12', 4.2) + node(12.5, 24, CREAM, 6.2) + node(35.5, 11.5, SUN, 6.2) + node(35.5, 36.5, SEA, 6.2))
-save('attachment', 'blue', cased('M38 21.5 23.5 36a9 9 0 0 1-12.7-12.7L25.5 8.6a6.2 6.2 0 0 1 8.8 8.8L20.5 31', CREAM, 3.2, 6.8), .86)
+save('attachment', 'blue', line('M38 21.5 23.5 36a9 9 0 0 1-12.7-12.7L25.5 8.6a6.2 6.2 0 0 1 8.8 8.8L20.5 31a3.2 3.2 0 0 1-4.6-4.6L28 14.5', 4.4), .9)
 save('link', 'lime', cased('M27 20a8 8 0 0 0-11.5-.5l-5 5A8 8 0 0 0 22 36l2-2', CREAM) + cased('M21 28a8 8 0 0 0 11.5.5l5-5A8 8 0 0 0 26 12l-2 2', RED), .84)
 save('webhook', 'peach', line('M24 14 13.5 33M24 14l10.5 19M13 35h22', 4) + node(24, 12, CREAM, 6.4) + node(12, 35, SEA, 6.4) + node(36, 35, RED, 6.4))
 save('workflow', 'purple', line('M24 18v6M12.5 30v-1a5 5 0 0 1 5-5h13a5 5 0 0 1 5 5v1', 4) + box(17, 6.5) + box(5.5, 30, SUN) + box(28.5, 30, SEA))
 save('state-open', 'green', node(24, 24, CREAM, 13.4, 3.8) + f'<circle cx="24" cy="24" r="5.4" fill="#2F9464"/>', .92, True)
 save('state-record', 'pink', node(24, 24, CREAM, 13.4, 3.4) + f'<circle cx="24" cy="24" r="6.8" fill="{RED}"/>', .92, True)
-save('state-blocked', 'red', cased('M14.5 24h19', CREAM, 5, 9.4), 1, True)
+save('state-blocked', 'red', line('M14.5 24h19', 6.4), 1, True)
+
+
+def paper(src, edge=1.6):
+    """文件树里的图标：沿着外形描细边，沙色的几种才不会融进沙色面板。"""
+    svg = re.sub(r'<defs>.*?</defs>', '', src.read_text(), flags=re.S).replace('<g filter="url(#s)">', '<g>')
+    start = svg.index('<g>') + 3
+    shapes = re.match(r'(?:<path[^>]*/>)+', svg[start:])[0]
+    keep = [t for t in re.findall(r'<path[^>]*/>', shapes) if 'stroke=' not in t and 'opacity' not in t]
+    base = ''.join(re.sub(r'fill="#\w+"', f'fill="{INK}" stroke="{INK}" stroke-width="{2 * edge:g}" stroke-linejoin="round"', t) for t in keep)
+    return svg[:start] + base + svg[start:]
+
+for src in sorted((OLD.parent / 'files').glob('*.svg')): (OUT.parent / 'files' / src.name).write_text(paper(src))
+
+# 一代画得看不出来的，重画
+WIDE = .88
+save('globe', 'blue', node(24, 24, CREAM, 18.5, 3.8) + f'<ellipse cx="24" cy="24" rx="8" ry="18.5" fill="none" stroke="{INK}" stroke-width="3.2"/>' + line('M6 24h36', 3.2), WIDE)
+save('search-globe', 'blue', line('M33 33l9 9', 7.5) + node(20.5, 20.5, CREAM, 15, 3.8) + f'<ellipse cx="20.5" cy="20.5" rx="6.4" ry="15" fill="none" stroke="{INK}" stroke-width="2.9"/>' + line('M6 20.5h29', 2.9), WIDE)
+save('activity', 'pink', line('M7 15.5h32M30 6.5l9 9-9 9', 5.4) + line('M41 33H9M18 24l-9 9 9 9', 5.4, '#0E6E63'), .84)
+save('upload', 'green', line('M7.5 28.5V35a6 6 0 0 0 6 6h21a6 6 0 0 0 6-6v-6.5', 5) + line('M24 29V8.5M14.5 17.5 24 8l9.5 9.5', 5.8), .86)
+save('download', 'green', line('M7.5 28.5V35a6 6 0 0 0 6 6h21a6 6 0 0 0 6-6v-6.5', 5) + line('M24 8v20.5M14.5 20l9.5 9.5L33.5 20', 5.8), .86)
+save('cloud-up', 'blue', f'<path d="M14.5 37a10 10 0 0 1-1.700-19.900A12.5 12.5 0 0 1 36.5 18a9.600 9.600 0 0 1-1.5 19Z" fill="{CREAM}" stroke="{INK}" stroke-width="3.6" stroke-linejoin="round"/>' + line('M24 42V24M16.5 30.5l7.5-7.5 7.5 7.5', 5.2), .88)
+save('expand', 'blue', line('M27.5 20.5 39 9M28 8.5h11.5V20M20.5 27.5 9 39M8.5 28v11.5H20', 5.4), .84)
+save('shrink', 'blue', line('M40 8 28.5 19.5M28 8.5V20h11.5M8 40l11.5-11.5M8.5 28H20v11.5', 5.4), .84)

@@ -6,7 +6,7 @@
         <span class="line">
           <b>{label}</b>
           <span class="muted" k-if="repositories">{repositories}</span>
-          <k-icon class="chevron" name="{open ? 'ArrowUp01' : 'ArrowDown01'}" size="13" />
+          <k-icon class="chevron" name="{open ? 'ArrowUp01' : 'ArrowDown01'}" size="14" />
         </span>
         <span class="count" k-if="added != null && removed != null">
           <span class="grow" k-if="added + removed > 0"><i style="width: {added / (added + removed) * 100}%"></i></span>
@@ -17,13 +17,13 @@
     </button>
     <k-space />
     <button class="button" k-if="undo" k-action="undo" aria-label="{undo}" title="{undo}">
-      <k-icon name="Undo02" size="15" /><span>{undo}</span>
+      <span>{undo}</span>
     </button>
     <button class="button" k-if="review" k-action="review" aria-label="{review}" title="{review}">
-      <k-icon name="View" size="15" /><span>{review}</span>
+      <span>{review}</span>
     </button>
     <button class="button" k-if="commit" k-action="commit" data-main="true" aria-label="{commit}" title="{commit}">
-      <k-icon name="GitPullRequest" size="15" /><span>{commit}</span>
+      <span>{commit}</span>
     </button>
   </div>
   <k-part class="list" name="list" />

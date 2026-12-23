@@ -2009,3 +2009,41 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon { display: grid; place-items: center; width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); overflow: visible; }
 :root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon > svg { width: 100% !important; height: 100% !important; }
 /* ===== 104 结束 ===== */
+
+/* ===== 105. 二代：看得清 =====
+ * 这套主题先要好用：图标缩到 16 像素、离远一点也要认得出，按钮的底托要和图标、和背景都分得开。
+ */
+/* 小图标放大一成多，不占排版的位置 */
+:root:root svg[data-kettu-theme-icon]:is([width='14'], [width='15'], [width='16'], [width='17'], [width='18'], .size-3\.5, .size-3\.75, .size-4, .size-4\.5):not(.kettu-ab-btn > *, .ui-as-side__item > *) { scale: 1.14; }
+/* 顶栏的圆托：白天用奶白、夜里用深棕，再描一圈边，彩色图标和天空都不会跟它混在一起 */
+:root:root { --isl-disc: #fffdf2; --isl-disc-line: rgba(94, 70, 52, 0.42); }
+:root:root[data-theme='dark'] { --isl-disc: #2a221a; --isl-disc-line: rgba(255, 236, 196, 0.42); }
+:root:root:root:root .kettu-sheet-head .kp-tool, :root:root:root:root .kettu-sheet-head .k-u-ibtn, :root:root:root:root .kettu-sheet-head .mk4-rail__add, :root:root:root .kettu-sheet-head [data-slot='button'][data-size^='icon'], :root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn {
+  background-color: var(--isl-disc);
+  box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift);
+}
+:root:root:root:root .kettu-sheet-head .kp-tool:is(:hover, [aria-pressed='true'], [data-active]):not(:disabled), :root:root:root:root .kettu-sheet-head .k-u-ibtn:is(:hover, [aria-pressed='true'], [data-active]):not(:disabled), :root:root:root:root .kettu-sheet-head .mk4-rail__add:is(:hover, [aria-pressed='true'], [data-active]):not(:disabled), :root:root:root .kettu-sheet-head [data-slot='button'][data-size^='icon']:is(:hover, [aria-pressed='true'], [data-active]):not(:disabled), :root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+/* 圆环和进度条：没用到的那一截也要看得见一圈 */
+:root:root { --isl-gauge: #5fa636; --isl-gauge-track: rgba(94, 66, 32, 0.34); }
+:root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.3); }
+:root:root .ks-chip svg.fill-none > :first-child { stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-opacity: 1; opacity: 1; }
+/* 勾选：绿底上用深色勾，浅底上的勾用深一点的绿 */
+:root:root:root [data-slot='checkbox'][data-checked], :root:root:root [data-kettu-slot='checkbox']:is([data-checked], [data-indeterminate]) { border-color: #4b8a18; background: #8fce5c; color: #2f2114; }
+:root:root:root:not([data-theme='dark']) .ui-mdpc__check { color: #3f7a10; }
+/* 标签页的关闭：原来只有一半不透明，十一像素 */
+:root:root:root .kp-stab[data-selected]:not([data-editing], [data-dragging]) .kp-stab__x { opacity: 1; color: var(--text-primary); }
+:root:root .kp-stab__x > svg { width: 13px; height: 13px; }
+/* 橙色小圆数字：白字换深字 */
+:root:root:root .kettu-ab-badge:not([data-tone='blue']) { background: #f3a071; color: #33200f; font-size: calc(10.5px * var(--ui-scale)); }
+/* 选中的标签底色较深时，旁边的次要文字跟着提亮；浅底上的青字压深 */
+:root:root:root[data-theme='dark'] .k-ov-seg-count--blocking { color: #ffe0cc; }
+:root:root .kstar { color: var(--text-primary); }
+:root:root .kp-ctx__tools svg:not([data-kettu-theme-icon]) { color: var(--text-primary); }
+:root:root:root[data-theme='dark'] .k-ov-seg-count--muted, :root:root:root[data-theme='dark'] .kettu-mode-switch__label, :root:root:root[data-theme='dark'] .ks-chip__dim { color: var(--text-primary); }
+:root:root:not([data-theme='dark']) .ks-user .text-control-on, :root:root:root:not([data-theme='dark']) .kmp-cat-ad__badge { color: color-mix(in srgb, var(--control-on) 78%, #1c1408); }
+:root:root:root[data-theme='dark'] .mk-author-tile__initials { color: #fffdf2; }
+/* 不能点的按钮褪色但字还读得出 */
+:root:root:root [data-kettu-slot='button']:disabled, :root:root:root .ui-buttonc:disabled, :root:root:root .kb-git-btn:disabled { opacity: 0.68; filter: saturate(0.55); }
+/* 最小的字提到 11 像素 */
+:root:root .ui-cmc__label, :root:root .ui-prc__kbd, :root:root .ui-segc__count, :root:root .kp-badge { font-size: max(11px, calc(11px * var(--type-scale-caption, 1) * var(--ui-scale))); }
+/* ===== 105 结束 ===== */

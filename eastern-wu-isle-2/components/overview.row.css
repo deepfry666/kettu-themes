@@ -160,3 +160,4 @@
 .state > * { width: 100%; height: 100%; object-fit: contain; }
 .state i { background: var(--isl-run, none) center / contain no-repeat; }
 :root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) :scope .state i { background-image: var(--isl-run-still, none); }
+:root[data-theme='dark'] :scope [data-tone='waiting'] { color: #ffd3b5; }
