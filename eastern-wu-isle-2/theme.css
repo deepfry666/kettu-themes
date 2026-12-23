@@ -1997,3 +1997,26 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root [data-kettu-region='side-panel'] { --isl-empty: var(--isl-art-chest); }
 :root:root [data-kc='ui.empty']::before { display: none !important; }
 /* ===== 103 结束 ===== */
+
+/* ===== 104. 二代：产物的工具栏 =====
+ * 主区域、右侧面板、页面底部那条，里面的按钮原来有三种圆角、四种底色。
+ * 统一成一样高、一样圆、平时没有底色，指着或打开着才浮出沙色；彩色图标已经够认了。
+ */
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) button:is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']), :root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) a:is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']) {
+  height: calc(28px * var(--ui-scale));
+  min-width: calc(28px * var(--ui-scale));
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: var(--isl-w6);
+}
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) button:is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']):is(:hover, [aria-expanded='true'], [data-popup-open]), :root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) a:is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']):is(:hover, [aria-expanded='true'], [data-popup-open]) { background: var(--button-secondary-bg) !important; }
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) button:focus-visible, :root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) a:focus-visible { outline: 2px solid var(--isl-ring); outline-offset: -2px; }
+:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) button:is(.ui-buttonc, [data-kettu-slot='button']) > svg[data-kettu-theme-icon] { box-shadow: none; }
+/* 分享的图标原来装在小一号的框里，右边被切掉一截 */
+:root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon { display: grid; place-items: center; width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); overflow: visible; }
+:root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon > svg { width: 100% !important; height: 100% !important; }
+/* ===== 104 结束 ===== */
