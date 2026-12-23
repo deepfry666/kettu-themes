@@ -3666,13 +3666,8 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* ===== 100 结束 ===== */
 
 /* ===== 101. 二代：会话页 =====
- * 名牌、步骤、改动、正在工作都画在 components/thread.*，这里只管 Kettu 自己画的外壳。
+ * 名牌、步骤、改动都画在 components/thread.*，这里只管 Kettu 自己画的外壳。
  */
-/* 会话卡片往下渐渐淡出，露出沙滩，输入框坐在风景里；没有选风景时保持实底 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='sheet']:has(.ks-composer-gutter)::after {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 236px), rgba(0, 0, 0, 0.72) calc(100% - 180px), rgba(0, 0, 0, 0.22) calc(100% - 120px), rgba(0, 0, 0, 0.06) 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 236px), rgba(0, 0, 0, 0.72) calc(100% - 180px), rgba(0, 0, 0, 0.22) calc(100% - 120px), rgba(0, 0, 0, 0.06) 100%);
-}
 /* 表格在白卡片里垫一层沙色 */
 :root:root [data-kc='thread.reply'] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
 /* 步骤的图标跟站牌一样大 */
@@ -3732,12 +3727,3 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon { display: grid; place-items: center; width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); overflow: visible; }
 :root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon > svg { width: 100% !important; height: 100% !important; }
 /* ===== 104 结束 ===== */
-
-/* ===== 105. 二代：侧栏底部 =====
- * 不放小船（营地、雪人也一样），会话多的时候会压在标题上。底色一直实到底部，只在最下面露一点水色。
- */
-:root:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
-  background: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 110px), color-mix(in srgb, var(--bg-sidebar) 88%, transparent) calc(100% - 64px), color-mix(in srgb, var(--bg-sidebar) 62%, transparent) 100%), var(--isl-tile) repeat-x left bottom -8px / auto var(--isl-land-h), var(--isl-sky) !important;
-  background-origin: border-box !important;
-}
-/* ===== 105 结束 ===== */
