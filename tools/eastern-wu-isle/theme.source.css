@@ -2410,19 +2410,15 @@
 :root:root[data-reduce-motion='always'] :is(.ui-ccc, .ui-tcc__icon, .k-weekdots, .kettu-ab-btn, .mk4-railbtn, .ks-reply-pill),
 :root:root[data-reduce-motion='always'] .ui-ccc::before { animation: none !important; transition: none !important; }
 
-/* ===== 65. 黄色选项气泡：淡黄底，指着的那行整行一块深一点的黄 =====
- * 荧光笔和小手只给侧栏、导航里当前选中的标题；菜单里不划线、不叠两层。
+/* ===== 65. 菜单：奶白底，黄色只给指着的那一行 =====
+ * 荧光笔和小手只给侧栏、导航里当前选中的标题；菜单里不划线、不叠两层。当前项有勾，不再铺色。
  */
 :root:root {
-  --isl-menu: #ffeea0;
-  --isl-menu-mark: #ffd95c;
+  --isl-menu: var(--bg-raised);
+  --isl-menu-mark: var(--bg-selected);
   --isl-ribbon-tail: color-mix(in srgb, var(--primary-from) 80%, #17322e);
 }
-:root:root[data-theme='dark'] {
-  --isl-menu: #453a1c;
-  --isl-menu-mark: #6e5418;
-}
-:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], .ui-as-menu.ui-as-popover) { --popover: var(--isl-menu); background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
+:root:root :is([data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content'], .ui-as-menu.ui-as-popover) { --popover: var(--isl-menu); background: var(--isl-menu) !important; border: 1.5px solid var(--border-default) !important; border-radius: var(--radius-card) !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) { position: relative; isolation: isolate; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
@@ -2777,8 +2773,6 @@
   :root:root:not([data-reduce-motion='always']) .ui-mdpc .kettu-assign-mode-row .kettu-assign-mode-row__icon--alert,
   :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item .kettu-assign-mode-panel__name,
   :root:root:not([data-reduce-motion='always']) .ks-find__count,
-  :root:root:not([data-reduce-motion='always']) .ks-outline__item,
-  :root:root:not([data-reduce-motion='always']) .ks-outline__item .ks-outline__time,
   :root:root:not([data-reduce-motion='always']) .ks-genui-radio-card .ks-genui-radio-card__label,
   :root:root:not([data-reduce-motion='always']) .kettu-imp__chip .kettu-imp__chip-count,
   :root:root:not([data-reduce-motion='always']) .command-run .command-run-state,
@@ -3111,14 +3105,15 @@
 /* ===== 55. 收尾：卡片同一底色，选中同一黄色 ===== */
 :root:root :is([data-kettu-slot='overview-card'], [data-kettu-slot='usage-chart'], .ks-changes, .ks-plan, .ui-sg-card, .k-u-tile, .k-u-qcard, .k-rempty, .k-rex__card) { background-color: var(--bg-surface) !important; }
 :root:root .k-days > button:is([aria-pressed='true'], [aria-checked='true'], [data-on], [data-selected]) { background: var(--isl-mark) !important; color: var(--text-primary) !important; }
-:root:root :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd'], .kp-empty kbd) { background: var(--bg-subtle) !important; }
+/* 底和字一起定，放在哪种颜色的按钮、提示里都看得清 */
+:root:root :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd'], .kp-empty kbd) { background: var(--bg-subtle) !important; color: var(--text-secondary) !important; }
 /* 侧栏里的快捷键只留文字；选中行的数字跟着变深 */
 :root:root .ui-as-side__item :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd']) { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] > :not(svg) { color: var(--text-primary); }
 /* 草稿：小纸条，奶白底，不和选中的黄色撞 */
 :root:root .kettu-draft-tag { border-color: transparent !important; border-radius: var(--radius-pill); background: var(--bg-surface) !important; box-shadow: var(--isl-puff); color: var(--text-secondary) !important; font-weight: var(--isl-w7); }
 /* 输入框的菜单也用黄气泡，不和对话气泡糊在一起 */
-:root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; }
+:root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; border: 1.5px solid var(--border-default) !important; }
 :root:root .ui-ccc__menu-fill { background: var(--isl-menu-mark) !important; }
 /* 荧光条划过去，小手弹出来 */
 @media (prefers-reduced-motion: no-preference) {
@@ -3267,7 +3262,7 @@
 @keyframes isl-trip-ultra { from { opacity: 0; background-position: 0 14px; } }
 /* ===== 57 结束 ===== */
 
-/* ===== 59. 选中文字后的小工具条：淡黄气泡，指到哪个就在字下划荧光笔 ===== */
+/* ===== 59. 选中文字后的小工具条：奶白气泡，指到哪个就在字下划荧光笔 ===== */
 :root:root:root .ks-reply-pop { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
 :root:root:root :is(.ks-reply-pills, .kfc-sel-pop) {
   gap: 0;
@@ -3298,7 +3293,7 @@
   z-index: -1;
   inset: 52% 8px 5px;
   border-radius: var(--radius-pill);
-  background: var(--isl-menu-mark);
+  background: var(--isl-mark);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.22s var(--isl-ease);
@@ -3596,9 +3591,8 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* ===== 75 结束 ===== */
 
 /* ===== 76. 带搜索框的面板（换智能体、选项目、选字体、选分支……）：奶白底，指着的那行只有一层底色 =====
- * 淡黄底只给右键、下拉这类小菜单；大面板铺黄太刺眼。
  */
-:root:root:root:root:root [data-slot='combobox-content'] { border: 1.5px solid var(--border-default) !important; border-radius: var(--radius-card) !important; background: var(--popover) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
+:root:root:root:root:root [data-slot='combobox-content'] { border: 1.5px solid var(--border-default) !important; border-radius: var(--isl-r-panel) !important; background: var(--popover) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
 :root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: var(--bg-selected) !important; border-radius: var(--radius); }
 :root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted]::before { display: none; }
 :root:root .ui-ccc__option:hover { background: transparent; }
@@ -3614,11 +3608,43 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 指着的搜索结果：底色够了，不加粗 */
 :root:root:root .ui-cmc__item { font-weight: inherit; }
 :root:root .ui-cmc__item[aria-selected='true'] :is(.ui-cmc__hint, .ui-cmc__trail) { color: var(--text-secondary); }
-/* 悬停提示里的快捷键别太淡 */
+/* 悬停提示是反过来的深底浅字：里面的键帽只透一层提示自己的字色，字跟提示一样 */
+:root:root:root :is([data-slot='tooltip-content'], [data-kettu-slot='tooltip'], [role='tooltip']) kbd {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tooltip-fg) 16%, transparent) !important;
+  box-shadow: none !important;
+  padding-inline: 7px !important;
+  color: var(--tooltip-fg) !important;
+  opacity: 1;
+}
 :root:root [data-slot='tooltip-content'] .opacity-60 { opacity: 0.85; }
+:root:root:root [data-slot='tooltip-content'] kbd.opacity-60 { opacity: 1; }
 /* 市场收成窄条时没有文字可划线，跟活动栏一样用一圈黄 */
 :root:root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page']::after { display: none; }
 :root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page'] > svg { outline: 2px solid var(--isl-focus); outline-offset: 2px; border-radius: 42%; }
 /* 返回按钮只占自己的宽度 */
 :root:root .k-back { width: fit-content; padding-inline: 10px 14px; border-radius: var(--radius-pill); }
+/* 菜单里的当前项：有勾就够了，不铺底色、不加粗 */
+:root:root:root :is(.ui-as-menu__item, .ui-ccc__option):is([aria-checked='true'], [aria-selected='true']):not(:hover, :focus-visible) { background-color: transparent; }
+:root:root:root .ui-as-menu__item[aria-checked='true'] { font-weight: var(--isl-w6); }
+:root:root:root .ui-as-menu__item small { font-weight: var(--isl-w5); }
+/* 菜单右边的按键：Kettu 用左内边距隔开文字，画成键帽后字会偏，改成外面留空 */
+:root:root .ui-as-menu__kbd { box-sizing: border-box; min-width: 22px; padding: 2px 6px; text-align: center; }
 /* ===== 77 结束 ===== */
+
+/* ===== 78. 悬停卡片（对话目录等） ===== */
+/* 卡片和消息卡同色，叠在一起要有描边才分得开 */
+:root:root:root:root:root [data-slot='hover-card-content'] { border: 1.5px solid var(--border-default) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
+/* 目录：文字亮一档，时间跟着亮；换行时文字立刻变色，不拖在滑块后面 */
+:root:root .ks-outline__item:not([data-hits]) { color: var(--text-secondary); }
+:root:root .ks-outline__item[data-quiet]:not([data-highlighted]) { color: var(--text-tertiary); }
+:root:root .ks-outline__item:is([data-highlighted], [data-reading]):not([data-hits]) { color: var(--text-primary); }
+:root:root :is(.ks-outline__time, .ks-outline__count, .ks-outline__snippet) { color: var(--text-tertiary); }
+:root:root .ks-outline__item:is([data-highlighted], [data-reading]) :is(.ks-outline__time, .ks-outline__snippet) { color: var(--text-secondary); }
+/* 有滑块的列表只留滑块这一层底色，不然行底色先到、滑块后到，看着一顿一顿 */
+:root:root:root :is([data-slot='popover-content'], [data-slot='combobox-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: transparent !important; }
+/* 弹出面板的描边都用同一条，深色里亮一档，和背后的卡片分得开 */
+:root:root[data-theme='dark'] { --isl-pop-line: color-mix(in srgb, var(--border-strong) 80%, var(--border-default)); }
+:root:root:root:root:root:root :is([data-slot='hover-card-content'], [data-slot='popover-content'], [data-slot='combobox-content'], [data-slot='dropdown-menu-content'], [data-slot='dropdown-menu-sub-content'], [data-slot='context-menu-content'], [data-slot='select-content']) { border: 1.5px solid var(--isl-pop-line, var(--border-default)) !important; }
+:root:root:root .ui-cmc__item[aria-selected='true'] { background-color: transparent; }
+/* ===== 78 结束 ===== */

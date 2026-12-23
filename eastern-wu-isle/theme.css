@@ -912,19 +912,15 @@
 }
 :root:root[data-reduce-motion='always'] .ui-ccc, :root:root[data-reduce-motion='always'] .ui-tcc__icon, :root:root[data-reduce-motion='always'] .k-weekdots, :root:root[data-reduce-motion='always'] .kettu-ab-btn, :root:root[data-reduce-motion='always'] .mk4-railbtn, :root:root[data-reduce-motion='always'] .ks-reply-pill, :root:root[data-reduce-motion='always'] .ui-ccc::before { animation: none !important; transition: none !important; }
 
-/* ===== 65. 黄色选项气泡：淡黄底，指着的那行整行一块深一点的黄 =====
- * 荧光笔和小手只给侧栏、导航里当前选中的标题；菜单里不划线、不叠两层。
+/* ===== 65. 菜单：奶白底，黄色只给指着的那一行 =====
+ * 荧光笔和小手只给侧栏、导航里当前选中的标题；菜单里不划线、不叠两层。当前项有勾，不再铺色。
  */
 :root:root {
-  --isl-menu: #ffeea0;
-  --isl-menu-mark: #ffd95c;
+  --isl-menu: var(--bg-raised);
+  --isl-menu-mark: var(--bg-selected);
   --isl-ribbon-tail: color-mix(in srgb, var(--primary-from) 80%, #17322e);
 }
-:root:root[data-theme='dark'] {
-  --isl-menu: #453a1c;
-  --isl-menu-mark: #6e5418;
-}
-:root:root:root [data-slot='dropdown-menu-content'], :root:root:root [data-slot='dropdown-menu-sub-content'], :root:root:root [data-slot='context-menu-content'], :root:root:root [data-slot='select-content'], :root:root .ui-as-menu.ui-as-popover { --popover: var(--isl-menu); background: var(--isl-menu) !important; border-color: transparent !important; border-radius: var(--radius-card) !important; }
+:root:root:root [data-slot='dropdown-menu-content'], :root:root:root [data-slot='dropdown-menu-sub-content'], :root:root:root [data-slot='context-menu-content'], :root:root:root [data-slot='select-content'], :root:root .ui-as-menu.ui-as-popover { --popover: var(--isl-menu); background: var(--isl-menu) !important; border: 1.5px solid var(--border-default) !important; border-radius: var(--radius-card) !important; }
 :root:root [data-slot='dropdown-menu-item'], :root:root [data-slot='dropdown-menu-sub-trigger'], :root:root [data-slot='dropdown-menu-checkbox-item'], :root:root [data-slot='dropdown-menu-radio-item'], :root:root [data-slot='context-menu-item'], :root:root [data-slot='select-item'], :root:root [data-slot='combobox-item'] { position: relative; isolation: isolate; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] { background: transparent !important; }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='dropdown-menu-sub-trigger'], [data-slot='dropdown-menu-checkbox-item'], [data-slot='dropdown-menu-radio-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted]::before {
@@ -1228,7 +1224,7 @@
   /* 由实测清单生成：保留组件原有的过渡，只补切换时会硬跳的属性 */
   :root:root:not([data-reduce-motion='always']) .k-art .k-art__open { transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.2s ease; }
   :root:root:not([data-reduce-motion='always']) .k-art .k-art__panel, :root:root:not([data-reduce-motion='always']) .k-tile-flip__bar i, :root:root:not([data-reduce-motion='always']) .kbg-dot, :root:root:not([data-reduce-motion='always']) .ui-as-chat-row__link .kettu-host-pill--remote, :root:root:not([data-reduce-motion='always']) .kettu-bot-row__item .kettu-host-pill--remote, :root:root:not([data-reduce-motion='always']) .kettu-host-mark__dot, :root:root:not([data-reduce-motion='always']) .kettu-host-switcher>.ui-as-side__workspace, :root:root:not([data-reduce-motion='always']) .ui-as-anchor.k-select-anchor--full .ui-as-menu__item, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-ef-set__meter>i, :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item, :root:root:not([data-reduce-motion='always']) .ks-glide-zone .ks-crumb, :root:root:not([data-reduce-motion='always']) .ks-glide-zone .ks-title-more, :root:root:not([data-reduce-motion='always']) .ks-glide-zone .ks-chip, :root:root:not([data-reduce-motion='always']) .kmp-arow .kmp-arow__main, :root:root:not([data-reduce-motion='always']) .ksi-profile, :root:root:not([data-reduce-motion='always']) .kd-diagram, :root:root:not([data-reduce-motion='always']) .k-mcp-state .k-mcp-state-dot, :root:root:not([data-reduce-motion='always']) .mx .ui-ss-switch, :root:root:not([data-reduce-motion='always']) .kob-pic__chip, :root:root:not([data-reduce-motion='always']) .kob-pic__row, :root:root:not([data-reduce-motion='always']) .pp-pop__r, :root:root:not([data-reduce-motion='always']) .k-al-row, :root:root:not([data-reduce-motion='always']) .k-u-achip__main, :root:root:not([data-reduce-motion='always']) .topo-node .topo-status, :root:root:not([data-reduce-motion='always']) .topo-node .topo-rdot { transition: background-color 0.2s ease; }
-  :root:root:not([data-reduce-motion='always']) .k-present__item .k-present__name, :root:root:not([data-reduce-motion='always']) .k-ce-psec .k-ce-psec__frame, :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label, :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label>b, :root:root:not([data-reduce-motion='always']) .adk-rail__item .adk-rail__n, :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__mark, :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__took, :root:root:not([data-reduce-motion='always']) .kbm-layer-item .kbm-layer-item__rank, :root:root:not([data-reduce-motion='always']) .ui-buttonc.k-ext-test-btn .ui-buttonc__icon, :root:root:not([data-reduce-motion='always']) .kettu-bot-subchat .kettu-bot-subchat__icon, :root:root:not([data-reduce-motion='always']) .kp-stab .kp-stab__icon, :root:root:not([data-reduce-motion='always']) .kp-device-screen__status, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-app-icon .k-app-icon__name>b, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-tray-tile .k-tray-tile__name>b, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step .kettu-sd__step-mark, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step, :root:root:not([data-reduce-motion='always']) .kettu-sd .kettu-sd__machine .kettu-sd__machine-mark, :root:root:not([data-reduce-motion='always']) .kettu-tray-cache__ttl, :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-share, :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-value, :root:root:not([data-reduce-motion='always']) .kettu-plan-group .kettu-plan-group__name, :root:root:not([data-reduce-motion='always']) .ui-segc.ui-segc .ui-segc__opt .ui-segc__icon, :root:root:not([data-reduce-motion='always']) .kettu-sd .k-agy-aux-btn .ui-buttonc__icon, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-ef-set__toggle .k-ef-set__toggle-icon, :root:root:not([data-reduce-motion='always']) .ui-mdpc .kettu-assign-mode-row .kettu-assign-mode-row__icon--alert, :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item .kettu-assign-mode-panel__name, :root:root:not([data-reduce-motion='always']) .ks-find__count, :root:root:not([data-reduce-motion='always']) .ks-outline__item, :root:root:not([data-reduce-motion='always']) .ks-outline__item .ks-outline__time, :root:root:not([data-reduce-motion='always']) .ks-genui-radio-card .ks-genui-radio-card__label, :root:root:not([data-reduce-motion='always']) .kettu-imp__chip .kettu-imp__chip-count, :root:root:not([data-reduce-motion='always']) .command-run .command-run-state, :root:root:not([data-reduce-motion='always']) .command-run .command-run-state b, :root:root:not([data-reduce-motion='always']) .command-run .command-run-tail, :root:root:not([data-reduce-motion='always']) .ksi-steps, :root:root:not([data-reduce-motion='always']) .k-native-run, :root:root:not([data-reduce-motion='always']) .kd-prose ul[data-type=taskList] li>div, :root:root:not([data-reduce-motion='always']) .km-find__count, :root:root:not([data-reduce-motion='always']) .mx-ap-char .mx-ap-char__name, :root:root:not([data-reduce-motion='always']) .k-mkt-conn, :root:root:not([data-reduce-motion='always']) .k-mcp-state, :root:root:not([data-reduce-motion='always']) .k-plug-status, :root:root:not([data-reduce-motion='always']) .mx-ic .mx-ic__n, :root:root:not([data-reduce-motion='always']) .mk5-ktab .mk5-ktab__n, :root:root:not([data-reduce-motion='always']) .mx-pcard .mx-pcard__n, :root:root:not([data-reduce-motion='always']) .mk4-tab .mk4-tab__n, :root:root:not([data-reduce-motion='always']) .k-mig-step, :root:root:not([data-reduce-motion='always']) .k-mig-step .k-mig-step__icon, :root:root:not([data-reduce-motion='always']) .kbe-origami-btn .kbe-origami-btn__name, :root:root:not([data-reduce-motion='always']) .k-ov-q-row .k-ov-q-row__title, :root:root:not([data-reduce-motion='always']) .k-ov-drawer__step, :root:root:not([data-reduce-motion='always']) .k-plug-state, :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__tile, :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__name>b, :root:root:not([data-reduce-motion='always']) .pf-vis__card b, :root:root:not([data-reduce-motion='always']) .pf-chk li .pf-chk__text>b, :root:root:not([data-reduce-motion='always']) .pp-vis__c>b, :root:root:not([data-reduce-motion='always']) .kmp-routes__btn small, :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__head b, :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__num, :root:root:not([data-reduce-motion='always']) .k-u-qpick b, :root:root:not([data-reduce-motion='always']) .k-u-fig .k-u-fig__name, :root:root:not([data-reduce-motion='always']) .topo-node .topo-node__sub, :root:root:not([data-reduce-motion='always']) .k-vt-save { transition: color 0.2s ease; }
+  :root:root:not([data-reduce-motion='always']) .k-present__item .k-present__name, :root:root:not([data-reduce-motion='always']) .k-ce-psec .k-ce-psec__frame, :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label, :root:root:not([data-reduce-motion='always']) .adk-grid__item .adk-grid__label>b, :root:root:not([data-reduce-motion='always']) .adk-rail__item .adk-rail__n, :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__mark, :root:root:not([data-reduce-motion='always']) .kb-end .kb-end__took, :root:root:not([data-reduce-motion='always']) .kbm-layer-item .kbm-layer-item__rank, :root:root:not([data-reduce-motion='always']) .ui-buttonc.k-ext-test-btn .ui-buttonc__icon, :root:root:not([data-reduce-motion='always']) .kettu-bot-subchat .kettu-bot-subchat__icon, :root:root:not([data-reduce-motion='always']) .kp-stab .kp-stab__icon, :root:root:not([data-reduce-motion='always']) .kp-device-screen__status, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-app-icon .k-app-icon__name>b, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-tray-tile .k-tray-tile__name>b, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step .kettu-sd__step-mark, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .kettu-sd__step, :root:root:not([data-reduce-motion='always']) .kettu-sd .kettu-sd__machine .kettu-sd__machine-mark, :root:root:not([data-reduce-motion='always']) .kettu-tray-cache__ttl, :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-share, :root:root:not([data-reduce-motion='always']) .kettu-ctx__part .kettu-ctx__part-value, :root:root:not([data-reduce-motion='always']) .kettu-plan-group .kettu-plan-group__name, :root:root:not([data-reduce-motion='always']) .ui-segc.ui-segc .ui-segc__opt .ui-segc__icon, :root:root:not([data-reduce-motion='always']) .kettu-sd .k-agy-aux-btn .ui-buttonc__icon, :root:root:not([data-reduce-motion='always']) :is(.kettu-settings,.kettu-sd) .k-ef-set__toggle .k-ef-set__toggle-icon, :root:root:not([data-reduce-motion='always']) .ui-mdpc .kettu-assign-mode-row .kettu-assign-mode-row__icon--alert, :root:root:not([data-reduce-motion='always']) .kettu-assign-mode-panel__item .kettu-assign-mode-panel__name, :root:root:not([data-reduce-motion='always']) .ks-find__count, :root:root:not([data-reduce-motion='always']) .ks-genui-radio-card .ks-genui-radio-card__label, :root:root:not([data-reduce-motion='always']) .kettu-imp__chip .kettu-imp__chip-count, :root:root:not([data-reduce-motion='always']) .command-run .command-run-state, :root:root:not([data-reduce-motion='always']) .command-run .command-run-state b, :root:root:not([data-reduce-motion='always']) .command-run .command-run-tail, :root:root:not([data-reduce-motion='always']) .ksi-steps, :root:root:not([data-reduce-motion='always']) .k-native-run, :root:root:not([data-reduce-motion='always']) .kd-prose ul[data-type=taskList] li>div, :root:root:not([data-reduce-motion='always']) .km-find__count, :root:root:not([data-reduce-motion='always']) .mx-ap-char .mx-ap-char__name, :root:root:not([data-reduce-motion='always']) .k-mkt-conn, :root:root:not([data-reduce-motion='always']) .k-mcp-state, :root:root:not([data-reduce-motion='always']) .k-plug-status, :root:root:not([data-reduce-motion='always']) .mx-ic .mx-ic__n, :root:root:not([data-reduce-motion='always']) .mk5-ktab .mk5-ktab__n, :root:root:not([data-reduce-motion='always']) .mx-pcard .mx-pcard__n, :root:root:not([data-reduce-motion='always']) .mk4-tab .mk4-tab__n, :root:root:not([data-reduce-motion='always']) .k-mig-step, :root:root:not([data-reduce-motion='always']) .k-mig-step .k-mig-step__icon, :root:root:not([data-reduce-motion='always']) .kbe-origami-btn .kbe-origami-btn__name, :root:root:not([data-reduce-motion='always']) .k-ov-q-row .k-ov-q-row__title, :root:root:not([data-reduce-motion='always']) .k-ov-drawer__step, :root:root:not([data-reduce-motion='always']) .k-plug-state, :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__tile, :root:root:not([data-reduce-motion='always']) .pf-card .pf-card__name>b, :root:root:not([data-reduce-motion='always']) .pf-vis__card b, :root:root:not([data-reduce-motion='always']) .pf-chk li .pf-chk__text>b, :root:root:not([data-reduce-motion='always']) .pp-vis__c>b, :root:root:not([data-reduce-motion='always']) .kmp-routes__btn small, :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__head b, :root:root:not([data-reduce-motion='always']) .k-u-tile .k-u-tile__num, :root:root:not([data-reduce-motion='always']) .k-u-qpick b, :root:root:not([data-reduce-motion='always']) .k-u-fig .k-u-fig__name, :root:root:not([data-reduce-motion='always']) .topo-node .topo-node__sub, :root:root:not([data-reduce-motion='always']) .k-vt-save { transition: color 0.2s ease; }
   :root:root:not([data-reduce-motion='always']) .k-ce-label { transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; }
   :root:root:not([data-reduce-motion='always']) .awb-tab, :root:root:not([data-reduce-motion='always']) .kl-fpill--danger, :root:root:not([data-reduce-motion='always']) .kbn-ident__home, :root:root:not([data-reduce-motion='always']) .kbn-quiet, :root:root:not([data-reduce-motion='always']) .kbm-layer-item, :root:root:not([data-reduce-motion='always']) .k-bi-pkg-card .k-bi-pkg-card__icon, :root:root:not([data-reduce-motion='always']) .ui-as-tray-link, :root:root:not([data-reduce-motion='always']) .kettu-sd .k-agy-aux-btn, :root:root:not([data-reduce-motion='always']) .ks-bot-access__levelbtn, :root:root:not([data-reduce-motion='always']) .ks-genui-chart__legend-row, :root:root:not([data-reduce-motion='always']) .ks-dec__pair-item, :root:root:not([data-reduce-motion='always']) .kettu-composer .ksw-model-trigger, :root:root:not([data-reduce-motion='always']) .mx-tprev__side-item, :root:root:not([data-reduce-motion='always']) .mk4-rail__add, :root:root:not([data-reduce-motion='always']) .k-ov-opt .k-ov-opt__num, :root:root:not([data-reduce-motion='always']) .k-ov-variant .k-ov-opt__num, :root:root:not([data-reduce-motion='always']) .pf-chk__ic, :root:root:not([data-reduce-motion='always']) .kr-row, :root:root:not([data-reduce-motion='always']) .k-av-btn, :root:root:not([data-reduce-motion='always']) .k-av-resolve, :root:root:not([data-reduce-motion='always']) .avs-ctx__btn--primary, :root:root:not([data-reduce-motion='always']) .k-vt-select-toggle { transition: background-color 0.2s ease, color 0.2s ease; }
   :root:root:not([data-reduce-motion='always']) .k-pchip-btn, :root:root:not([data-reduce-motion='always']) .kbw-chat, :root:root:not([data-reduce-motion='always']) .kbp-browser__tab[data-control], :root:root:not([data-reduce-motion='always']) .kp-find__mode, :root:root:not([data-reduce-motion='always']) .kp-ftab { transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.2s ease; }
@@ -1411,14 +1407,15 @@
 /* ===== 55. 收尾：卡片同一底色，选中同一黄色 ===== */
 :root:root [data-kettu-slot='overview-card'], :root:root [data-kettu-slot='usage-chart'], :root:root .ks-changes, :root:root .ks-plan, :root:root .ui-sg-card, :root:root .k-u-tile, :root:root .k-u-qcard, :root:root .k-rempty, :root:root .k-rex__card { background-color: var(--bg-surface) !important; }
 :root:root .k-days > button:is([aria-pressed='true'], [aria-checked='true'], [data-on], [data-selected]) { background: var(--isl-mark) !important; color: var(--text-primary) !important; }
-:root:root :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd'], .kp-empty kbd) { background: var(--bg-subtle) !important; }
+/* 底和字一起定，放在哪种颜色的按钮、提示里都看得清 */
+:root:root :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd'], .kp-empty kbd) { background: var(--bg-subtle) !important; color: var(--text-secondary) !important; }
 /* 侧栏里的快捷键只留文字；选中行的数字跟着变深 */
 :root:root .ui-as-side__item :is(kbd, [data-kettu-slot='kbd'], [data-slot='kbd']) { background: transparent !important; box-shadow: none !important; }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] > :not(svg) { color: var(--text-primary); }
 /* 草稿：小纸条，奶白底，不和选中的黄色撞 */
 :root:root .kettu-draft-tag { border-color: transparent !important; border-radius: var(--radius-pill); background: var(--bg-surface) !important; box-shadow: var(--isl-puff); color: var(--text-secondary) !important; font-weight: var(--isl-w7); }
 /* 输入框的菜单也用黄气泡，不和对话气泡糊在一起 */
-:root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; }
+:root:root .ui-ccc__menu-panel { background: var(--isl-menu) !important; border: 1.5px solid var(--border-default) !important; }
 :root:root .ui-ccc__menu-fill { background: var(--isl-menu-mark) !important; }
 /* 荧光条划过去，小手弹出来 */
 @media (prefers-reduced-motion: no-preference) {
@@ -1558,7 +1555,7 @@
 @keyframes isl-trip-ultra { from { opacity: 0; background-position: 0 14px; } }
 /* ===== 57 结束 ===== */
 
-/* ===== 59. 选中文字后的小工具条：淡黄气泡，指到哪个就在字下划荧光笔 ===== */
+/* ===== 59. 选中文字后的小工具条：奶白气泡，指到哪个就在字下划荧光笔 ===== */
 :root:root:root .ks-reply-pop { padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
 :root:root:root .ks-reply-pills, :root:root:root .kfc-sel-pop {
   gap: 0;
@@ -1589,7 +1586,7 @@
   z-index: -1;
   inset: 52% 8px 5px;
   border-radius: var(--radius-pill);
-  background: var(--isl-menu-mark);
+  background: var(--isl-mark);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.22s var(--isl-ease);
@@ -1876,9 +1873,8 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* ===== 75 结束 ===== */
 
 /* ===== 76. 带搜索框的面板（换智能体、选项目、选字体、选分支……）：奶白底，指着的那行只有一层底色 =====
- * 淡黄底只给右键、下拉这类小菜单；大面板铺黄太刺眼。
  */
-:root:root:root:root:root [data-slot='combobox-content'] { border: 1.5px solid var(--border-default) !important; border-radius: var(--radius-card) !important; background: var(--popover) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
+:root:root:root:root:root [data-slot='combobox-content'] { border: 1.5px solid var(--border-default) !important; border-radius: var(--isl-r-panel) !important; background: var(--popover) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
 :root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: var(--bg-selected) !important; border-radius: var(--radius); }
 :root:root :is([data-slot='popover-content'], [data-slot='combobox-content']) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted]::before { display: none; }
 :root:root .ui-ccc__option:hover { background: transparent; }
@@ -1894,11 +1890,43 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 指着的搜索结果：底色够了，不加粗 */
 :root:root:root .ui-cmc__item { font-weight: inherit; }
 :root:root .ui-cmc__item[aria-selected='true'] .ui-cmc__hint, :root:root .ui-cmc__item[aria-selected='true'] .ui-cmc__trail { color: var(--text-secondary); }
-/* 悬停提示里的快捷键别太淡 */
+/* 悬停提示是反过来的深底浅字：里面的键帽只透一层提示自己的字色，字跟提示一样 */
+:root:root:root :is([data-slot='tooltip-content'], [data-kettu-slot='tooltip'], [role='tooltip']) kbd {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--tooltip-fg) 16%, transparent) !important;
+  box-shadow: none !important;
+  padding-inline: 7px !important;
+  color: var(--tooltip-fg) !important;
+  opacity: 1;
+}
 :root:root [data-slot='tooltip-content'] .opacity-60 { opacity: 0.85; }
+:root:root:root [data-slot='tooltip-content'] kbd.opacity-60 { opacity: 1; }
 /* 市场收成窄条时没有文字可划线，跟活动栏一样用一圈黄 */
 :root:root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page']::after { display: none; }
 :root:root .mk4-rail[data-compact='true'] .ui-as-side__item[aria-current='page'] > svg { outline: 2px solid var(--isl-focus); outline-offset: 2px; border-radius: 42%; }
 /* 返回按钮只占自己的宽度 */
 :root:root .k-back { width: fit-content; padding-inline: 10px 14px; border-radius: var(--radius-pill); }
+/* 菜单里的当前项：有勾就够了，不铺底色、不加粗 */
+:root:root:root .ui-as-menu__item:is([aria-checked='true'], [aria-selected='true']):not(:hover, :focus-visible), :root:root:root .ui-ccc__option:is([aria-checked='true'], [aria-selected='true']):not(:hover, :focus-visible) { background-color: transparent; }
+:root:root:root .ui-as-menu__item[aria-checked='true'] { font-weight: var(--isl-w6); }
+:root:root:root .ui-as-menu__item small { font-weight: var(--isl-w5); }
+/* 菜单右边的按键：Kettu 用左内边距隔开文字，画成键帽后字会偏，改成外面留空 */
+:root:root .ui-as-menu__kbd { box-sizing: border-box; min-width: 22px; padding: 2px 6px; text-align: center; }
 /* ===== 77 结束 ===== */
+
+/* ===== 78. 悬停卡片（对话目录等） ===== */
+/* 卡片和消息卡同色，叠在一起要有描边才分得开 */
+:root:root:root:root:root [data-slot='hover-card-content'] { border: 1.5px solid var(--border-default) !important; box-shadow: 0 14px 32px -10px rgba(40, 26, 12, 0.34) !important; }
+/* 目录：文字亮一档，时间跟着亮；换行时文字立刻变色，不拖在滑块后面 */
+:root:root .ks-outline__item:not([data-hits]) { color: var(--text-secondary); }
+:root:root .ks-outline__item[data-quiet]:not([data-highlighted]) { color: var(--text-tertiary); }
+:root:root .ks-outline__item:is([data-highlighted], [data-reading]):not([data-hits]) { color: var(--text-primary); }
+:root:root .ks-outline__time, :root:root .ks-outline__count, :root:root .ks-outline__snippet { color: var(--text-tertiary); }
+:root:root .ks-outline__item:is([data-highlighted], [data-reading]) .ks-outline__time, :root:root .ks-outline__item:is([data-highlighted], [data-reading]) .ks-outline__snippet { color: var(--text-secondary); }
+/* 有滑块的列表只留滑块这一层底色，不然行底色先到、滑块后到，看着一顿一顿 */
+:root:root:root :is([data-slot='popover-content'], [data-slot='combobox-content']):has(span.bg-selected.absolute.pointer-events-none[aria-hidden]) :is([data-slot='combobox-item'], [data-slot='select-item'], [data-slot='dropdown-menu-item'])[data-highlighted] { background: transparent !important; }
+/* 弹出面板的描边都用同一条，深色里亮一档，和背后的卡片分得开 */
+:root:root[data-theme='dark'] { --isl-pop-line: color-mix(in srgb, var(--border-strong) 80%, var(--border-default)); }
+:root:root:root:root:root:root [data-slot='hover-card-content'], :root:root:root:root:root:root [data-slot='popover-content'], :root:root:root:root:root:root [data-slot='combobox-content'], :root:root:root:root:root:root [data-slot='dropdown-menu-content'], :root:root:root:root:root:root [data-slot='dropdown-menu-sub-content'], :root:root:root:root:root:root [data-slot='context-menu-content'], :root:root:root:root:root:root [data-slot='select-content'] { border: 1.5px solid var(--isl-pop-line, var(--border-default)) !important; }
+:root:root:root .ui-cmc__item[aria-selected='true'] { background-color: transparent; }
+/* ===== 78 结束 ===== */
