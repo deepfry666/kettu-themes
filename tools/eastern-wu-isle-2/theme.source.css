@@ -3646,21 +3646,20 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .ks-genui-chart__bar ~ text { --primary-foreground: var(--link); }
 /* ===== 79 结束 ===== */
 
-/* ===== 100. 二代：草地 =====
- * 路牌和小屋在 components/ 里画，这里只画它们脚下的草地。
+/* ===== 100. 二代：侧栏的状态小图案 =====
+ * 列表和一代一样干净，只把行尾的状态圆点换成小图案：等你处理是红旗，有新回复是信封。干活时的小动画见 75。
  */
-:root:root { --isl-lawn: #dcebb6; --isl-lawn-deep: #cfe2a2; --isl-lawn-top: url('assets/scene/lawn-top-light.svg'); --isl-lawn-foot: url('assets/scene/lawn-foot-light.svg'); }
-:root:root[data-theme='dark'] { --isl-lawn: #34472f; --isl-lawn-deep: #2c3d29; --isl-lawn-top: url('assets/scene/lawn-top-dark.svg'); --isl-lawn-foot: url('assets/scene/lawn-foot-dark.svg'); }
-:root:root .ui-as.ui-as .ui-as-chat-folder__chats:not(:empty) {
-  margin: 0 4px 10px;
-  padding: calc(24px * var(--ui-scale)) 4px calc(22px * var(--ui-scale));
-  border: 0;
-  border-radius: 24px;
-  corner-shape: squircle;
-  background: var(--isl-lawn-top) no-repeat right 6px top 0 / auto calc(26px * var(--ui-scale)), var(--isl-lawn-foot) repeat-x left bottom / auto calc(24px * var(--ui-scale)), linear-gradient(var(--isl-lawn), var(--isl-lawn-deep));
+:root:root { --isl-flag: url('assets/run/flag.webp'); --isl-letter: url('assets/scene/letter.svg'); }
+:root:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) { --isl-flag: url('assets/run/flag-still.webp'); }
+@media (prefers-reduced-motion: reduce) { :root:root { --isl-flag: url('assets/run/flag-still.webp'); } }
+:root:root .kettu-row-end [data-kettu-slot='status-dot']:is([data-status='waiting'], [data-status='unread']) {
+  width: calc(17px * var(--ui-scale));
+  height: calc(17px * var(--ui-scale));
+  border-radius: 0;
+  background: var(--isl-flag) no-repeat center / contain;
+  box-shadow: none;
 }
-/* 路牌插在草地上沿。收缩量放在路牌这一行，折叠动画裁切时不会切到草地 */
-:root:root .ui-as.ui-as .ui-as-chat-folder-row:has(> [data-kc='sidebar.project'][data-open]) { z-index: 1; margin-bottom: calc(-20px * var(--ui-scale)); }
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
 /* ===== 100 结束 ===== */
 
 /* ===== 101. 二代：会话页 =====

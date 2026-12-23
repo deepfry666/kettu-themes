@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "minKettuVersion": "0.1.98",
   "license": "MIT",
-  "description": "整个窗口是一座岛：会话住进小屋，项目是插着路牌的草地。",
+  "description": "以东吴孙友会的风景为底，重画会话页：步骤是一条小路，改动是一张小票，输入框坐在沙滩上。",
   "preview": "assets/preview.png",
   "fonts": {
     "ui": "inter",

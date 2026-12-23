@@ -9,11 +9,11 @@
   "locales": {
     "en": {
       "name": "Eastern Wu Isle 2",
-      "description": "Sessions live in cabins, projects are signposted lawns."
+      "description": "Eastern Wu Isle with its conversation redrawn: steps along a path, changes on a receipt, and the composer on the beach."
     },
     "zh-CN": {
       "name": "东吴孙友会 2 · Eastern Wu Isle 2",
-      "description": "整个窗口是一座岛：会话住进小屋，项目是插着路牌的草地。"
+      "description": "以东吴孙友会的风景为底，重画会话页：步骤是一条小路，改动是一张小票，输入框坐在沙滩上。"
     }
   }
 }

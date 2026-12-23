@@ -1,14 +1,12 @@
 # Eastern Wu Isle 2
 
-**Work in progress, not on the Marketplace yet.** The whole Kettu window as an island. It is a theme of its own: [Eastern Wu Isle](../eastern-wu-isle) stays as it is.
+**Work in progress, not on the Marketplace yet.** The scenery and icons of the first theme, with parts of the interface redrawn. It is a theme of its own: [Eastern Wu Isle](../eastern-wu-isle) stays as it is.
 
 Needs Kettu 0.1.98 or later, whose themes can draw parts of the interface themselves.
 
 Drawn so far:
 
-- Sessions are cabins: the chimney smokes while an agent works, a flag goes up when it waits for you, a letter lies at the door when there is something to read. The roof follows the agent, and idle sessions are smaller cabins with the lights out
-- Projects are lawns with a wooden signpost
-- Bots stand beside a speech bubble that says what they are doing
+- Small marks at the end of a sidebar row: a flag when it waits for you, a letter when there is something to read
 - Replies carry a name tag with the agent's name
 - Steps are stops along a path, with the current one highlighted
 - Changed files come on a receipt, with a bar for lines added and removed
