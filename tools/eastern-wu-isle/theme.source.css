@@ -1914,13 +1914,13 @@
 :root:root :is(
   .k-alert, .k-beta-callout, .k-beta-well, .k-mcp-notice, .k-native-alert, .k-notice,
   .k-plug-banner, .k-pub-alert, .k-u-qsec__banner, .k-vt-notice, .kbb-banner, .kbr-inherit-banner,
-  .kbs-preview__notice, .kettu-cache-notice, .kettu-imp__notice-card, .kettu-plan-pop__well, .ks-dec__history-banner, .ks-gate-card,
-  .ks-genui-callout, .ks-limit-notice, .ks-recovered-notice, .mx-conn-device__well, .mx-errbox, .mx-publish-callout,
+  .kbs-preview__notice, .kettu-cache-notice, .kettu-imp__notice-card, .ks-dec__history-banner, .ks-gate-card,
+  .ks-genui-callout, .ks-limit-notice, .ks-recovered-notice, .mx-errbox, .mx-publish-callout,
   .mx-quiet-banner, .mx-theme-home__banner
 ) {
   border-radius: var(--radius-card) !important;
   font-weight: var(--isl-w6);
-  box-shadow: inset 5px 0 0 0 color-mix(in srgb, currentColor 40%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 22%, transparent);
 }
 :root:root :is(
   .k-rex__card, .mx-fcard, .mx-feat, .k-arts__make-tile, .mx-bi-card, .mx-pubcard,
@@ -2367,7 +2367,7 @@
 :root:root .k-ov-drawer__viewer { border-radius: var(--radius-card); }
 :root:root .k-ov-drawer__tab { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .k-ov-drawer__tab:is([aria-selected='true'], [data-active='true']) { background: var(--isl-mark); box-shadow: none; }
-:root:root .k-ov-callout-danger { border-radius: var(--radius-card); box-shadow: inset 5px 0 0 0 var(--danger); }
+:root:root .k-ov-callout-danger { border-radius: var(--radius-card); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--danger) 45%, transparent); }
 :root:root .k-ov-cmd { border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border-default); }
 :root:root .k-ov-plan-diff, :root:root .k-ov-diff-file { border-radius: var(--radius); }
 :root:root .k-ov-variant { border-radius: var(--radius-card); transition: transform 0.2s var(--isl-ease); }
@@ -3035,32 +3035,12 @@
   box-shadow: var(--isl-puff);
 }
 /* 一轮里第一段话挂小牌；中间隔着工具步骤也算 */
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > .ks-answer[data-agent-message],
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message],
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message],
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message],
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message],
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message] { margin-top: 20px; padding-top: 24px; }
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > .ks-answer[data-agent-message]::before,
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before,
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before,
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before,
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before,
-:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id]:not(:has(> .ks-answer)) + [data-message-id] > .ks-answer[data-agent-message]::before {
-  content: '';
-  position: absolute;
-  top: -13px;
-  left: 20px;
-  width: 58px;
-  height: 26px;
-  border-radius: var(--radius-pill);
-  background: radial-gradient(circle, #4f3b2c 2.6px, transparent 3.2px) center / 12px 26px, var(--isl-who-bg);
-  background-clip: content-box, border-box;
-  background-origin: content-box, border-box;
-  padding-inline: 11px;
-  box-sizing: border-box;
-  transform: rotate(-4deg);
-}
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id] > [data-kc='thread.reply'],
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'],
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'],
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'],
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'],
+:root:root [data-message-id]:has(> .ks-user) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id]:not(:has(> [data-kc='thread.reply'])) + [data-message-id] > [data-kc='thread.reply'] { --isl-plate: flex; margin-top: 20px; padding-top: 24px; }
 :root:root .ks-answer[data-agent-message] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
 :root:root [data-kettu-slot='message-user-bubble'] { border-color: transparent; border-radius: calc(var(--radius-card) * 1.7) calc(var(--radius-card) * 1.7) var(--radius-sm) calc(var(--radius-card) * 1.7); corner-shape: squircle; box-shadow: var(--isl-puff); }
 /* ===== 52 结束 ===== */
@@ -3416,14 +3396,14 @@
   :root:root .ui-as-app::after { --isl-land-w: min(100vw, 118vh); --isl-land-h: calc(var(--isl-land-w) * 0.35); }
 }
 /* 侧栏：上面实底保证看得清，往下渐渐露出海面；没有选风景、或混搭了别的背景时整条实底 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] {
   background: linear-gradient(to bottom, var(--bg-sidebar) 0, var(--bg-sidebar) calc(100% - 235px), color-mix(in srgb, var(--bg-sidebar) 82%, transparent) calc(100% - 195px), color-mix(in srgb, var(--bg-sidebar) 52%, transparent) calc(100% - 150px), color-mix(in srgb, var(--bg-sidebar) 34%, transparent) calc(100% - 100px), color-mix(in srgb, var(--bg-sidebar) 26%, transparent) 100%), var(--isl-side) no-repeat left 50% bottom calc(var(--isl-land-h) * 0.2 - 8px) / var(--isl-side-w) auto, var(--isl-tile) repeat-x left bottom -8px / auto var(--isl-land-h), var(--isl-sky) !important;
   background-origin: border-box !important;
 }
 /* 首页：整片画面，不套边框 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: 0; }
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='new'],
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: 0; }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='new'],
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
 :root:root .kettu-start__notes:has(> :not(p:empty)), :root:root .kettu-pickup__body { background: var(--bg-surface); }
 /* ===== 58 结束 ===== */
 
@@ -3476,7 +3456,7 @@
 /* 侧面板打开和收起时滑过去的那片底，也用同样的角 */
 :root:root .kp-glide-wing { border-radius: var(--isl-r-panel); corner-shape: superellipse(2); }
 /* 首页是整片画面，不要底板 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='eastern-wu-isle/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new'])::after { display: none; }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new'])::after { display: none; }
 /* 顶栏浮在天空上时，底板自己有上沿，不再叠一条波浪 */
 :root:root .kp-head.kettu-sheet-head { margin-bottom: min(var(--border-width), var(--sheet-head)); }
 :root:root :is(.kp-head, .k-ov-topbar).kettu-sheet-head::after { display: none; }
@@ -3665,3 +3645,128 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .ks-genui-chart__bar,
 :root:root .ks-genui-chart__bar ~ text { --primary-foreground: var(--link); }
 /* ===== 79 结束 ===== */
+
+/* ===== 100. 侧栏的状态小图案 =====
+ * 列表保持干净，只把行尾的状态圆点换成小图案：等你处理是红旗，有新回复是信封。干活时的小动画见 75。
+ */
+:root:root { --isl-flag: url('assets/run/flag.webp'); --isl-letter: url('assets/scene/letter.svg'); }
+:root:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) { --isl-flag: url('assets/run/flag-still.webp'); }
+@media (prefers-reduced-motion: reduce) { :root:root { --isl-flag: url('assets/run/flag-still.webp'); } }
+:root:root .kettu-row-end [data-kettu-slot='status-dot']:is([data-status='waiting'], [data-status='unread']) {
+  width: calc(17px * var(--ui-scale));
+  height: calc(17px * var(--ui-scale));
+  border-radius: 0;
+  background: var(--isl-flag) no-repeat center / contain;
+  box-shadow: none;
+}
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
+/* 项目就是一行文件夹：名字稍重一点，项目之间留一点空，不加底色和图画 */
+:root:root .ui-as.ui-as .ui-as-chat-folder .ui-as-side__text { font-weight: var(--isl-w7); }
+:root:root .ui-as.ui-as .kettu-side-sortable + .kettu-side-sortable { margin-top: 8px; }
+/* ===== 100 结束 ===== */
+
+/* ===== 101. 会话页 =====
+ * 名牌、步骤、改动画在 components/thread.*，这里只管 Kettu 自己画的外壳。
+ */
+/* 表格在白卡片里垫一层沙色 */
+:root:root [data-kc='thread.reply'] [data-table-scroll] { background: var(--bg-subtle); box-shadow: none; }
+/* 步骤的图标跟站牌一样大 */
+:root:root :is([data-kc='thread.tool'], [data-kc='thread.thought']) .stop svg { width: calc(26px * var(--ui-scale)); height: calc(26px * var(--ui-scale)); }
+/* 「收起」跟着卡片走，不再另画一条横线 */
+:root:root .ui-tcc-group:has(.ui-tcc-group__list > [data-kc]) .ui-tcc-group__foot { border-top-color: transparent; }
+/* 展开的步骤放在一张卡片里 */
+:root:root .ui-tcc-group__list:has(> [data-kc]) { padding: 8px; border-radius: calc(var(--radius-card) * 1.2); background: var(--bg-surface); box-shadow: var(--isl-puff); }
+/* ===== 101 结束 ===== */
+
+/* ===== 102. 用量页 =====
+ * 图表在 components/usage.*。这六个颜色是 Kettu 给图表排的顺序，柱子、圆环和明细表一起换；第一个跟着用户选的配色走。
+ */
+:root:root [data-kettu-region='usage'] {
+  --series-1: color-mix(in srgb, var(--primary-from) 72%, #cfc8b2);
+  --series-2: #ef9a76;
+  --series-3: #f3c552;
+  --series-4: #a3b3f2;
+  --series-5: #f0a9ba;
+  --series-6: #b6b09c;
+}
+/* 四张小卡片各有底色，外面不再垫一整条白底 */
+:root:root:root [data-kettu-slot='usage-chart'][data-kc='usage.totals'] { background: none !important; box-shadow: none !important; }
+/* ===== 102 结束 ===== */
+
+/* ===== 103. 给部件用的画 ===== */
+:root:root { --isl-ship-raft: url('assets/scene/ship-raft.svg'); --isl-ship-sail: url('assets/scene/ship-sail.svg'); --isl-ship-ketch: url('assets/scene/ship-ketch.svg'); --isl-ship-steamer: url('assets/scene/ship-steamer.svg'); --isl-ship-liner: url('assets/scene/ship-liner.svg'); --isl-ship-airship: url('assets/scene/ship-airship.svg'); --isl-wave-low: url('assets/scene/wave-low.svg'); --isl-wave-medium: url('assets/scene/wave-medium.svg'); --isl-wave-high: url('assets/scene/wave-high.svg'); --isl-wave-xhigh: url('assets/scene/wave-xhigh.svg'); --isl-wave-max: url('assets/scene/wave-max.svg'); --isl-wave-ultra: url('assets/scene/wave-ultra.svg'); }
+/* 空页面画哪一幅：看它在哪个页面里 */
+:root:root { --isl-empty: var(--isl-art-bottle); }
+:root:root [data-kettu-region='overview'] { --isl-empty: var(--isl-art-hammock); }
+:root:root [data-kettu-region='routines'] { --isl-empty: var(--isl-art-bell); }
+:root:root :is([data-kettu-region='artifacts'], [data-kettu-region='bot'], [data-kettu-region='settings']) { --isl-empty: var(--isl-art-sprout); }
+:root:root :is([data-kettu-region='usage'], [data-kettu-region='search'], [data-kettu-region='marketplace'], [data-kettu-region='remote-desktop']) { --isl-empty: var(--isl-art-telescope); }
+:root:root [data-kettu-region='side-panel'] { --isl-empty: var(--isl-art-chest); }
+:root:root [data-kc='ui.empty']::before { display: none !important; }
+/* ===== 103 结束 ===== */
+
+/* ===== 104. 产物的工具栏 =====
+ * 主区域、右侧面板、页面底部那条，里面的按钮原来有三种圆角、四种底色。
+ * 统一成一样高、一样圆、平时没有底色，指着或打开着才浮出沙色；彩色图标已经够认了。
+ */
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) :is(button, a):is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']) {
+  height: calc(28px * var(--ui-scale));
+  min-width: calc(28px * var(--ui-scale));
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  font-size: calc(13px * var(--ui-scale));
+  font-weight: var(--isl-w6);
+}
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) :is(button, a):is(.avs-bar__btn, .avs-mode, .avs-dock__btn, .avs-ctx__btn, .avs-ctx__tool, .ui-buttonc, [data-kettu-slot='button']):is(:hover, [aria-expanded='true'], [data-popup-open]) { background: var(--button-secondary-bg) !important; }
+:root:root:root:root:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) :is(button, a):focus-visible { outline: 2px solid var(--isl-ring); outline-offset: -2px; }
+:root:root :is(.avs-bar__tools, .avs-ctx, .avs-dock) button:is(.ui-buttonc, [data-kettu-slot='button']) > svg[data-kettu-theme-icon] { box-shadow: none; }
+/* 分享的图标原来装在小一号的框里，右边被切掉一截 */
+:root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon { display: grid; place-items: center; width: calc(16px * var(--ui-scale)); height: calc(16px * var(--ui-scale)); overflow: visible; }
+:root:root:root :is(.avs-bar__tools, .avs-ctx) .ui-buttonc .ui-buttonc__icon > svg { width: 100% !important; height: 100% !important; }
+/* ===== 104 结束 ===== */
+
+/* ===== 105. 看得清 =====
+ * 这套主题先要好用：图标缩到 16 像素、离远一点也要认得出，按钮的底托要和图标、和背景都分得开。
+ */
+/* 小图标放大一成多，不占排版的位置 */
+:root:root svg[data-kettu-theme-icon]:is([width='14'], [width='15'], [width='16'], [width='17'], [width='18'], .size-3\.5, .size-3\.75, .size-4, .size-4\.5):not(.kettu-ab-btn > *, .ui-as-side__item > *) { scale: 1.14; }
+/* 顶栏的圆托：白天用奶白、夜里用深棕，再描一圈边，彩色图标和天空都不会跟它混在一起 */
+:root:root { --isl-disc: #fffdf2; --isl-disc-line: rgba(94, 70, 52, 0.42); }
+:root:root[data-theme='dark'] { --isl-disc: #2a221a; --isl-disc-line: rgba(255, 236, 196, 0.42); }
+:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']),
+:root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn {
+  background-color: var(--isl-disc);
+  box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift);
+}
+:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true'], [data-active]):not(:disabled),
+:root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+/* 圆环和进度条：没用到的那一截也要看得见一圈 */
+:root:root { --isl-gauge: #5fa636; --isl-gauge-track: rgba(94, 66, 32, 0.24); }
+:root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.24); }
+:root:root .ks-chip svg.fill-none > :first-child { stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-opacity: 1; opacity: 1; }
+/* 勾选：绿底上用深色勾，浅底上的勾用深一点的绿 */
+:root:root:root [data-slot='checkbox'][data-checked], :root:root:root [data-kettu-slot='checkbox']:is([data-checked], [data-indeterminate]) { border-color: #4b8a18; background: #8fce5c; color: #2f2114; }
+:root:root:root:not([data-theme='dark']) .ui-mdpc__check { color: #3f7a10; }
+/* 标签页的关闭：原来只有一半不透明，十一像素 */
+:root:root:root .kp-stab[data-selected]:not([data-editing], [data-dragging]) .kp-stab__x { opacity: 1; color: var(--text-primary); }
+:root:root .kp-stab__x > svg { width: 13px; height: 13px; }
+/* 橙色小圆数字：白字换深字 */
+:root:root:root .kettu-ab-badge:not([data-tone='blue']) { background: #f3a071; color: #33200f; font-size: calc(10.5px * var(--ui-scale)); }
+/* 选中的标签底色较深时，旁边的次要文字跟着提亮；浅底上的青字压深 */
+:root:root:root[data-theme='dark'] .k-ov-seg-count--blocking { color: #ffe0cc; }
+:root:root .kstar { color: var(--text-primary); }
+:root:root .kp-ctx__tools svg:not([data-kettu-theme-icon]) { color: var(--text-primary); }
+:root:root:root[data-theme='dark'] :is(.k-ov-seg-count--muted, .kettu-mode-switch__label, .ks-chip__dim) { color: var(--text-primary); }
+:root:root:not([data-theme='dark']) :is(.ks-user .text-control-on, .kmp-cat-ad__badge) { color: color-mix(in srgb, var(--control-on) 78%, #1c1408); }
+:root:root:root[data-theme='dark'] .mk-author-tile__initials { color: #fffdf2; }
+/* 不能点的按钮褪色但字还读得出 */
+:root:root:root :is([data-kettu-slot='button'], .ui-buttonc, .kb-git-btn):disabled { opacity: 0.68; filter: saturate(0.55); }
+/* 最小的字提到 11 像素 */
+:root:root :is(.ui-cmc__label, .ui-prc__kbd, .ui-segc__count, .kp-badge) { font-size: max(11px, calc(11px * var(--type-scale-caption, 1) * var(--ui-scale))); }
+/* 额度弹层：卡片直接放在弹层上，不再套一层底框，圆角和别的卡片一样 */
+:root:root:root .kettu-plan-pop__well { padding: 4px; border-color: transparent !important; background: none !important; box-shadow: none !important; }
+:root:root:root .kettu-plan-pop .kettu-plan-card { border-radius: var(--radius-card) !important; }
+/* ===== 105 结束 ===== */

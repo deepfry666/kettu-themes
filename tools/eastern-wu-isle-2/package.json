@@ -1,5 +1,0 @@
-{
-  "name": "eastern-wu-isle-2-build",
-  "private": true,
-  "scripts": { "build": "node ../eastern-wu-isle/build.cjs eastern-wu-isle-2" }
-}
