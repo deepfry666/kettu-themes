@@ -1380,8 +1380,9 @@
   padding-inline: 5px;
 }
 /* 标题不再占满整行，由它后面的第一个标记把右边一串推到行尾，和没选中的行对齐 */
-:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text + * { margin-left: auto; }
-:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text + * ~ .kettu-row-end { margin-left: 0; }
+/* 会话来自多台电脑时，标题后面先跟着只给读屏用的 .sr-only，它不占位置，要跳过它找第一个看得见的标记 */
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text ~ :not(.sr-only, .ui-as-side__text ~ :not(.sr-only) ~ *) { margin-left: auto; }
+:root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text ~ :not(.sr-only) ~ .kettu-row-end { margin-left: 0; }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before {
   content: '';
   position: absolute;
