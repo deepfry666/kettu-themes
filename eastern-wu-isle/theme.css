@@ -1688,6 +1688,17 @@
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='sheet']:has([data-kettu-region='new']) { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: 0; }
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='new'], :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * [data-kettu-region='new'] [data-kettu-region='topbar'] { background: transparent !important; }
 :root:root .kettu-start__notes:has(> :not(p:empty)), :root:root .kettu-pickup__body { background: var(--bg-surface); }
+/* 手机端用的位图：iOS 只认 PNG，电脑上还是上面的矢量风景和原来的矢量底纹。
+ * 图片地址里的 scene/island- 等字样也是上面认风景用的，改名要一起改。
+ * 网页版的图片地址是 blob:，认不出名字，改认清单里的透明度 0.52。 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src*='/assets/scene/'], :root:root .kettu-theme-bg[data-theme-bg-region='window'] > img[src^='blob:'][style*='opacity: 0.52'] { opacity: 0 !important; }
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/dots-light.png'] { background-image: url('assets/bg/dots-light.svg') !important; }
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/dots-dark.png'] { background-image: url('assets/bg/dots-dark.svg') !important; }
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/scene/leaves-light.png'] { background-image: url('assets/scene/leaves-light.svg') !important; }
+:root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/scene/leaves-dark.png'] { background-image: url('assets/scene/leaves-dark.svg') !important; }
+/* 白天的主按钮字色：手机上它写在深棕底上，要用奶白；电脑上写在亮色主按钮上，要用深色。
+ * 清单里 primary-foreground 给手机用，电脑的深色存在两边都不画的 button-destructive-fg 里，在这里换回来 */
+:root:root:root:not([data-theme='dark']), :root:root [data-theme='light'][data-theme][data-theme] { --primary-foreground: var(--button-destructive-fg); }
 /* ===== 58 结束 ===== */
 
 /* ===== 64. 看得清、分得开 ===== */

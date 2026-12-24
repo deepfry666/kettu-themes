@@ -670,7 +670,8 @@
                 "primary-to": "#F9A28E",
                 "primary-hover-from": "#FFB9A8",
                 "primary-hover-to": "#FFB9A8",
-                "primary-foreground": "#4A1B10",
+                "primary-foreground": "#FFFDF4",
+                "button-destructive-fg": "#4A1B10",
                 "primary-ring": "#F9A28E",
                 "focus": "#A74835",
                 "edit-ring": "#A74835",
@@ -737,7 +738,8 @@
                 "primary-to": "#A9B9F8",
                 "primary-hover-from": "#C0CCFB",
                 "primary-hover-to": "#C0CCFB",
-                "primary-foreground": "#17224F",
+                "primary-foreground": "#FFFDF4",
+                "button-destructive-fg": "#17224F",
                 "primary-ring": "#A9B9F8",
                 "focus": "#4660B8",
                 "edit-ring": "#4660B8",
@@ -804,7 +806,8 @@
                 "primary-to": "#F8AABB",
                 "primary-hover-from": "#FBC2CF",
                 "primary-hover-to": "#FBC2CF",
-                "primary-foreground": "#4E1529",
+                "primary-foreground": "#FFFDF4",
+                "button-destructive-fg": "#4E1529",
                 "primary-ring": "#F8AABB",
                 "focus": "#A64467",
                 "edit-ring": "#A64467",
@@ -871,7 +874,8 @@
                 "primary-to": "#F7CD67",
                 "primary-hover-from": "#FBDC8C",
                 "primary-hover-to": "#FBDC8C",
-                "primary-foreground": "#4A3203",
+                "primary-foreground": "#FFFDF4",
+                "button-destructive-fg": "#4A3203",
                 "primary-ring": "#F7CD67",
                 "focus": "#865E03",
                 "edit-ring": "#865E03",
@@ -981,7 +985,7 @@
             "light": {
               "backgrounds": {
                 "thread": {
-                  "src": "assets/scene/leaves-light.svg",
+                  "src": "assets/scene/leaves-light.png",
                   "overlayOpacity": 0.92
                 }
               }
@@ -989,7 +993,7 @@
             "dark": {
               "backgrounds": {
                 "thread": {
-                  "src": "assets/scene/leaves-dark.svg"
+                  "src": "assets/scene/leaves-dark.png"
                 }
               }
             }
@@ -1004,12 +1008,18 @@
           "patch": {
             "light": {
               "backgrounds": {
-                "thread": null
+                "thread": {
+                  "opacity": 0,
+                  "overlayOpacity": 0
+                }
               }
             },
             "dark": {
               "backgrounds": {
-                "thread": null
+                "thread": {
+                  "opacity": 0,
+                  "overlayOpacity": 0
+                }
               }
             }
           }
@@ -1109,14 +1119,14 @@
             "light": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/forest-light.svg"
+                  "src": "assets/scene/forest-phone-light.png"
                 }
               }
             },
             "dark": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/forest-dark.svg"
+                  "src": "assets/scene/forest-phone-dark.png"
                 }
               }
             }
@@ -1132,14 +1142,14 @@
             "light": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/snow-light.svg"
+                  "src": "assets/scene/snow-phone-light.png"
                 }
               }
             },
             "dark": {
               "backgrounds": {
                 "window": {
-                  "src": "assets/scene/snow-dark.svg"
+                  "src": "assets/scene/snow-phone-dark.png"
                 }
               }
             }
@@ -1425,7 +1435,7 @@
       "primary-hover-to": "#3DD4C6",
       "primary-ring": "rgba(25, 200, 185, 0.40)",
       "primary-highlight": "transparent",
-      "primary-foreground": "#08332F",
+      "primary-foreground": "#FFFDF4",
       "switch-on": "#0E8C81",
       "switch-thumb": "#FFFDF4",
       "switch-off": "#C4B89E",
@@ -1583,7 +1593,7 @@
       "button-ghost-fg": "#66492B",
       "button-ghost-hover-bg": "rgba(121, 79, 39, 0.08)",
       "button-destructive-bg": "#C4524E",
-      "button-destructive-fg": "#FFFFFF",
+      "button-destructive-fg": "#08332F",
       "destructive-foreground": "#FFFFFF",
       "on-fill": "#FFFFFF",
       "scrollbar-thumb-active": "rgba(121, 79, 39, 0.55)",
@@ -1636,13 +1646,13 @@
     },
     "backgrounds": {
       "window": {
-        "src": "assets/scene/island-light.svg",
+        "src": "assets/scene/island-phone-light.png",
         "fit": "contain",
         "position": "bottom",
-        "opacity": 0
+        "opacity": 0.52
       },
       "thread": {
-        "src": "assets/bg/dots-light.svg",
+        "src": "assets/bg/dots-light.png",
         "fit": "tile",
         "opacity": 1,
         "overlay": "#F3EAD3",
@@ -1908,13 +1918,13 @@
     },
     "backgrounds": {
       "window": {
-        "src": "assets/scene/island-dark.svg",
+        "src": "assets/scene/island-phone-dark.png",
         "fit": "contain",
         "position": "bottom",
-        "opacity": 0
+        "opacity": 0.52
       },
       "thread": {
-        "src": "assets/bg/dots-dark.svg",
+        "src": "assets/bg/dots-dark.png",
         "fit": "tile",
         "opacity": 1,
         "overlay": "#2A231C",
