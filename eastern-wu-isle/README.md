@@ -3,7 +3,7 @@
 A cozy island theme: daytime in light mode, night in dark mode.
 
 - Three original sceneries: island, forest camp and snow cabin, all fitted to wide and narrow windows, plus an indigo starry night for the island
-- 201 hand-drawn icons on pastel tiles, shared by light and dark
+- 201 hand-drawn icons on pastel tiles, each inked in a deeper shade of its own tile, shared by light and dark
 - Matte surfaces with one set of soft shadows, wavy dividers and empty-state drawings
 - Small marks at the end of a sidebar row: a flag when it waits for you, a letter when there is something to read
 - Replies carry a name tag with the agent's name, steps are stops along a path, and changed files come on a receipt
@@ -17,6 +17,8 @@ A cozy island theme: daytime in light mode, night in dark mode.
 - Every toggle animates: folders open and sprout, selections slide, pages float in
 - Built to stay light: typing and switching are not slowed, and looping motion pauses when the window or menu is not in use
 - Five mallet notification sounds
+
+Kettu on iPhone uses it too: colors, home scenery and the thread pattern follow the theme, while icons and type stay the app's own.
 
 Needs Kettu 0.1.98 or later. Runs on macOS and Windows.
 
