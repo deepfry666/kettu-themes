@@ -2198,4 +2198,7 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .ui-atrc__status { font-weight: var(--isl-w7); }
 :root:root .ui-atrc__row { border-radius: var(--radius); }
 :root:root .ui-atrc__mark path, :root:root .ui-atrc__mark circle { stroke-width: 2; }
+/* 键盘快捷键：不能改的那些原来是裸文字，也画成键帽；列表放不下时底边渐隐 */
+:root:root [role='dialog'] dd > span.font-mono.text-small.text-tertiary { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-sm); background: var(--bg-subtle); color: var(--text-secondary); font-family: var(--font-sans); font-weight: var(--isl-w7); }
+:root:root [role='dialog'] .\@container.-mx-px.overflow-y-auto { animation: isl-list-fade linear both; animation-timeline: scroll(self block); }
 /* ===== 108 结束 ===== */
