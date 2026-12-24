@@ -2066,10 +2066,10 @@
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item'])[data-highlighted] > svg { transform: rotate(-8deg) scale(1.12); }
 :root:root :is([data-slot='dropdown-menu-item'], [data-slot='context-menu-item'], [data-slot='select-item'], [data-slot='combobox-item']) > svg { transition: transform 0.24s var(--isl-spring); }
 :root:root :is([data-slot='dropdown-menu-separator'], [data-slot='context-menu-separator'], [data-slot='combobox-separator'], .ui-as-menu__sep) {
-  height: 8px !important;
-  margin-block: 3px;
+  height: 9px !important;
+  margin-block: 1px;
   border: 0;
-  background: var(--isl-squiggle) repeat-x center / 24px 8px !important;
+  background: linear-gradient(var(--border-subtle), var(--border-subtle)) no-repeat center / calc(100% - 12px) 1px !important;
 }
 :root:root [data-slot='select-trigger'],
 :root:root [data-slot='combobox-trigger'] { border-radius: var(--radius); font-weight: var(--isl-w6); }
@@ -3817,7 +3817,7 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .kettu-ctx__bar { background-color: var(--isl-gauge-track) !important; }
 /* 同一排的图标一样大：Kettu 自己的线图标跟主题图标对齐，模型弹层左侧的皇冠不再多放大一成 */
 :root:root :is(.ui-as-chat-row__tools, .kp-ctx__tools) button > svg:not([data-kettu-theme-icon]) { width: 18px; height: 18px; }
-:root:root .kettu-agent-picker__rail svg[data-kettu-theme-icon] { scale: 1; }
+:root:root .kettu-agent-picker__rail svg[data-kettu-theme-icon] { scale: 1 !important; }
 :root:root:not([data-theme='dark']) .ui-mdpc__trigger .ui-mdpc__name { color: color-mix(in srgb, var(--link) 88%, #1c1408); }
 /* 更新说明：左边一格会裁掉超出的部分，图标不再放大；“插件”和 MCP 这类 Kettu 没给图标，补上，其余没有的用标签图标 */
 :root:root .rn-area { grid-template-columns: 17px minmax(0, 1fr); }
@@ -3863,3 +3863,19 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 键盘焦点画在胶囊里面，跟着胶囊的圆角，不在外面再套一圈 */
 :root:root:root .ui-segc.ui-segc .ui-segc__opt:focus-visible { outline: 1.5px solid color-mix(in srgb, var(--text-primary) 62%, transparent); outline-offset: -1.5px; }
 /* ===== 107 结束 ===== */
+
+/* ===== 108. 弹窗和菜单 =====
+ * 菜单分隔用细线（见 21）：长菜单有四五段，条条波浪线太闹，也和“＋”菜单不一致。
+ */
+/* 快捷键：两个字符也放得下，不顶出键帽 */
+:root:root :is(.ui-pmc__kbd, .ui-ccc__option-key) { box-sizing: border-box; flex: none; width: auto; min-width: calc(20px * var(--ui-scale)); height: calc(18px * var(--ui-scale)); padding: 0 6px; line-height: calc(18px * var(--ui-scale)); text-align: center; }
+/* 弹层里的数量：没有选中的意思，不用黄色 */
+:root:root .rounded-full.bg-selected.text-tertiary.tabular { background: color-mix(in srgb, var(--text-primary) 11%, transparent); color: var(--text-secondary); font-weight: var(--isl-w7); }
+/* 日期选择器：按钮和别处一样是胶囊，星期字提到 11 像素 */
+:root:root :is(.ui-drpc__btn, .ui-drpc__preset, .ui-drpc__icon-btn) { border-radius: var(--radius-pill); }
+:root:root .ui-drpc__btn { padding-inline: 14px; font-weight: var(--isl-w7); }
+:root:root .ui-drpc__weekday { color: var(--text-secondary); font-size: max(11px, calc(11px * var(--ui-scale))); }
+/* 夜里选中的行底色偏亮，旁边的次要小字跟着提亮 */
+:root:root:root[data-theme='dark'] :is([data-highlighted], [data-selected], [data-active], [aria-current], .bg-selected):not(.tabular) :is(.text-tertiary, .text-caption, .kettu-bot-subchat__time) { color: var(--text-primary); }
+:root:root:root[data-theme='dark'] .kettu-bot-subchat:is([data-selected], [data-active], [aria-current]) .kettu-bot-subchat__time { color: var(--text-primary); }
+/* ===== 108 结束 ===== */
