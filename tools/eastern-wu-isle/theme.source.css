@@ -2317,14 +2317,31 @@
 :root:root .ui-mdpc__check { color: #5a9e1e; }
 :root:root[data-theme='dark'] .ui-mdpc__check { color: #a6db7c; }
 :root:root .ui-mdpc__fill { background: var(--bg-selected); }
-:root:root .ui-mdpc__settings,
-:root:root .ui-mdpc__foot { border-top-color: transparent !important; box-shadow: none; background: var(--isl-squiggle) repeat-x left top / 24px 8px; }
+/* 弹层里已经有一片海，分隔不再用波浪：上面一条细线，下面只留白 */
+:root:root .ui-mdpc__settings { margin-top: 6px; padding-top: 6px; border-top-color: transparent !important; box-shadow: none; background: linear-gradient(var(--border-subtle), var(--border-subtle)) no-repeat center top / calc(100% - 24px) 1px; }
+:root:root .ui-mdpc__foot { border-top-color: transparent !important; box-shadow: none; background: none; }
+/* Kettu 把弹层定死在 386 像素，海浪滑块比自带的高，模型列表会被切在一行中间：按内容长高，最高 560 */
+:root:root .kettu-agent-picker .ui-mdpc__pop[data-rail] { height: auto; max-height: min(var(--ui-mdpc-room, 560px), 560px); }
+:root:root .kettu-agent-picker .ui-mdpc__option { padding-block: 2px; }
+/* 还是放不下时底边渐隐，滚到底就全部显示；能放下时滚动时间线不生效，也就没有渐隐 */
+@keyframes isl-list-fade {
+  0%, 90% { mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
+  100% { mask-image: linear-gradient(to bottom, #000 100%, transparent); }
+}
+:root:root .kettu-agent-picker .ui-mdpc__list { animation: isl-list-fade linear both; animation-timeline: scroll(self block); }
+/* 开着 Ultracode 时弹层底部有一片光，调淡到不影响最下面那行小字 */
+:root:root .kettu-model-picker .ui-mdpc__glow > .kettu-ultra-floor { opacity: 0.26; }
+:root:root[data-theme='dark'] .kettu-model-picker .ui-mdpc__glow > .kettu-ultra-floor { opacity: 0.2; }
+:root:root .kettu-model-picker .ui-mdpc__foot { color: var(--text-primary); }
+/* Ultracode 用小火箭：原来的流程图缩小后太碎，又和旁边的快速模式同是紫底。只换这个弹层，别处的工作流图标不变 */
+:root:root .ui-mdpc svg[data-kettu-theme-icon='WorkflowSquare01Icon'] { background: url('assets/icons/ui/rocket.svg') center / 100% 100% no-repeat; }
+:root:root .ui-mdpc svg[data-kettu-theme-icon='WorkflowSquare01Icon'] > image { display: none; }
 :root:root .ui-mdpc__toggle-icon { transition: transform 0.26s var(--isl-spring); }
 :root:root .ui-mdpc__toggle:hover .ui-mdpc__toggle-icon { transform: rotate(-12deg) scale(1.15); }
 :root:root .ui-mdpc__toggle-label { font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__seg-btn { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__fly-row { border-radius: var(--radius); }
-:root:root .ui-mdpc__search { border-bottom-color: transparent; background: var(--isl-squiggle) repeat-x left bottom / 24px 8px; }
+:root:root .ui-mdpc__search { background: none; }
 :root:root .kettu-agent-picker__agent { border-radius: var(--radius); transition: transform 0.2s var(--isl-spring); }
 :root:root .kettu-agent-picker__agent:hover { transform: scale(1.08); }
 :root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); }
@@ -2449,8 +2466,8 @@
 :root:root .kettu-ab-btn > svg:first-child:not(.size-5) { width: 32px; height: 32px; border-radius: 42%; transition: transform 0.22s var(--isl-spring), box-shadow 0.15s var(--isl-ease); }
 :root:root :is(.ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg, .kettu-settings__group .ui-as-side__item > svg) { width: 24px; height: 24px; margin-inline: -4px; border-radius: 42%; box-sizing: border-box; }
 /* 导航里的线条图标（更多、更新、分享等）没有自带底，补一块同样的磁贴 */
-:root:root .kettu-ab-btn > svg:first-child:not([data-kettu-theme-icon], .size-5) { box-sizing: border-box; padding: 6px; background: #d0b988; color: #4f3b2c; }
-:root:root :is(.ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg, .kettu-settings__group .ui-as-side__item > svg):not([data-kettu-theme-icon]) { padding: 4px; background: #d0b988; color: #4f3b2c !important; }
+:root:root .kettu-ab-btn > svg:first-child:not([data-kettu-theme-icon], .size-5) { box-sizing: border-box; padding: 6px; background: #d0b988; color: #6a5434; }
+:root:root :is(.ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item > svg, .kettu-settings__group .ui-as-side__item > svg):not([data-kettu-theme-icon]) { padding: 4px; background: #d0b988; color: #6a5434 !important; }
 /* 操作类线条图标统一粗细和圆头 */
 :root:root svg[viewBox='0 0 24 24'][fill='none'][color]:not([data-kettu-theme-icon]) > [stroke-width] { stroke-width: 2.2px; stroke-linecap: round; stroke-linejoin: round; }
 :root:root svg[viewBox='0 0 24 24'][fill='none'][color]:not([data-kettu-theme-icon]) > [stroke-width='2.5'] { stroke-width: 3.6px; }
@@ -2469,44 +2486,19 @@
 :root:root .kettu-ab-ring::before { content: ''; position: absolute; inset: 2px; border-radius: 42%; background: #9bd19b; }
 :root:root .kettu-ab-ring:has(> svg > .text-limit-warn)::before { background: #f3d272; }
 :root:root .kettu-ab-ring:has(> svg > .text-limit-bad)::before { background: #f59d80; }
-:root:root .kettu-ab-ring > * { position: relative; color: #4f3b2c; }
-:root:root .kettu-ab-ring > svg > g { color: #4f3b2c; }
+:root:root .kettu-ab-ring > * { position: relative; color: #47683f; }
+:root:root .kettu-ab-ring > svg > g { color: #47683f; }
 :root:root .kettu-ab-ring > svg circle:first-child { stroke: rgba(79, 59, 44, 0.2); }
 :root:root .kettu-ab-avatar { background: #f0ac7e; color: #4f3b2c; font-weight: var(--isl-w8); }
 :root:root :is(.kettu-ab-avatar, .kettu-ab-avatar-img) { width: 32px; height: 32px; border-radius: 42%; }
 
-/* ===== 38. 项目文件夹：同一个图形开合变形，git 项目带种子和小苗 ===== */
-:root:root svg[data-project-folder] { overflow: visible; }
-:root:root svg[data-project-folder] > path { transform: scale(0.5); transform-origin: 0 0; transition: d 0.32s var(--isl-spring); }
-:root:root svg[data-project-folder] > path:nth-of-type(1) { d: path('M4 14C4 10.7 6.7 8 10 8L18.5 8C20.2 8 21.9 8.8 23.1 10.2L26 13.5L38 13.5C41.3 13.5 44 16.2 44 19.5L44 36C44 39 41.5 41.5 38 41.5L10 41.5C6.7 41.5 4 39 4 36Z'); fill: #D9962F; }
-:root:root svg[data-project-folder] > path:nth-of-type(2) { d: path('M3 23C3 20 5.5 17.5 8.5 17.5L39.5 17.5C42.5 17.5 45 20 45 23L45 34.5C45 38.4 41.9 41.5 38 41.5L10 41.5C6.1 41.5 3 38.4 3 34.5ZM15.7 26.5L32.3 26.5C34.1 26.5 35 27.7 35 29.2C35 30.8 34.1 32 32.3 32L15.7 32C13.9 32 13 30.8 13 29.2C13 27.7 13.9 26.5 15.7 26.5Z'); fill: #F5C451; fill-rule: evenodd; }
-:root:root svg[data-project-folder][data-repo] > path:nth-of-type(2) { d: path('M3 23C3 20 5.5 17.5 8.5 17.5L39.5 17.5C42.5 17.5 45 20 45 23L45 34.5C45 38.4 41.9 41.5 38 41.5L10 41.5C6.1 41.5 3 38.4 3 34.5Z'); }
-:root:root [aria-expanded='true'] > svg[data-project-folder] > path:nth-of-type(1) { d: path('M3 13C3 9.7 5.7 7 9 7L17.5 7C19.2 7 20.9 7.8 22.1 9.2L25 12.5L35 12.5C38.3 12.5 41 15.2 41 18.5L41 36C41 39 38.5 41.5 35 41.5L9 41.5C5.7 41.5 3 39 3 35.5Z'); }
-:root:root [aria-expanded='true'] > svg[data-project-folder] > path:nth-of-type(2) { d: path('M8.2 27C9.1 24.5 11.3 23 13.9 23L43 23C45.5 23 47.1 25.2 46.4 27.5L42.8 38.1C42.2 40.1 40.2 41.6 38 41.6L6.8 41.6C4.4 41.6 2.7 39.3 3.5 37ZM19.2 29.5L34.4 29.5C36.2 29.5 36.9 30.6 36.4 32C35.9 33.500 34.7 34.5 32.9 34.5L17.7 34.5C15.9 34.5 15.200 33.500 15.700 32C16.2 30.600 17.4 29.5 19.2 29.5Z'); }
-:root:root [aria-expanded='true'] > svg[data-project-folder][data-repo] > path:nth-of-type(2) { d: path('M8.2 27C9.1 24.5 11.3 23 13.9 23L43 23C45.5 23 47.1 25.2 46.4 27.5L42.8 38.1C42.2 40.1 40.2 41.6 38 41.6L6.8 41.6C4.4 41.6 2.7 39.3 3.5 37Z'); }
+/* ===== 38. 项目文件夹：和别处的文件夹用同一张图，git 项目展开时冒出小苗 ===== */
+/* Kettu 自己画的两片藏起来，底图换成图标文件，描边和标签条就不会两套 */
+:root:root svg[data-project-folder] { overflow: visible; background: url('assets/icons/ui/folder.svg') center / 100% 100% no-repeat; }
+:root:root [aria-expanded='true'] > svg[data-project-folder] { background-image: url('assets/icons/ui/folder-open.svg'); }
+:root:root svg[data-project-folder] > path { display: none; }
 :root:root svg[data-project-folder] > [data-project-folder-branch] { transform: none; }
 :root:root svg[data-project-folder] > [data-project-folder-branch] > * { display: none; }
-/* 收起时是一粒棕色种子，打开时小苗从前盖后面长出来 */
-:root:root svg[data-project-folder] > [data-project-folder-branch] > path:nth-of-type(2) {
-  display: inline;
-  d: path('M0 -7C3.2 -3.8 5.2 -1 5.2 1.8C5.2 4.8 2.9 6.8 0 6.8C-2.9 6.8 -5.2 4.8 -5.2 1.8C-5.2 -1 -3.2 -3.8 0 -7Z');
-  fill: #7a4a24;
-  stroke: none;
-  transform-origin: 0 0;
-  transform: translate(12px, 14.8px) rotate(24deg) scale(0.5);
-  transition: transform 0.24s var(--isl-spring) 0.12s;
-}
-:root:root [aria-expanded='true'] > svg[data-project-folder] > [data-project-folder-branch] > path:nth-of-type(2) { transform: translate(12px, 14.8px) rotate(60deg) scale(0); transition: transform 0.14s var(--isl-ease); }
-:root:root svg[data-project-folder] > [data-project-folder-branch] > circle:first-of-type {
-  display: inline;
-  cx: 11.1px;
-  cy: 15.3px;
-  r: 0.75px;
-  fill: #c9935c;
-  stroke: none;
-  transition: r 0.16s var(--isl-ease) 0.2s;
-}
-:root:root [aria-expanded='true'] > svg[data-project-folder] > [data-project-folder-branch] > circle:first-of-type { r: 0; transition: r 0.1s var(--isl-ease); }
 :root:root svg[data-project-folder] > [data-project-folder-branch] > path:first-of-type {
   display: inline;
   d: path('M-1 -8C-9 -7 -13 -11 -13.3 -18.5C-5.3 -19 -1.200 -15.500 -1 -8ZM1 -8C9 -7 13 -11 13.300 -18.500C5.300 -19 1.200 -15.500 1 -8ZM-2 -9L2 -9L2 1L-2 1Z');
@@ -3351,7 +3343,6 @@
 :root:root:root .ui-buttonc:active:not(:disabled),
 :root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary'], [data-variant='default']):active:not(:disabled) { transform: translateY(1px); box-shadow: none !important; }
 :root:root:root :is(.fa-btn, .k-arts__bulk-btn, .k-badge-action, .k-bi-access-btn, .k-ext-mcp__btn, .k-ov-card-fallback, .k-ov-host-btn, .k-ov-next, .k-prompt__btn, .k-pub-preset-btn, .k-rd-hub__danger-btn, .k-sc-btn, .k-u-export, .k-u-qbtn, .kb-git-btn, .kb-stop-btn, .kettu-agent-picker__state-btn, .kettu-ctx__mcp-use, .kmp-m5-key__btn, .kp-btn, .ks-btn, .ks-chip, .ks-dec__btn, .ks-genui-btn, .ks-genui__promote-btn, .ks-page-btn, .ks-project-config-banner__action, .ks-workspace-scripts-empty__btn, .ksi-kc__btn, .mx-get, .mx-lang-btn, .mx-pager__btn, .mx-tweak-pill-btn, .mx-tweak-preset-btn):disabled, :root:root:root .ui-buttonc:disabled, :root:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary'], [data-variant='default']):disabled { box-shadow: none !important; }
-:root:root .kettu-project-folder { filter: drop-shadow(0 0.5px 0.6px rgba(91, 58, 30, 0.28)); }
 /* 标签：平底不描边；日历这类单图标按钮和别的按钮同底 */
 :root:root:root .k-rex__badges .ui-ss-badge { border-color: transparent !important; box-shadow: none !important; background: var(--bg-subtle); }
 :root:root:root .k-u__cal-stub { background: var(--isl-btn) !important; box-shadow: var(--isl-lift) !important; }
@@ -3488,13 +3479,13 @@
 
 /* ===== 68. 顶栏浮在天空上：图标按钮都垫一块沙色圆托 ===== */
 /* 跟顶栏里“正在看的人数”那颗胶囊同一种底色和软影；侧栏收起后浮到天上的那几个也一样 */
-:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']),
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-kettu-slot='button'][data-size^='icon'], [data-slot='button'][data-size^='icon']),
 :root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn {
   border-radius: var(--radius-pill) !important;
   background-color: var(--isl-btn);
   box-shadow: var(--isl-lift);
 }
-:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true']:not(.kp-head__toggle), [data-active]):not(:disabled),
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-kettu-slot='button'][data-size^='icon'], [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true']:not(.kp-head__toggle), [data-active]):not(:disabled),
 :root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
 @container ui-as (max-width: 759px) {
   :root:root .ui-as-app:not([data-drawer]) > .ui-as-corner .ui-as-corner__tools { gap: 5px; }
@@ -3504,7 +3495,7 @@
 :root:root .kettu-sheet-head :is(.kp-bar-tools, .kp-head__tools, .kp-head__main) { gap: 7px; }
 :root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-corner__tools { gap: 5px; }
 /* 同一排一样大 */
-:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']) { width: calc(28px * var(--ui-scale)) !important; height: calc(28px * var(--ui-scale)) !important; min-width: 0; }
+:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-kettu-slot='button'][data-size^='icon'], [data-slot='button'][data-size^='icon']) { width: calc(28px * var(--ui-scale)) !important; height: calc(28px * var(--ui-scale)) !important; min-width: 0; }
 :root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn { width: calc(28px * var(--ui-scale)); height: calc(28px * var(--ui-scale)); }
 :root:root .kettu-sheet-head .kp-stab { height: calc(28px * var(--ui-scale)) !important; border-radius: var(--radius-pill) !important; }
 /* 侧面板里没选中的标签也垫上，选中的仍是黄色 */
@@ -3553,10 +3544,11 @@
 /* ===== 72. 排队条右边三个按钮：同样的彩色小底 ===== */
 /* 撤回用的是主题图标，自带黄底；发送和删除是 Kettu 的线条，这里补上同形状、同大小的底 */
 :root:root .kettu-queue__actions { gap: 4px; }
-:root:root .kettu-queue__actions button > svg { box-sizing: border-box; width: 18px !important; height: 18px !important; border-radius: 42%; }
-:root:root .kettu-queue__actions button > svg:not([data-kettu-theme-icon]) { padding: 3.5px; color: #4f3b2c; background: linear-gradient(#98dec9, #8bd3bd); }
-:root:root .kettu-queue__actions button:last-child > svg:not([data-kettu-theme-icon]) { padding: 3px; background: linear-gradient(#f6a68a, #ee987b); }
-:root:root .kettu-queue__actions button:last-child > svg:not([data-kettu-theme-icon]) * { stroke-width: 3; }
+/* 三个按钮一样大、线一样粗（1.6 像素）：主题图标不再跟着放大，Kettu 自己的线图标补到同样粗细 */
+:root:root .kettu-queue__actions button > svg { box-sizing: border-box; width: 18px !important; height: 18px !important; border-radius: 42%; scale: 1 !important; }
+:root:root .kettu-queue__actions button > svg:not([data-kettu-theme-icon]) { padding: 3px; color: #456956; background: linear-gradient(#98dec9, #8bd3bd); }
+:root:root .kettu-queue__actions button:last-child > svg:not([data-kettu-theme-icon]) { color: #764532; background: linear-gradient(#f6a68a, #ee987b); }
+:root:root .kettu-queue__actions button > svg:not([data-kettu-theme-icon]) * { stroke-width: 3.2px !important; }
 /* ===== 72 结束 ===== */
 
 /* ===== 75. 运行小动画 =====
@@ -3659,7 +3651,7 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
   background: var(--isl-flag) no-repeat center / contain;
   box-shadow: none;
 }
-:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { background-image: var(--isl-letter); }
+:root:root .kettu-row-end [data-kettu-slot='status-dot'][data-status='unread'] { width: calc(19px * var(--ui-scale)); height: calc(15.2px * var(--ui-scale)); margin-inline: -1.5px; background-image: var(--isl-letter); }
 /* 项目就是一行文件夹：名字稍重一点，项目之间留一点空，不加底色和图画 */
 :root:root .ui-as.ui-as .ui-as-chat-folder .ui-as-side__text { font-weight: var(--isl-w7); }
 :root:root .ui-as.ui-as .kettu-side-sortable + .kettu-side-sortable { margin-top: 8px; }
@@ -3736,13 +3728,34 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 顶栏的圆托：白天用奶白、夜里用深棕，再描一圈边，彩色图标和天空都不会跟它混在一起 */
 :root:root { --isl-disc: #fffdf2; --isl-disc-line: rgba(94, 70, 52, 0.42); }
 :root:root[data-theme='dark'] { --isl-disc: #2a221a; --isl-disc-line: rgba(255, 236, 196, 0.42); }
-:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']),
+:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-kettu-slot='button'][data-size^='icon'], [data-slot='button'][data-size^='icon']),
 :root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn {
   background-color: var(--isl-disc);
   box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift);
 }
-:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true'], [data-active]):not(:disabled),
+:root:root:root .kettu-sheet-head :is(.kp-tool, .k-u-ibtn, .mk4-rail__add, [data-kettu-slot='button'][data-size^='icon'], [data-slot='button'][data-size^='icon']):is(:hover, [aria-pressed='true'], [data-active]):not(:disabled),
 :root:root:root .ui-as-app[data-collapsed='true'] > .ui-as-corner .ui-as-icon-btn:hover:not(:disabled) { background-color: var(--isl-mark); }
+/* 顶栏里带字的按钮、没选中的标签和小胶囊同样处理：沙色和天空的明暗几乎一样，只靠颜色分不开 */
+:root:root .kettu-sheet-head { --isl-btn: var(--isl-disc); }
+:root:root:root .kettu-sheet-head .kbw-bar-btn,
+:root:root:root .kettu-sheet-head .kp-stab:not([aria-selected='true'], [data-active='true'], [data-active='']) { box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift); }
+:root:root:root:root .kettu-sheet-head .ks-chip:not(:disabled) { box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift) !important; }
+/* 圆托带一圈边，按钮之间要留开 */
+:root:root .kettu-sheet-head .kbw-bar-actions { gap: 7px; }
+/* Bot 右栏的齿轮和收起按钮也浮在天空上，但不在顶栏容器里 */
+:root:root .kbp-tools { gap: 7px; margin-top: calc(3px * var(--ui-scale)); }
+:root:root:root .kbp-tools [data-kettu-slot='button'][data-size^='icon'] {
+  width: calc(28px * var(--ui-scale)) !important;
+  height: calc(28px * var(--ui-scale)) !important;
+  min-width: 0;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--isl-disc);
+  box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift);
+}
+:root:root:root .kbp-tools [data-kettu-slot='button'][data-size^='icon']:is(:hover, [aria-pressed='true']):not(:disabled) { background-color: var(--isl-mark); }
+/* 计划圆环：还没走到的几段也看得见，正在走的那段更深 */
+:root:root .kettu-sheet-head [data-slot='step-ring'] { --shell-line-strong: color-mix(in srgb, var(--text-primary) 42%, transparent); }
+:root:root .kettu-sheet-head .ks-chip svg[data-slot='step-ring'] > :first-child { stroke: color-mix(in srgb, var(--text-primary) 78%, transparent); }
 /* 圆环和进度条：没用到的那一截也要看得见一圈 */
 :root:root { --isl-gauge: #5fa636; --isl-gauge-track: rgba(94, 66, 32, 0.24); }
 :root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.24); }
@@ -3770,3 +3783,83 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root:root .kettu-plan-pop__well { padding: 4px; border-color: transparent !important; background: none !important; box-shadow: none !important; }
 :root:root:root .kettu-plan-pop .kettu-plan-card { border-radius: var(--radius-card) !important; }
 /* ===== 105 结束 ===== */
+
+/* ===== 106. 选中的文件夹、更多按钮、对齐和侧栏风景 ===== */
+/* 黄色文件夹落在黄色的选中底上会糊在一起：垫一块和顶栏圆托同色的底 */
+:root:root :is(.kp-stab[data-selected], .kp-tool[aria-pressed='true'], .ui-segc__opt[data-checked], .ui-segc__opt[aria-checked='true'], .ui-segc__opt[aria-selected='true']) svg[data-kettu-theme-icon^='Folder'] {
+  border-radius: 42%;
+  background: var(--isl-disc);
+  box-shadow: 0 0 0 2px var(--isl-disc);
+}
+/* 三个点的“更多”：点加粗，和旁边的彩色图标一样显眼 */
+:root:root button svg:not([data-kettu-theme-icon]) > path[d^='M11.9959 12H'],
+:root:root button svg:not([data-kettu-theme-icon]) > path[d^='M11.9959 12H'] ~ path { stroke-width: 3.6px !important; }
+/* 侧面板第二行：标签的字和右边的按钮在一条线上，下划线的位置不变 */
+:root:root:root .kp-ctx__main > [data-variant='line'] > [role='tab'] { padding-top: 7px; padding-bottom: 2px; }
+/* 直接写在天空上的小字 */
+:root:root .k-u-synced { color: var(--text-secondary); }
+:root:root:root:not([data-theme='dark']) .kmp-cat-ad__badge { color: color-mix(in srgb, var(--control-on) 66%, #1c1408); }
+/* 列表伸到风景上时，那一段垫一层半透明的侧栏色，船和海面变淡、字看得清；列表没到的地方风景照旧 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .ui-as-side__group {
+  --isl-wash: color-mix(in srgb, var(--bg-sidebar) 68%, transparent);
+  background: linear-gradient(to right, transparent, var(--isl-wash) 28px, var(--isl-wash) calc(100% - 28px), transparent);
+}
+/* 列表最下面渐隐，不露出一条直边 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .kettu-ab-view__body {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+}
+/* 上下文弹层的模型标签：图标放大到 16 像素，框也跟着放大，不再往右下溢出；黄底留给选中的东西，这里用沙色 */
+:root:root .kettu-ctx__model { gap: 5px; padding: 0 8px 0 4px; background: var(--bg-subtle); color: var(--text-primary); }
+:root:root .kettu-ctx__model-icon { width: 16px; height: 16px; }
+:root:root .kettu-ctx__model-icon > svg { width: 16px !important; height: 16px !important; scale: 1; }
+:root:root .ui-buttonc__icon:not(.avs-bar__tools *, .avs-ctx *) { min-width: 16px; min-height: 16px; }
+/* 上下文用量条：没用到的一截用淡棕，亮黄会看成已经用满 */
+:root:root .kettu-ctx__bar { background-color: var(--isl-gauge-track) !important; }
+/* 同一排的图标一样大：Kettu 自己的线图标跟主题图标对齐，模型弹层左侧的皇冠不再多放大一成 */
+:root:root :is(.ui-as-chat-row__tools, .kp-ctx__tools) button > svg:not([data-kettu-theme-icon]) { width: 18px; height: 18px; }
+:root:root .kettu-agent-picker__rail svg[data-kettu-theme-icon] { scale: 1; }
+:root:root:not([data-theme='dark']) .ui-mdpc__trigger .ui-mdpc__name { color: color-mix(in srgb, var(--link) 88%, #1c1408); }
+/* 更新说明：左边一格会裁掉超出的部分，图标不再放大；“插件”和 MCP 这类 Kettu 没给图标，补上，其余没有的用标签图标 */
+:root:root .rn-area { grid-template-columns: 17px minmax(0, 1fr); }
+:root:root .rn-area > svg[data-kettu-theme-icon] { width: 17px; height: 17px; scale: 1 !important; }
+:root:root .rn-area:not(:has(> svg))::before { content: ''; align-self: center; width: 17px; height: 17px; background: url('assets/icons/ui/tag.svg') center / contain no-repeat; }
+:root:root .rn-area:is([title='插件' i], [title='Plugins' i], [title='Plugin' i]):not(:has(> svg))::before { background-image: url('assets/icons/ui/puzzle.svg'); }
+:root:root .rn-area:is([title='守护进程'], [title='Daemon' i]):not(:has(> svg))::before { background-image: url('assets/icons/ui/chip.svg'); }
+:root:root .rn-area[title*='MCP' i]:not(:has(> svg))::before { background-image: url('assets/icons/ui/server.svg'); }
+/* 斜杠命令的参数提示太长时收成省略号，不冲出弹层 */
+:root:root [class*='w-(--anchor-width)'] .shadow-menu > .flex > .shrink-0.text-tertiary:last-child { flex: 0 1 auto; min-width: 0; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 装图标的小格子会裁掉超出的部分，放大的图标四边各被切掉一条：放开 */
+:root:root:root :is(.ui-buttonc__icon, .ui-segc__icon) { overflow: visible; }
+/* 侧栏大图标悬停时放大得少一点，头尾两颗不会被栏的边切到 */
+:root:root:root .kettu-ab-btn:hover > svg:first-child { transform: scale(1.06); }
+/* ===== 106 结束 ===== */
+
+/* ===== 107. 分段筛选条 =====
+ * 黄色只留给选中的那一段：没选中的数字用淡棕底，不再每段都亮着一小块黄。
+ * Bot 面板那一条（.kbp-seg）的数字是提醒，保持橙色。
+ */
+:root:root .ui-segc__opt .ui-segc__count:not(.kbp-seg *) {
+  min-width: calc(16px * var(--ui-scale));
+  height: calc(15px * var(--ui-scale));
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--text-primary) 11%, transparent);
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-weight: var(--isl-w7);
+  line-height: calc(15px * var(--ui-scale));
+}
+:root:root .ui-segc__opt[data-active] .ui-segc__count:not(.kbp-seg *) { background: var(--isl-disc); color: var(--text-primary); }
+/* 底色画在外层，里面留 2 像素：黄块是停在凹槽里的滑块，不再和沙色底条一样高、边贴边 */
+:root:root { --isl-groove: inset 0 0 0 1px rgba(94, 66, 32, 0.16), inset 0 1px 2px rgba(94, 66, 32, 0.14); --isl-thumb-line: color-mix(in srgb, var(--isl-mark) 72%, #8a5410); }
+:root:root[data-theme='dark'] { --isl-groove: inset 0 0 0 1px rgba(255, 240, 205, 0.13), inset 0 1px 2px rgba(0, 0, 0, 0.4); --isl-thumb-line: color-mix(in srgb, var(--isl-mark) 76%, #ffe9b0); }
+:root:root:root .ui-segc.ui-segc[data-variant='tray'] { border-radius: var(--radius-pill); background: var(--tab-track-bg) !important; box-shadow: var(--isl-groove) !important; }
+:root:root:root .ui-segc[data-variant='tray'] .ui-segc__track { background: transparent !important; }
+:root:root:root .ui-segc[data-variant='tray'] :is(.ui-segc__scroller, .ui-segc__track, .ui-segc__opt) { border-radius: var(--radius-pill) !important; }
+:root:root:root .ui-segc[data-variant='tray'] .ui-segc__pill { border-radius: var(--radius-pill) !important; box-shadow: inset 0 0 0 1px var(--isl-thumb-line), var(--isl-lift) !important; }
+/* 另外两种会滑动的切换条（总览、市场、模型选择）用同一套凹槽和滑块 */
+:root:root:root :is([data-slot='toggle-group'][data-variant='segmented'], .mx-seg, .ui-mdpc__segmented) { border-radius: var(--radius-pill) !important; box-shadow: var(--isl-groove) !important; }
+:root:root:root :is([data-slot='segmented-thumb'], .mx-seg__pill, .ui-mdpc__thumb) { border-radius: var(--radius-pill) !important; box-shadow: inset 0 0 0 1px var(--isl-thumb-line), var(--isl-lift) !important; }
+/* 键盘焦点画在胶囊里面，跟着胶囊的圆角，不在外面再套一圈 */
+:root:root:root .ui-segc.ui-segc .ui-segc__opt:focus-visible { outline: 1.5px solid color-mix(in srgb, var(--text-primary) 62%, transparent); outline-offset: -1.5px; }
+/* ===== 107 结束 ===== */

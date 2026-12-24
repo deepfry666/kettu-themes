@@ -94,9 +94,39 @@ for src in sorted((ART.parent / 'files').glob('*.svg')): (OUT.parent / 'files' /
 WIDE = .88
 save('globe', 'blue', node(24, 24, CREAM, 18.5, 3.8) + f'<ellipse cx="24" cy="24" rx="8" ry="18.5" fill="none" stroke="{INK}" stroke-width="3.2"/>' + line('M6 24h36', 3.2), WIDE)
 save('search-globe', 'blue', line('M33 33l9 9', 7.5) + node(20.5, 20.5, CREAM, 15, 3.8) + f'<ellipse cx="20.5" cy="20.5" rx="6.4" ry="15" fill="none" stroke="{INK}" stroke-width="2.9"/>' + line('M6 20.5h29', 2.9), WIDE)
-save('activity', 'pink', line('M7 15.5h32M30 6.5l9 9-9 9', 5.4) + line('M41 33H9M18 24l-9 9 9 9', 5.4, '#0E6E63'), .84)
+# 撤回和重做：开口箭头，和回车、叉同样粗细
+save('undo', 'sun', line('M16.5 8.500 7 18l9.500 9.500M8 18h20.500a9.500 9.500 0 0 1 0 19H18', 5.1, '#4F3B2C'))
+save('redo', 'sun', line('M31.500 8.500 41 18l-9.500 9.500M40 18H19.500a9.500 9.500 0 0 0 0 19H30', 5.1, '#4F3B2C'))
+UP, DOWN = 'M13.8 38.5V10.500M6.800 17.500l7-7 7 7', 'M34.200 9.500v28M27.200 30.500l7 7 7-7'
+save('activity', 'purple', line(UP, 9.4) + line(DOWN, 9.4) + line(UP, 4.8, CREAM) + line(DOWN, 4.8, SUN), .84)
 save('upload', 'green', line('M7.5 28.5V35a6 6 0 0 0 6 6h21a6 6 0 0 0 6-6v-6.5', 5) + line('M24 29V8.5M14.5 17.5 24 8l9.5 9.5', 5.8), .86)
 save('download', 'green', line('M7.5 28.5V35a6 6 0 0 0 6 6h21a6 6 0 0 0 6-6v-6.5', 5) + line('M24 8v20.5M14.5 20l9.5 9.5L33.5 20', 5.8), .86)
 save('cloud-up', 'blue', f'<path d="M14.5 37a10 10 0 0 1-1.700-19.900A12.5 12.5 0 0 1 36.5 18a9.600 9.600 0 0 1-1.5 19Z" fill="{CREAM}" stroke="{INK}" stroke-width="3.6" stroke-linejoin="round"/>' + line('M24 42V24M16.5 30.5l7.5-7.5 7.5 7.5', 5.2), .88)
 save('expand', 'blue', line('M27.5 20.5 39 9M28 8.5h11.5V20M20.5 27.5 9 39M8.5 28v11.5H20', 5.4), .84)
 save('shrink', 'blue', line('M40 8 28.5 19.5M28 8.5V20h11.5M8 40l11.5-11.5M8.5 28H20v11.5', 5.4), .84)
+
+# ---- 最后一步：把近黑的墨色调柔和 ----
+# 原画和上面的线条用的都是近黑的棕色，摆在浅色底板上又重又脏。换成底板同色系、掺一点点暖棕的深色，
+# 深浅按对比度算：和底板 3.5 比 1，看得清又不发黑（图标的底线是 3 比 1）。
+def light(c):
+    r, g, b = (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    return .2126 * r + .7152 * g + .0722 * b
+
+def soft_ink(tile, want=3.5):
+    h, _, s = colorsys.rgb_to_hls(*(int(tile[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    goal, best = (light(tile) + .05) / want - .05, None
+    for step in range(10, 70):
+        own = colorsys.hls_to_rgb(h, step / 100, min(.42, s * .75))
+        warm = colorsys.hls_to_rgb(.07, step / 100, .36)
+        c = '#' + ''.join(f'{round((a * .78 + b * .22) * 255):02X}' for a, b in zip(own, warm))
+        if light(c) <= goal: best = c
+    return best
+
+def soften(svg, ink):
+    return re.sub(r'(?<==")#[0-9A-Fa-f]{6}(?=")', lambda m: ink if light(m[0]) < .1 else m[0], svg)
+
+for f in sorted(OUT.glob('*.svg')):
+    svg = f.read_text()
+    stops = re.findall(r'stop-color="(#\w{6})"', svg)
+    # 文件夹没有底板，符号用它自己的描边色
+    f.write_text(soften(svg, '#8F5714' if f.stem.startswith('folder') or not stops else soft_ink(stops[1] if len(stops) > 1 else stops[0])))
