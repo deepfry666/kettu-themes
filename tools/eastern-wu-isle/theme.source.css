@@ -2516,7 +2516,7 @@
 :root:root[data-theme='dark'] svg[data-project-folder] > [data-project-folder-branch] > path:first-of-type { fill: #3f8f58; }
 
 /* ===== 39. 输入框状态条 ===== */
-:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--success); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='mid'], [data-level='high'], [data-level='full']) { --meter: var(--success); }
 :root:root .kettu-tray-quota__bar { width: 24px; height: 6px; }
 
 /* ===== 40. 智能体标志：饱满底色加奶白图形，镂空处透出亮色；自带品牌色的放在浅底上 =====
@@ -3316,14 +3316,16 @@
 :root:root { --isl-gauge: #74bd45; --isl-gauge-track: rgba(110, 78, 36, 0.17); }
 :root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.16); }
 :root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context) { --meter-track: var(--isl-gauge-track); }
-:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='high'], [data-level='full']) { --meter: var(--isl-gauge); }
-:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='high'] { --meter: #ec9440; }
-:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='full'] { --meter: #e2604e; }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context):not([data-level='mid'], [data-level='high'], [data-level='full']) { --meter: var(--isl-gauge); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='mid'] { --meter: var(--isl-gauge-mid); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='high'] { --meter: var(--isl-gauge-high); }
+:root:root :is(.kettu-meter-ring, .kettu-tray-quota, .kettu-tray-context)[data-level='full'] { --meter: var(--isl-gauge-full); }
 :root:root .kettu-tray-quota__bar, :root:root .kb-ctx-pill .kb-meter { display: inline-flex; flex: none; width: 34px; height: 9px; padding: 0; overflow: hidden; border-radius: var(--radius-pill); background: var(--isl-gauge-track) !important; box-shadow: none; }
+:root:root .kettu-tray-quota__bar > i { min-width: 4px; }
 :root:root .kettu-tray-quota__fill, :root:root .kb-ctx-pill .kb-meter__fill { min-width: 9px; border-radius: var(--radius-pill); background-image: none !important; }
 :root:root .kb-ctx-pill .kb-meter__fill { background-color: var(--isl-gauge) !important; }
-:root:root .kb-ctx-pill[data-level='warn'] .kb-meter__fill { background-color: #ec9440 !important; }
-:root:root .kb-ctx-pill[data-level='full'] .kb-meter__fill { background-color: #e2604e !important; }
+:root:root .kb-ctx-pill[data-level='warn'] .kb-meter__fill { background-color: var(--isl-gauge-high) !important; }
+:root:root .kb-ctx-pill[data-level='full'] .kb-meter__fill { background-color: var(--isl-gauge-full) !important; }
 :root:root .kb-ctx-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 0 !important; border-radius: var(--radius-pill); background: var(--bg-subtle) !important; box-shadow: none !important; color: var(--text-primary); font-weight: var(--isl-w7); }
 :root:root .kettu-meter-ring { width: 17px; height: 17px; overflow: visible; }
 :root:root .kettu-meter-ring :is(circle) { stroke-width: 2.7px; }
@@ -3778,8 +3780,12 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .ks-chip [data-slot='step-ring'] { --thread-trail: var(--control-on); --shell-line-strong: color-mix(in srgb, var(--text-primary) 38%, transparent); }
 :root:root .ks-chip [data-slot='step-ring'] > [class*='45%'] { stroke: color-mix(in srgb, var(--control-on) 72%, transparent); }
 /* 圆环和进度条：没用到的那一截也要看得见一圈 */
-:root:root { --isl-gauge: #5fa636; --isl-gauge-track: rgba(94, 66, 32, 0.24); }
-:root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.24); }
+/* 用量四档，档位由 Kettu 给：用掉不到一半绿，过半黄，八成橙，九成五红。输入框下面、弹层、用量页共用 */
+:root:root { --isl-gauge: #5fa636; --isl-gauge-mid: #dba01c; --isl-gauge-high: #de6d1f; --isl-gauge-full: #c93a32; --isl-gauge-track: rgba(94, 66, 32, 0.24); --composer-meter-mid: var(--isl-gauge-mid); --composer-meter-high: var(--isl-gauge-high); --composer-meter-full: var(--isl-gauge-full); }
+:root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-mid: #f2c64f; --isl-gauge-high: #f0934a; --isl-gauge-full: #ee6a5a; --isl-gauge-track: rgba(255, 240, 205, 0.24); }
+/* 偏高和将满时数字也变色，用够深的字色，不直接用条的颜色 */
+:root:root:root :is(.kettu-tray-quota, .kettu-tray-context)[data-level='high'] > :is(.kettu-tray-quota__percent, .kettu-tray-quota__reset, .kettu-tray-meter__percent) { color: var(--attention); font-weight: var(--isl-w8); }
+:root:root:root :is(.kettu-tray-quota, .kettu-tray-context)[data-level='full'] > :is(.kettu-tray-quota__percent, .kettu-tray-quota__reset, .kettu-tray-meter__percent) { color: var(--danger); font-weight: var(--isl-w8); }
 :root:root .ks-chip svg.fill-none:not([data-slot='step-ring']) > :first-child { stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-opacity: 1; opacity: 1; }
 /* 勾选：绿底上用深色勾，浅底上的勾用深一点的绿 */
 :root:root:root [data-slot='checkbox'][data-checked], :root:root:root [data-kettu-slot='checkbox']:is([data-checked], [data-indeterminate]) { border-color: #4b8a18; background: #8fce5c; color: #2f2114; }

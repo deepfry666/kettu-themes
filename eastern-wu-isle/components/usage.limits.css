@@ -1,5 +1,5 @@
 /* 额度：沙色凹槽配圆头色条。用量页、账号卡片和输入框下面的弹层都用这一份 */
-:scope { --k-ok: var(--isl-gauge, #74bd45); --k-mid: #edb843; --k-high: #ec9440; --k-full: #e2604e; --k-track: var(--isl-gauge-track, rgba(110, 78, 36, 0.17)); }
+:scope { --k-ok: var(--isl-gauge, #74bd45); --k-mid: var(--isl-gauge-mid, #edb843); --k-high: var(--isl-gauge-high, #ec9440); --k-full: var(--isl-gauge-full, #e2604e); --k-track: var(--isl-gauge-track, rgba(110, 78, 36, 0.17)); }
 :scope {
   display: block;
   min-width: 0;
