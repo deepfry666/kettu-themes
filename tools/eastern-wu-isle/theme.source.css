@@ -3585,6 +3585,10 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 @container style(--blur-strong: 12.03px) { body { --isl-run: none; --isl-run-still: none; --isl-run-dot: block; --isl-run-size: 12px; --isl-run-gap: 0px; } }
 :root:root [data-turn-dots]:not(.kbf-mark--run *) { width: var(--isl-run-size) !important; height: var(--isl-run-size) !important; margin: var(--isl-run-gap) !important; background: var(--isl-run) center / 100% 100% no-repeat; }
 :root:root [data-turn-dots]:not(.kbf-mark--run *) > span { display: var(--isl-run-dot); }
+/* 外框会裁切的几处，不能靠负边距撑出去：看板的行放进一行字高里，会话标题左边留足，侧栏行尾往里收一点 */
+:root:root:root .kb-item [data-turn-dots]:not(.kbf-mark--run *) { width: min(var(--isl-run-size), 18px) !important; height: min(var(--isl-run-size), 18px) !important; margin: 0 1px 0 0 !important; }
+:root:root:root .ui-ansc__label [data-turn-dots]:not(.kbf-mark--run *) { margin-inline: 0 !important; }
+:root:root:root .kettu-row-end [data-turn-dots]:not(.kbf-mark--run *) { translate: -1px 0; }
 :root:root [data-turn-dots].text-secondary { filter: saturate(0.5) opacity(0.75); }
 /* 窗口失焦、页面隐藏、减弱动态效果：换成静止的一张 */
 :root:root:is([data-window-blurred], [data-page-hidden], [data-reduce-motion='always']) [data-turn-dots]:not(.kbf-mark--run *) { background-image: var(--isl-run-still); }
