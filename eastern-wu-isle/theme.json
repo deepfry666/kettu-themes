@@ -666,9 +666,9 @@
           "patch": {
             "light": {
               "colors": {
-                "primary-from": "#F9A28E",
+                "primary-from": "#A74835",
                 "primary-to": "#F9A28E",
-                "primary-hover-from": "#FFB9A8",
+                "primary-hover-from": "#933F2F",
                 "primary-hover-to": "#FFB9A8",
                 "primary-foreground": "#FFFDF4",
                 "button-destructive-fg": "#4A1B10",
@@ -734,9 +734,9 @@
           "patch": {
             "light": {
               "colors": {
-                "primary-from": "#A9B9F8",
+                "primary-from": "#4660B8",
                 "primary-to": "#A9B9F8",
-                "primary-hover-from": "#C0CCFB",
+                "primary-hover-from": "#3E54A2",
                 "primary-hover-to": "#C0CCFB",
                 "primary-foreground": "#FFFDF4",
                 "button-destructive-fg": "#17224F",
@@ -802,9 +802,9 @@
           "patch": {
             "light": {
               "colors": {
-                "primary-from": "#F8AABB",
+                "primary-from": "#A64467",
                 "primary-to": "#F8AABB",
-                "primary-hover-from": "#FBC2CF",
+                "primary-hover-from": "#923C5B",
                 "primary-hover-to": "#FBC2CF",
                 "primary-foreground": "#FFFDF4",
                 "button-destructive-fg": "#4E1529",
@@ -870,9 +870,9 @@
           "patch": {
             "light": {
               "colors": {
-                "primary-from": "#F7CD67",
+                "primary-from": "#865E03",
                 "primary-to": "#F7CD67",
-                "primary-hover-from": "#FBDC8C",
+                "primary-hover-from": "#765303",
                 "primary-hover-to": "#FBDC8C",
                 "primary-foreground": "#FFFDF4",
                 "button-destructive-fg": "#4A3203",
@@ -986,7 +986,7 @@
               "backgrounds": {
                 "thread": {
                   "src": "assets/scene/leaves-light.png",
-                  "overlayOpacity": 0.92
+                  "overlayOpacity": 0.95
                 }
               }
             },
@@ -1057,6 +1057,8 @@
               "colors": {
                 "bg-app": "#23283D",
                 "bg-sidebar": "#1E2234",
+                "bg-hover": "#353849",
+                "bg-code-inline": "#393C4B",
                 "bg-surface": "#2A2F49",
                 "bg-subtle": "#2F3552",
                 "bg-raised": "#2A2F49",
@@ -1397,9 +1399,9 @@
       "bg-subtle": "#EFE4CB",
       "bg-raised": "#FFFDF4",
       "queue-back": "#F3ECD9",
-      "bg-code-inline": "rgba(121, 79, 39, 0.09)",
+      "bg-code-inline": "#E8DCC4",
       "bg-code-block": "#F7F3DF",
-      "bg-hover": "rgba(121, 79, 39, 0.08)",
+      "bg-hover": "#E9DEC5",
       "bg-selected": "#FFE48A",
       "border-default": "#E3D7BA",
       "border-subtle": "rgba(121, 79, 39, 0.13)",
@@ -1429,9 +1431,9 @@
       "selection": "rgba(25, 200, 185, 0.26)",
       "edit-ring": "#117269",
       "edit-selection": "rgba(25, 200, 185, 0.26)",
-      "primary-from": "#19C8B9",
+      "primary-from": "#117269",
       "primary-to": "#19C8B9",
-      "primary-hover-from": "#3DD4C6",
+      "primary-hover-from": "#0F645C",
       "primary-hover-to": "#3DD4C6",
       "primary-ring": "rgba(25, 200, 185, 0.40)",
       "primary-highlight": "transparent",
@@ -1669,9 +1671,9 @@
       "bg-subtle": "#443829",
       "bg-raised": "#3A3026",
       "queue-back": "#3B3127",
-      "bg-code-inline": "rgba(255, 240, 205, 0.10)",
+      "bg-code-inline": "#3F382E",
       "bg-code-block": "#211B15",
-      "bg-hover": "rgba(255, 240, 205, 0.08)",
+      "bg-hover": "#3B332A",
       "bg-selected": "#624E1B",
       "border-default": "#4F4335",
       "border-subtle": "rgba(255, 240, 205, 0.11)",

@@ -3405,9 +3405,18 @@
 :root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/bg/dots-dark.png'] { background-image: url('assets/bg/dots-dark.svg') !important; }
 :root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/scene/leaves-light.png'] { background-image: url('assets/scene/leaves-light.svg') !important; }
 :root:root .kettu-theme-bg > .kettu-theme-bg__media[style*='assets/scene/leaves-dark.png'] { background-image: url('assets/scene/leaves-dark.svg') !important; }
-/* 白天的主按钮字色：手机上它写在深棕底上，要用奶白；电脑上写在亮色主按钮上，要用深色。
- * 清单里 primary-foreground 给手机用，电脑的深色存在两边都不画的 button-destructive-fg 里，在这里换回来 */
-:root:root:root:not([data-theme='dark']), :root:root [data-theme='light'][data-theme][data-theme] { --primary-foreground: var(--button-destructive-fg); }
+/* 清单里的几种颜色是给手机和 Kettu 的对比度检查用的，电脑上在这里换回来：
+ * 白天的主按钮，手机把它的字色写在深棕底上，要用奶白；奶白配亮色主按钮看不清，所以清单里主色也用深一档。
+ * 电脑要的深字存在两边都不画的 button-destructive-fg 里，亮主色和悬停色就是渐变的终点 primary-to、primary-hover-to。
+ * 悬停和行内代码的底色，清单里是等效的实色（半透明会和首页风景叠在一起算），电脑上还是半透明。 */
+:root:root:root:not([data-theme='dark']), :root:root [data-theme='light'][data-theme][data-theme] {
+  --primary-foreground: var(--button-destructive-fg);
+  --primary-from: var(--primary-to);
+  --primary-hover-from: var(--primary-hover-to);
+  --bg-hover: rgba(121, 79, 39, 0.08);
+  --bg-code-inline: rgba(121, 79, 39, 0.09);
+}
+:root:root:root[data-theme='dark'], :root:root [data-theme='dark'][data-theme][data-theme] { --bg-hover: rgba(255, 240, 205, 0.08); --bg-code-inline: rgba(255, 240, 205, 0.1); }
 /* ===== 58 结束 ===== */
 
 /* ===== 64. 看得清、分得开 ===== */
