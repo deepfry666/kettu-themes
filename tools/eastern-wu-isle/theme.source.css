@@ -3765,13 +3765,13 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
   box-shadow: 0 0 0 1.5px var(--isl-disc-line), var(--isl-lift);
 }
 :root:root:root .kbp-tools [data-kettu-slot='button'][data-size^='icon']:is(:hover, [aria-pressed='true']):not(:disabled) { background-color: var(--isl-mark); }
-/* 计划圆环：还没走到的几段也看得见，正在走的那段更深 */
-:root:root .kettu-sheet-head [data-slot='step-ring'] { --shell-line-strong: color-mix(in srgb, var(--text-primary) 42%, transparent); }
-:root:root .kettu-sheet-head .ks-chip svg[data-slot='step-ring'] > :first-child { stroke: color-mix(in srgb, var(--text-primary) 78%, transparent); }
+/* 计划圆环：走完的青绿，正在走的浅一档，还没走到的淡棕也看得见 */
+:root:root .ks-chip [data-slot='step-ring'] { --thread-trail: var(--control-on); --shell-line-strong: color-mix(in srgb, var(--text-primary) 38%, transparent); }
+:root:root .ks-chip [data-slot='step-ring'] > [class*='45%'] { stroke: color-mix(in srgb, var(--control-on) 72%, transparent); }
 /* 圆环和进度条：没用到的那一截也要看得见一圈 */
 :root:root { --isl-gauge: #5fa636; --isl-gauge-track: rgba(94, 66, 32, 0.24); }
 :root:root[data-theme='dark'] { --isl-gauge: #8fce5c; --isl-gauge-track: rgba(255, 240, 205, 0.24); }
-:root:root .ks-chip svg.fill-none > :first-child { stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-opacity: 1; opacity: 1; }
+:root:root .ks-chip svg.fill-none:not([data-slot='step-ring']) > :first-child { stroke: color-mix(in srgb, var(--text-primary) 55%, transparent); stroke-opacity: 1; opacity: 1; }
 /* 勾选：绿底上用深色勾，浅底上的勾用深一点的绿 */
 :root:root:root [data-slot='checkbox'][data-checked], :root:root:root [data-kettu-slot='checkbox']:is([data-checked], [data-indeterminate]) { border-color: #4b8a18; background: #8fce5c; color: #2f2114; }
 :root:root:root:not([data-theme='dark']) .ui-mdpc__check { color: #3f7a10; }
@@ -3890,4 +3890,34 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 夜里选中的行底色偏亮，旁边的次要小字跟着提亮 */
 :root:root:root[data-theme='dark'] :is([data-highlighted], [data-selected], [data-active], [aria-current], .bg-selected):not(.tabular) :is(.text-tertiary, .text-caption, .kettu-bot-subchat__time) { color: var(--text-primary); }
 :root:root:root[data-theme='dark'] .kettu-bot-subchat:is([data-selected], [data-active], [aria-current]) .kettu-bot-subchat__time { color: var(--text-primary); }
+/* 任务进度：Kettu 没把这个组件的颜色接到主题上，不补就是白底黑字亮蓝。底和边由外层弹层画，里面不再套一张卡片 */
+:root:root:root .ui-atrc {
+  --ui-atrc-card: var(--bg-surface);
+  --ui-atrc-strong: var(--text-primary);
+  --ui-atrc-ink: var(--text-primary);
+  --ui-atrc-text: var(--text-secondary);
+  --ui-atrc-muted: var(--text-secondary);
+  --ui-atrc-faint: var(--text-tertiary);
+  --ui-atrc-line: color-mix(in srgb, var(--text-primary) 30%, var(--bg-surface));
+  --ui-atrc-divider: var(--border-subtle);
+  --ui-atrc-hover: var(--bg-subtle);
+  --ui-atrc-focus: var(--isl-ring);
+  --ui-atrc-logo-edge: var(--border-subtle);
+  --ui-atrc-logo-shadow: transparent;
+  --ui-atrc-accent: var(--control-on);
+  --ui-atrc-wash: color-mix(in srgb, var(--control-on) 20%, var(--bg-surface));
+  --ui-atrc-orange: var(--attention-dot);
+  --ui-atrc-badge: var(--warning);
+  --ui-atrc-badge-wash: var(--warning-tint);
+  --ui-atrc-red: var(--danger);
+  --ui-atrc-red-wash: var(--danger-tint);
+}
+:root:root:root .ks-plan-pop { background: var(--bg-surface) !important; }
+:root:root:root .ks-plan-pop > * > .ui-atrc { padding-bottom: 12px; border-radius: 0; background: transparent; box-shadow: none; }
+:root:root .ui-atrc__task { font-weight: var(--isl-w8); }
+:root:root .ui-atrc__count { color: var(--text-secondary); font-weight: var(--isl-w7); }
+:root:root .ui-atrc__step[data-state='running'] .ui-atrc__title { font-weight: var(--isl-w7); }
+:root:root .ui-atrc__status { font-weight: var(--isl-w7); }
+:root:root .ui-atrc__row { border-radius: var(--radius); }
+:root:root .ui-atrc__mark :is(path, circle) { stroke-width: 2; }
 /* ===== 108 结束 ===== */
