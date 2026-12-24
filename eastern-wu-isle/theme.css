@@ -2109,9 +2109,18 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .k-u-synced { color: var(--text-secondary); }
 :root:root:root:not([data-theme='dark']) .kmp-cat-ad__badge { color: color-mix(in srgb, var(--control-on) 66%, #1c1408); }
 /* 列表伸到风景上时，那一段垫一层半透明的侧栏色，船和海面变淡、字看得清；列表没到的地方风景照旧 */
-:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .ui-as-side__group {
+/* 垫在 -2 层：Kettu 滑动的高亮框在 -1 层，直接写成分组的背景会盖住它的中间，只露出两头 */
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .ui-as-side__group { position: relative; }
+:root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .ui-as-side__group::before {
   --isl-wash: color-mix(in srgb, var(--bg-sidebar) 68%, transparent);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background: linear-gradient(to right, transparent, var(--isl-wash) 28px, var(--isl-wash) calc(100% - 28px), transparent);
+  /* 列表停在风景中间时，底边淡出，不留直线 */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+  pointer-events: none;
 }
 /* 列表最下面渐隐，不露出一条直边 */
 :root:root .kettu-theme-bg[data-theme-bg-region='window']:has(> img[src*='/assets/scene/']) ~ * .ui-as-app [data-kettu-region='sidebar'] .kettu-ab-view__body {
