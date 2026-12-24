@@ -130,3 +130,10 @@ for f in sorted(OUT.glob('*.svg')):
     stops = re.findall(r'stop-color="(#\w{6})"', svg)
     # 文件夹没有底板，符号用它自己的描边色
     f.write_text(soften(svg, '#8F5714' if f.stem.startswith('folder') or not stops else soft_ink(stops[1] if len(stops) > 1 else stops[0])))
+
+# 看板里状态图标和 PR 图标排在一列，圆底的几个另存一份方圆底的（样式里按名字换上）
+for f in sorted(OUT.glob('state-*.svg')):
+    svg = f.read_text()
+    disc = '<circle cx="24" cy="24" r="22" fill="url(#t)"/>'
+    assert disc in svg, f.name
+    (OUT / f'sq-{f.name}').write_text(svg.replace(disc, '<rect x="1" y="1" width="46" height="46" rx="19.5" fill="url(#t)"/>').replace('viewBox="0 0 48 48"', 'viewBox="1 1 46 46"'))

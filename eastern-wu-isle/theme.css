@@ -2217,3 +2217,27 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root [role='dialog'] dd > span.font-mono.text-small.text-tertiary { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-sm); background: var(--bg-subtle); color: var(--text-secondary); font-family: var(--font-sans); font-weight: var(--isl-w7); }
 :root:root [role='dialog'] .\@container.-mx-px.overflow-y-auto { animation: isl-list-fade linear both; animation-timeline: scroll(self block); }
 /* ===== 108 结束 ===== */
+
+/* ===== 109. 看板的状态行 =====
+ * PR 是方圆底，Issue 状态是圆底，排在一列大小形状都不齐：这里统一用方圆底的那份。
+ * 标签和分支名同一种浅底小牌，不描边不加粗。
+ */
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-alert-circle.svg']) { --sq: url('assets/icons/ui/sq-state-alert-circle.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-alert.svg']) { --sq: url('assets/icons/ui/sq-state-alert.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-blocked.svg']) { --sq: url('assets/icons/ui/sq-state-blocked.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-fail.svg']) { --sq: url('assets/icons/ui/sq-state-fail.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-help.svg']) { --sq: url('assets/icons/ui/sq-state-help.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-info.svg']) { --sq: url('assets/icons/ui/sq-state-info.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok-badge.svg']) { --sq: url('assets/icons/ui/sq-state-ok-badge.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok-square.svg']) { --sq: url('assets/icons/ui/sq-state-ok-square.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok.svg']) { --sq: url('assets/icons/ui/sq-state-ok.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-open.svg']) { --sq: url('assets/icons/ui/sq-state-open.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-paused.svg']) { --sq: url('assets/icons/ui/sq-state-paused.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-record.svg']) { --sq: url('assets/icons/ui/sq-state-record.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-stopped.svg']) { --sq: url('assets/icons/ui/sq-state-stopped.svg'); }
+:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/ui/state-']) { background: var(--sq) center / 100% 100% no-repeat; }
+:root:root .kb-status-row .kb-mark > svg > image[href*='/ui/state-'] { display: none; }
+:root:root:root .kb-status-row .kb-sub-tag, :root:root:root .kb-status-row .kb-sub-code { display: inline-flex; align-items: center; height: calc(17px * var(--ui-scale)); padding: 0 7px; border-radius: var(--radius-pill) !important; background: var(--bg-hover); box-shadow: none; color: var(--text-secondary); font-family: var(--font-sans); font-size: calc(11px * var(--type-scale-caption, 1) * var(--ui-scale)); font-weight: var(--isl-w6); }
+:root:root .kb-status-row .kb-sub-code--head { display: block; line-height: calc(17px * var(--ui-scale)); }
+:root:root .kb-status-row .kb-mark:has(> svg[data-kettu-theme-icon]) { background: transparent; }
+/* ===== 109 结束 ===== */
