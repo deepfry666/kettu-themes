@@ -2226,22 +2226,42 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
  * PR 是方圆底，Issue 状态是圆底，排在一列大小形状都不齐：这里统一用方圆底的那份。
  * 标签和分支名同一种浅底小牌，不描边不加粗。
  */
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-alert-circle.svg']) { --sq: url('assets/icons/ui/sq-state-alert-circle.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-alert.svg']) { --sq: url('assets/icons/ui/sq-state-alert.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-blocked.svg']) { --sq: url('assets/icons/ui/sq-state-blocked.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-fail.svg']) { --sq: url('assets/icons/ui/sq-state-fail.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-help.svg']) { --sq: url('assets/icons/ui/sq-state-help.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-info.svg']) { --sq: url('assets/icons/ui/sq-state-info.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok-badge.svg']) { --sq: url('assets/icons/ui/sq-state-ok-badge.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok-square.svg']) { --sq: url('assets/icons/ui/sq-state-ok-square.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-ok.svg']) { --sq: url('assets/icons/ui/sq-state-ok.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-open.svg']) { --sq: url('assets/icons/ui/sq-state-open.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-paused.svg']) { --sq: url('assets/icons/ui/sq-state-paused.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-record.svg']) { --sq: url('assets/icons/ui/sq-state-record.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/state-stopped.svg']) { --sq: url('assets/icons/ui/sq-state-stopped.svg'); }
-:root:root .kb-status-row .kb-mark > svg:has(> image[href*='/ui/state-']) { background: var(--sq) center / 100% 100% no-repeat; }
-:root:root .kb-status-row .kb-mark > svg > image[href*='/ui/state-'] { display: none; }
+:root:root .kb-mark > svg:has(> image[href*='/state-alert-circle.svg']) { --sq: url('assets/icons/ui/sq-state-alert-circle.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-alert.svg']) { --sq: url('assets/icons/ui/sq-state-alert.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-blocked.svg']) { --sq: url('assets/icons/ui/sq-state-blocked.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-fail.svg']) { --sq: url('assets/icons/ui/sq-state-fail.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-help.svg']) { --sq: url('assets/icons/ui/sq-state-help.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-info.svg']) { --sq: url('assets/icons/ui/sq-state-info.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-ok-badge.svg']) { --sq: url('assets/icons/ui/sq-state-ok-badge.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-ok-square.svg']) { --sq: url('assets/icons/ui/sq-state-ok-square.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-ok.svg']) { --sq: url('assets/icons/ui/sq-state-ok.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-open.svg']) { --sq: url('assets/icons/ui/sq-state-open.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-paused.svg']) { --sq: url('assets/icons/ui/sq-state-paused.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-record.svg']) { --sq: url('assets/icons/ui/sq-state-record.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/state-stopped.svg']) { --sq: url('assets/icons/ui/sq-state-stopped.svg'); }
+:root:root .kb-mark > svg:has(> image[href*='/ui/state-']) { background: var(--sq) center / 100% 100% no-repeat; }
+:root:root .kb-mark > svg > image[href*='/ui/state-'] { display: none; }
 :root:root:root .kb-status-row .kb-sub-tag, :root:root:root .kb-status-row .kb-sub-code { display: inline-flex; align-items: center; height: calc(17px * var(--ui-scale)); padding: 0 7px; border-radius: var(--radius-pill) !important; background: var(--bg-hover); box-shadow: none; color: var(--text-secondary); font-family: var(--font-sans); font-size: calc(11px * var(--type-scale-caption, 1) * var(--ui-scale)); font-weight: var(--isl-w6); }
 :root:root .kb-status-row .kb-sub-code--head { display: block; line-height: calc(17px * var(--ui-scale)); }
-:root:root .kb-status-row .kb-mark:has(> svg[data-kettu-theme-icon]) { background: transparent; }
+:root:root .kb-mark:has(> svg[data-kettu-theme-icon]) { background: transparent; }
+/* 外圈的淡色圆晕不要：图标自带底板 */
+:root:root .kb-proj__mark { background: transparent; }
+/* 多仓库：本会话、改动数、冲突和标签同一种小牌，冲突留底色 */
+:root:root:root .kb-git-repo-row__tag, :root:root:root .kb-git-repo-pill { display: inline-flex; align-items: center; height: calc(17px * var(--ui-scale)); padding: 0 7px; background: color-mix(in srgb, var(--text-primary) 9%, transparent); box-shadow: none; color: var(--text-secondary); font-size: calc(11px * var(--type-scale-caption, 1) * var(--ui-scale)); font-weight: var(--isl-w6); }
+:root:root:root .kb-git-repo-pill--warn { background: var(--warning-tint); color: var(--warning); font-weight: var(--isl-w7); }
+/* 草稿、不计划：没有选中的意思，不用黄色 */
+:root:root:root .kb-st-label--draft { background: color-mix(in srgb, var(--text-primary) 9%, transparent); color: var(--text-secondary); }
+/* 时间用正文字体，等宽字体里的空格太宽 */
+:root:root .kb-st-metric { font-family: var(--font-sans); }
+/* 已结束的行：打开按钮只在悬停时出现，不预先占位，时间才能和上面右对齐 */
+:root:root .kb-end-row > .kb-end__open { position: absolute; right: 6px; margin: 0; pointer-events: none; }
+:root:root .kb-end-row:is(:hover, :focus-within) > .kb-end__open { pointer-events: auto; }
+:root:root .kb-end-row:has(> .kb-end__open):is(:hover, :focus-within) .kb-end__took { opacity: 0; }
+/* 不能点的按钮：整体已经褪色一次，里面不再淡一次 */
+:root:root .kb-git-btn:disabled:not([aria-busy='true']) > * { opacity: 1; }
+:root:root .kb-git-btn:disabled:not([aria-busy='true']) { color: var(--text-secondary); }
+/* 项目卡片的用量条：新版 Kettu 里填充是 i 元素 */
+:root:root .kb-ctx-pill .kb-meter > i { min-width: 4px; background: var(--isl-gauge) !important; }
+:root:root .kb-ctx-pill[data-level='warn'] .kb-meter > i { background: var(--isl-gauge-high) !important; }
+:root:root .kb-ctx-pill[data-level='full'] .kb-meter > i { background: var(--isl-gauge-full) !important; }
 /* ===== 109 结束 ===== */

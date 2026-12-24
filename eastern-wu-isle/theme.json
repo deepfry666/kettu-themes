@@ -7,6 +7,10 @@
   "license": "MIT",
   "description": "海岛、森林、雪山三套日夜风景，配手绘图标、插画和哑光软影控件。",
   "preview": "assets/preview.png",
+  "previews": {
+    "light": "assets/preview.png",
+    "dark": "assets/preview-dark.png"
+  },
   "fonts": {
     "ui": "inter",
     "prose": "inter",
