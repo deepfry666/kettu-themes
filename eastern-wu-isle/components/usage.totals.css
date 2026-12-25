@@ -3,7 +3,7 @@
 :scope[class] { background: none; box-shadow: none; }
 .figure { display: flex; flex-direction: column; min-width: 0; padding: 14px 16px 13px; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); color: var(--text-secondary); font-size: calc(12px * var(--ui-scale)); text-align: left; }
 [role='button'] { transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
-[role='button']:hover { transform: translateY(-2px); }
+[role='button']:hover { transform: var(--isl-quiet, translateY(-2px)); filter: var(--isl-tint, none); }
 [role='button']:focus-visible { outline: var(--border-width-focus) solid var(--focus); outline-offset: 2px; }
 [aria-pressed='true'] { box-shadow: 0 0 0 2.5px var(--isl-ring, #efc65f), var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); }
 .top { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: calc(22px * var(--ui-scale)); white-space: nowrap; }

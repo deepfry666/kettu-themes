@@ -32,9 +32,9 @@
 .level:hover { color: var(--text-primary); }
 .level[data-chosen='true'] { color: var(--text-primary); font-weight: 800; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .wave { animation: roll var(--speed) linear infinite; }
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .wave.back { animation-duration: calc(var(--speed) * 1.7); animation-direction: reverse; }
-  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :scope .ship i { animation: rock calc(var(--speed) * 0.55) ease-in-out infinite alternate; }
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) :scope .wave { animation: roll var(--speed) linear infinite; animation-play-state: var(--isl-sea-play, running); }
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) :scope .wave.back { animation-duration: calc(var(--speed) * 1.7); animation-direction: reverse; }
+  :root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) :scope .ship i { animation: rock calc(var(--speed) * 0.55) ease-in-out infinite alternate; animation-play-state: var(--isl-sea-play, running); }
 }
 @media (prefers-reduced-motion: reduce) { .ship, .wave, .thumb { transition: none; } }
 @keyframes roll { to { transform: translateX(calc(var(--ww) * -1)); } }

@@ -1,5 +1,5 @@
 :scope { --k-ok: var(--isl-gauge, #74bd45); --k-mid: var(--isl-gauge-mid, #edb843); --k-high: var(--isl-gauge-high, #ec9440); --k-full: var(--isl-gauge-full, #e2604e); --k-track: var(--isl-gauge-track, rgba(110, 78, 36, 0.17)); display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--isl-puff, 0 2px 8px rgba(91, 58, 30, 0.11)); color: var(--text-secondary); font-size: calc(12px * var(--ui-scale)); text-align: left; transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
-:scope:is(button):hover { transform: translateY(-2px); }
+:scope:is(button):hover { transform: var(--isl-quiet, translateY(-2px)); }
 :scope:focus-visible { outline: var(--border-width-focus) solid var(--focus); outline-offset: 2px; }
 .top, .value { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .top { color: var(--text-primary); font-weight: 600; }

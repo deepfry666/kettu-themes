@@ -178,7 +178,8 @@
 }
 :root:root .ui-as.ui-as .ui-as-side__item:active { transform: scale(0.98); }
 :root:root .ui-as-side__item > svg { transition: transform 0.28s var(--isl-spring); }
-:root:root .ui-as-side__item:hover > svg { transform: rotate(-9deg) scale(1.14); }
+:root:root .ui-as-side__item:hover > svg { transform: var(--isl-quiet, rotate(-9deg) scale(1.14)); }
+:root:root .ui-as-side__nav > .ui-as-side__group:first-child .ui-as-side__item:hover > svg { transform: var(--isl-still, rotate(-9deg) scale(1.14)); }
 :root:root .ui-as.ui-as .ui-as-side__item[aria-current='page'] {
   background: var(--sidebar-item-active-bg) !important;
   font-weight: var(--isl-w7);
@@ -205,7 +206,7 @@
   box-shadow: var(--isl-puff);
 }
 :root:root .ui-as-icon-btn { border-radius: var(--radius); transition: background 0.15s, transform 0.2s var(--isl-spring); }
-:root:root .ui-as-icon-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.06); }
+:root:root .ui-as-icon-btn:hover:not(:disabled) { transform: var(--isl-quiet, translateY(-1px) scale(1.06)); }
 :root:root .ui-as-icon-btn:active:not(:disabled) { transform: scale(0.94); }
 :root:root .ui-as-chat-row__tool { border-radius: var(--radius); }
 /* 行尾的状态、时间跟悬停时的归档、文件夹的加号落在同一列 */
@@ -274,7 +275,7 @@
   opacity: 1 !important;
   transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease);
 }
-:root:root [data-kettu-slot='composer-send']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up) !important; }
+:root:root [data-kettu-slot='composer-send']:hover:not(:disabled) { transform: var(--isl-quiet, translateY(-1px)); box-shadow: var(--isl-lift-up) !important; }
 :root:root [data-kettu-slot='composer-send']:active:not(:disabled) { transform: translateY(2px); box-shadow: none !important; }
 :root:root [data-kettu-slot='composer-send']:disabled {
   background: var(--button-secondary-bg) !important;
@@ -340,10 +341,10 @@
 /* ===== 6. 按钮：游戏按键 ===== */
 :root:root [data-kettu-slot='button'] { transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease), background-color 0.15s; }
 :root:root [data-kettu-slot='button'][data-variant='default'] { box-shadow: var(--isl-lift); font-weight: var(--isl-w8); }
-:root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
+:root:root [data-kettu-slot='button'][data-variant='default']:hover:not(:disabled) { transform: var(--isl-quiet, translateY(-1px)); box-shadow: var(--isl-lift-up); }
 :root:root [data-kettu-slot='button'][data-variant='default']:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
 :root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']) { box-shadow: var(--isl-lift); }
-:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
+:root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):hover:not(:disabled) { transform: var(--isl-quiet, translateY(-1px)); box-shadow: var(--isl-lift-up); }
 :root:root [data-kettu-slot='button']:is([data-variant='outline'], [data-variant='secondary']):active:not(:disabled) { transform: translateY(1px); }
 :root:root [data-kettu-slot='button'][data-variant='destructive'] { box-shadow: var(--isl-lift); }
 
@@ -422,14 +423,14 @@
 /* ===== 11. 各页面卡片 ===== */
 :root:root [data-kettu-slot='card'], :root:root [data-kettu-slot='overview-card'], :root:root [data-kettu-slot='marketplace-card'], :root:root [data-kettu-slot='artifact-card'], :root:root [data-kettu-slot='usage-chart'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='marketplace-card'], :root:root [data-kettu-slot='artifact-card'] { transition: transform 0.22s var(--isl-ease); }
-:root:root [data-kettu-slot='marketplace-card']:hover, :root:root [data-kettu-slot='artifact-card']:hover { transform: translateY(-3px); }
+:root:root [data-kettu-slot='marketplace-card']:hover, :root:root [data-kettu-slot='artifact-card']:hover { transform: var(--isl-quiet, translateY(-3px)); }
 :root:root [data-kettu-slot='callout'] { border-width: 2px; border-radius: var(--radius-card); font-weight: var(--isl-w6); }
 :root:root [data-kettu-slot='file-tree-row'], :root:root [data-kettu-slot='git-change-row'] { border-radius: var(--radius); }
 :root:root .ui-as-page-title { font-weight: var(--isl-w8); }
 :root:root [data-kettu-slot='overview-card'], :root:root [data-kettu-slot='usage-chart'] { box-shadow: var(--isl-puff) !important; border-color: transparent; }
 :root:root [data-kettu-slot='tabs'] [data-kettu-slot='tab']:is([data-selected], [data-active], [aria-selected='true']) { background: var(--isl-mark); box-shadow: none; }
 :root:root .ui-buttonc, :root:root .mx-get { border-radius: var(--radius-pill); font-weight: var(--isl-w7); box-shadow: var(--isl-lift); transition: transform 0.15s var(--isl-ease), box-shadow 0.15s; }
-:root:root .ui-buttonc:hover:not(:disabled), :root:root .mx-get:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--isl-lift-up); }
+:root:root .ui-buttonc:hover:not(:disabled), :root:root .mx-get:hover:not(:disabled) { transform: var(--isl-quiet, translateY(-1px)); box-shadow: var(--isl-lift-up); }
 
 /* ===== 12. 图标：彩色手绘图标在彩底上保持清楚 ===== */
 :root:root svg[data-kettu-theme-icon] { overflow: visible; }
@@ -470,7 +471,7 @@
   transition: transform 0.15s var(--isl-ease), box-shadow 0.15s var(--isl-ease);
 }
 :root:root .fa-btn:hover:not(:disabled), :root:root .k-arts__bulk-btn:hover:not(:disabled), :root:root .k-badge-action:hover:not(:disabled), :root:root .k-bi-access-btn:hover:not(:disabled), :root:root .k-ext-mcp__btn:hover:not(:disabled), :root:root .k-ov-card-fallback:hover:not(:disabled), :root:root .k-ov-host-btn:hover:not(:disabled), :root:root .k-ov-next:hover:not(:disabled), :root:root .k-prompt__btn:hover:not(:disabled), :root:root .k-pub-preset-btn:hover:not(:disabled), :root:root .k-rd-hub__danger-btn:hover:not(:disabled), :root:root .k-sc-btn:hover:not(:disabled), :root:root .k-u-export:hover:not(:disabled), :root:root .k-u-qbtn:hover:not(:disabled), :root:root .kb-git-btn:hover:not(:disabled), :root:root .kb-stop-btn:hover:not(:disabled), :root:root .kettu-agent-picker__state-btn:hover:not(:disabled), :root:root .kettu-ctx__mcp-use:hover:not(:disabled), :root:root .kmp-m5-key__btn:hover:not(:disabled), :root:root .kp-btn:hover:not(:disabled), :root:root .ks-btn:hover:not(:disabled), :root:root .ks-chip:hover:not(:disabled), :root:root .ks-dec__btn:hover:not(:disabled), :root:root .ks-genui-btn:hover:not(:disabled), :root:root .ks-genui__promote-btn:hover:not(:disabled), :root:root .ks-page-btn:hover:not(:disabled), :root:root .ks-project-config-banner__action:hover:not(:disabled), :root:root .ks-workspace-scripts-empty__btn:hover:not(:disabled), :root:root .ksi-kc__btn:hover:not(:disabled), :root:root .mx-get:hover:not(:disabled), :root:root .mx-lang-btn:hover:not(:disabled), :root:root .mx-pager__btn:hover:not(:disabled), :root:root .mx-tweak-pill-btn:hover:not(:disabled), :root:root .mx-tweak-preset-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: var(--isl-quiet, translateY(-1px));
   box-shadow: var(--isl-lift-up) !important;
 }
 :root:root .fa-btn:active:not(:disabled), :root:root .k-arts__bulk-btn:active:not(:disabled), :root:root .k-badge-action:active:not(:disabled), :root:root .k-bi-access-btn:active:not(:disabled), :root:root .k-ext-mcp__btn:active:not(:disabled), :root:root .k-ov-card-fallback:active:not(:disabled), :root:root .k-ov-host-btn:active:not(:disabled), :root:root .k-ov-next:active:not(:disabled), :root:root .k-prompt__btn:active:not(:disabled), :root:root .k-pub-preset-btn:active:not(:disabled), :root:root .k-rd-hub__danger-btn:active:not(:disabled), :root:root .k-sc-btn:active:not(:disabled), :root:root .k-u-export:active:not(:disabled), :root:root .k-u-qbtn:active:not(:disabled), :root:root .kb-git-btn:active:not(:disabled), :root:root .kb-stop-btn:active:not(:disabled), :root:root .kettu-agent-picker__state-btn:active:not(:disabled), :root:root .kettu-ctx__mcp-use:active:not(:disabled), :root:root .kmp-m5-key__btn:active:not(:disabled), :root:root .kp-btn:active:not(:disabled), :root:root .ks-btn:active:not(:disabled), :root:root .ks-chip:active:not(:disabled), :root:root .ks-dec__btn:active:not(:disabled), :root:root .ks-genui-btn:active:not(:disabled), :root:root .ks-genui__promote-btn:active:not(:disabled), :root:root .ks-page-btn:active:not(:disabled), :root:root .ks-project-config-banner__action:active:not(:disabled), :root:root .ks-workspace-scripts-empty__btn:active:not(:disabled), :root:root .ksi-kc__btn:active:not(:disabled), :root:root .mx-get:active:not(:disabled), :root:root .mx-lang-btn:active:not(:disabled), :root:root .mx-pager__btn:active:not(:disabled), :root:root .mx-tweak-pill-btn:active:not(:disabled), :root:root .mx-tweak-preset-btn:active:not(:disabled) {
@@ -488,7 +489,7 @@
 }
 :root:root .mx-iconbtn:hover:not(:disabled), :root:root .ks-workspace-icon-btn:hover:not(:disabled), :root:root .kp-tool:hover:not(:disabled), :root:root .ui-as-tool:hover:not(:disabled), :root:root .ctl-action:hover:not(:disabled), :root:root .k-art__more-btn:hover:not(:disabled), :root:root .mk4-rail-toggle:hover:not(:disabled), :root:root .kp-head__toggle:hover:not(:disabled), :root:root .ks-title-more:hover:not(:disabled), :root:root .k-ov-topbar__btn:hover:not(:disabled) {
   background-color: var(--bg-selected);
-  transform: scale(1.07);
+  transform: var(--isl-quiet, scale(1.07));
 }
 :root:root .mx-iconbtn:active:not(:disabled), :root:root .ks-workspace-icon-btn:active:not(:disabled), :root:root .kp-tool:active:not(:disabled), :root:root .ui-as-tool:active:not(:disabled), :root:root .ctl-action:active:not(:disabled), :root:root .k-art__more-btn:active:not(:disabled), :root:root .mk4-rail-toggle:active:not(:disabled), :root:root .kp-head__toggle:active:not(:disabled), :root:root .ks-title-more:active:not(:disabled), :root:root .k-ov-topbar__btn:active:not(:disabled) {
   transform: scale(0.94);
@@ -508,7 +509,7 @@
   transition: transform 0.22s var(--isl-ease), box-shadow 0.22s var(--isl-ease);
 }
 :root:root .k-rex__card:hover, :root:root .mx-fcard:hover, :root:root .mx-feat:hover, :root:root .k-arts__make-tile:hover, :root:root .mx-bi-card:hover, :root:root .mx-pubcard:hover, :root:root .k-bi-pkg-card:hover, :root:root .mk4-card:hover, :root:root .mx-acard:hover, :root:root .mx-md-card:hover, :root:root .ks-botcard:hover, :root:root .k-ov-pulse-card:hover {
-  transform: translateY(-3px);
+  transform: var(--isl-quiet, translateY(-3px));
   border-color: var(--primary-from) !important;
   box-shadow: var(--isl-lift-up) !important;
 }
@@ -519,6 +520,8 @@
   font-weight: var(--isl-w7);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 26%, transparent);
 }
+/* 主题选项里选中的那个：上面的标签描边会盖掉 Kettu 的选中样子，用回黄色 */
+:root:root:root .mx-theme-choice-pill:is([data-active], [aria-checked='true']) { background: var(--isl-mark); box-shadow: inset 0 0 0 1.5px var(--isl-ring); color: var(--text-primary); font-weight: var(--isl-w8); }
 /* 快捷键：小键帽 */
 :root:root :is(
   .k-ce-acts__kbd, .k-ov-kbd, .kettu-imp__search-kbd, .kl-kbd, .ks-dec__kbd, .ks-dec__key,
@@ -605,13 +608,13 @@
 :root:root .ui-as-search { border-radius: var(--radius); }
 :root:root .kettu-glide-fill { border-radius: var(--radius); }
 :root:root .kettu-project-folder { transition: transform 0.24s var(--isl-spring); }
-:root:root .ui-as-chat-folder:hover > .kettu-project-folder { transform: translateY(-1px) rotate(-6deg); }
+:root:root .ui-as-chat-folder:hover > .kettu-project-folder { transform: var(--isl-still, translateY(-1px) rotate(-6deg)); }
 :root:root .kettu-draft-tag { background: #f7cd67; color: #4a3203; box-shadow: none; }
 :root:root .kettu-overview-badge__pill, :root:root .kettu-ab-badge { font-weight: var(--isl-w8); box-shadow: 0 0 0 2px var(--bg-sidebar); }
 :root:root .kettu-ab-view__head { font-weight: var(--isl-w8); }
 :root:root .kettu-host-bar { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .kettu-plan-ring__button { transition: transform 0.3s var(--isl-spring); }
-:root:root .kettu-plan-ring__button:hover { transform: rotate(18deg) scale(1.08); }
+:root:root .kettu-plan-ring__button:hover { transform: var(--isl-quiet, rotate(18deg) scale(1.08)); }
 
 /* ===== 23. 会话页 ===== */
 /* 顶栏下沿一条浪花 */
@@ -636,20 +639,20 @@
   pointer-events: none;
   transition: transform 0.4s var(--isl-spring);
 }
-:root:root [data-kettu-slot='message-user-bubble']:hover::after { transform: rotate(-22deg) scale(1.15); }
+:root:root [data-kettu-slot='message-user-bubble']:hover::after { transform: var(--isl-quiet, rotate(-22deg) scale(1.15)); }
 /* 工具步骤：串在一起的小木牌 */
 :root:root .ui-tcc-group__head { padding-inline: 8px; }
 :root:root .ui-tcc-group__head:hover { background: var(--bg-hover); }
 :root:root .ui-tcc-group__title { font-weight: var(--isl-w6); }
 :root:root .ui-tcc-group__list { border-radius: var(--radius-card); }
-:root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon { animation: isl-bob 1.8s ease-in-out infinite; }
+:root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon { animation: var(--isl-quiet, isl-bob 1.8s ease-in-out infinite); }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(2) { animation-delay: 0.2s; }
 :root:root .ui-tcc-group[data-running='true'] .ui-tcc__icon:nth-child(3) { animation-delay: 0.4s; }
 :root:root .ks-status { width: fit-content; padding: 5px 15px 5px 11px; border-radius: var(--radius-pill); background: var(--message-user-bg); box-shadow: inset 0 0 0 1.5px var(--message-user-border); font-weight: var(--isl-w5); min-height: 30px; box-sizing: border-box; }
 :root:root .ks-jump { border-radius: 50% !important; background: var(--bg-surface); box-shadow: var(--isl-puff) !important; }
 :root:root .ks-title { font-weight: var(--isl-w8); }
 :root:root .ks-reply-pill { transition: transform 0.18s var(--isl-ease); }
-:root:root .ks-reply-pill:hover { transform: translateY(-2px); }
+:root:root .ks-reply-pill:hover { transform: var(--isl-quiet, translateY(-2px)); }
 :root:root .ks-changes, :root:root .ks-plan { border-radius: var(--radius-card); }
 :root:root .ks-plan__label { font-weight: var(--isl-w8); }
 :root:root .kettu-queue__card { box-shadow: var(--isl-puff) !important; }
@@ -668,7 +671,7 @@
   background: var(--isl-ship) no-repeat 0 100% / var(--isl-trip-w) var(--isl-trip-h);
   transform-origin: calc(var(--isl-trip-w) / 2) 100%;
   pointer-events: none;
-  animation: isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring);
+  animation: var(--isl-still, isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring));
 }
 /* 有排队消息时，船改到排队条的上沿；几条叠着、悬停展开时跟着升高，不压住字 */
 :root:root .kettu-composer > .kettu-queue { container-type: inline-size; }
@@ -684,7 +687,7 @@
   transform-origin: calc(var(--isl-trip-w) / 2) 100%;
   pointer-events: none;
   transition: top 340ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring);
+  animation: var(--isl-still, isl-sail 44s ease-in-out infinite, isl-bob 2.6s ease-in-out infinite, var(--isl-trip-in) 0.45s var(--isl-spring));
 }
 :root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])) > .kettu-queue:not([data-single])::after { top: calc(3px - var(--isl-trip-h) - var(--folded-rise, 0px)); }
 :root:root :is(.ks-session:has(.ks-status[role='status']) [data-kettu-region='composer'], [data-kettu-region='composer']:has([data-kettu-slot='composer-send'][data-stop])) > .kettu-queue[data-open]:not([data-single])::after { top: calc(-1px - var(--isl-trip-h) - var(--open-rise, 0px)); }
@@ -714,7 +717,7 @@
 :root:root .kp-addr:focus-within { box-shadow: inset 0 0 0 2.5px var(--isl-focus), 0 0 0 4px rgba(222, 180, 84, 0.16) !important; }
 :root:root .kp-node { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .kp-node > svg, :root:root .kp-node > img { transition: transform 0.22s var(--isl-spring); }
-:root:root .kp-node:hover > svg, :root:root .kp-node:hover > img { transform: scale(1.14) rotate(-5deg); }
+:root:root .kp-node:hover > svg, :root:root .kp-node:hover > img { transform: var(--isl-quiet, scale(1.14) rotate(-5deg)); }
 :root:root .kp-tbox { overflow: hidden; margin: 10px; padding: 8px; border: 2px solid transparent; border-radius: var(--radius-card); background: var(--terminal-background); box-shadow: none; box-sizing: border-box; }
 :root:root [data-kettu-region='bottom-dock'] { border-radius: var(--radius-card); }
 :root:root [data-kettu-slot='diff-view'] { border-radius: var(--radius-card); }
@@ -735,16 +738,16 @@
 :root:root .k-th { --t: var(--primary-from) !important; --sketch-on-accent: var(--primary-foreground) !important; }
 :root:root .k-art__panel { border-radius: var(--radius-card) !important; }
 :root:root .k-art__name { font-weight: var(--isl-w8); }
-:root:root .k-weekdots { animation: isl-sway 5s ease-in-out infinite; }
+:root:root .k-weekdots { animation: var(--isl-quiet, isl-sway 5s ease-in-out infinite); }
 :root:root .mk4-rail { background: var(--bg-sidebar); }
 :root:root .mk4-railbtn { transition: transform 0.2s var(--isl-spring); }
-:root:root .mk4-railbtn:hover { transform: scale(1.08); }
+:root:root .mk4-railbtn:hover { transform: var(--isl-quiet, scale(1.08)); }
 :root:root .mx-card { border-radius: var(--radius-card); transition: background-color 0.15s; }
 :root:root .mx-theme-card__stage { border-radius: var(--radius-card); }
 :root:root .mx-pager__btn--nav { border-radius: var(--radius) !important; }
 :root:root .kbg-access { border-radius: var(--radius-card); }
 :root:root .k-avatar, :root:root [data-kettu-slot='avatar'] { transition: transform 0.28s var(--isl-spring); }
-:root:root .k-avatar:hover, :root:root [data-kettu-slot='avatar']:hover { transform: rotate(-5deg) scale(1.05); }
+:root:root .k-avatar:hover, :root:root [data-kettu-slot='avatar']:hover { transform: var(--isl-quiet, rotate(-5deg) scale(1.05)); }
 
 /* ===== 27. 提示条 ===== */
 :root:root .ui-ts__card { border: 1.5px solid color-mix(in srgb, var(--toast-foreground) 18%, transparent); border-radius: var(--radius-card) !important; box-shadow: 0 10px 26px -8px rgba(61, 42, 20, 0.34), 0 2px 6px rgba(61, 42, 20, 0.12) !important; }
@@ -790,7 +793,7 @@
 :root:root .k-arts__link:hover, :root:root .k-host-update-link:hover, :root:root .k-relay-docs:hover, :root:root .kmp-link:hover, :root:root .kc-link:hover, :root:root .kettu-pickup__all:hover, :root:root .kettu-agent-picker__head-link:hover, :root:root .ks-changes__more:hover, :root:root .mx-more:hover, :root:root .kmp-cat-more:hover { color: var(--link); text-decoration-color: var(--primary-from); }
 /* 清除、关闭：悬停变成小红果 */
 :root:root .k-al-search__clear, :root:root .k-ar-search__clear, :root:root .k-mem-search__clear, :root:root .kbp-search__clear, :root:root .mk4-search__clear, :root:root .ui-as-search__clear, :root:root .kettu-settings__clear, :root:root .ui-ts__close, :root:root .kp-stab__x, :root:root .kp-ftab__x { border-radius: 50% !important; transition: transform 0.2s var(--isl-spring), background-color 0.15s; }
-:root:root .k-al-search__clear:hover, :root:root .k-ar-search__clear:hover, :root:root .k-mem-search__clear:hover, :root:root .kbp-search__clear:hover, :root:root .mk4-search__clear:hover, :root:root .ui-as-search__clear:hover, :root:root .kettu-settings__clear:hover, :root:root .ui-ts__close:hover, :root:root .kp-stab__x:hover, :root:root .kp-ftab__x:hover { background: #fc736d; color: #4a1010; transform: rotate(90deg); }
+:root:root .k-al-search__clear:hover, :root:root .k-ar-search__clear:hover, :root:root .k-mem-search__clear:hover, :root:root .kbp-search__clear:hover, :root:root .mk4-search__clear:hover, :root:root .ui-as-search__clear:hover, :root:root .kettu-settings__clear:hover, :root:root .ui-ts__close:hover, :root:root .kp-stab__x:hover, :root:root .kp-ftab__x:hover { background: #fc736d; color: #4a1010; transform: var(--isl-quiet, rotate(90deg)); }
 /* 状态点：小浮标 */
 :root:root .k-ov-dot, :root:root .k-art__dot, :root:root .kettu-ab-dot, :root:root .kettu-ab-view-dot, :root:root .kettu-market-signal__dot, :root:root .kettu-overview-badge__dot, :root:root .kettu-plan-group__dot, :root:root .ui-as-user-action__dot, :root:root .mx-ap-sdot { box-shadow: 0 0 0 2.5px color-mix(in srgb, currentColor 0%, var(--bg-surface)), 0 0 0 4px var(--isl-sand); }
 /* 数字 */
@@ -807,14 +810,14 @@
 :root:root .kettu-host-bar { background-color: var(--bg-surface); box-shadow: var(--isl-puff); color: var(--text-primary); }
 :root:root .kettu-host-bar:hover { background-color: var(--bg-raised); box-shadow: var(--isl-lift-up); }
 :root:root .kettu-host-bar__chev { transition: transform 0.24s var(--isl-spring); }
-:root:root .kettu-host-bar:hover .kettu-host-bar__chev { transform: translateY(2px); }
+:root:root .kettu-host-bar:hover .kettu-host-bar__chev { transform: var(--isl-quiet, translateY(2px)); }
 :root:root .kettu-plan-group { border-radius: var(--radius-card); }
 :root:root .kettu-wave { border-radius: var(--radius); }
 :root:root .kettu-wave__glint { opacity: 0.75; }
 :root:root .kettu-limit { border-radius: var(--radius); font-weight: var(--isl-w6); }
 :root:root .kettu-ab-avatar, :root:root .kettu-ab-avatar-img, :root:root .ui-pmc__avatar { border-radius: 42%; }
 :root:root .kettu-pickup__row { transition: background-color 0.15s, transform 0.18s var(--isl-ease); }
-:root:root .kettu-pickup__row:hover { transform: translateX(3px); }
+:root:root .kettu-pickup__row:hover { transform: var(--isl-quiet, translateX(3px)); }
 
 /* ===== 33. 模型选择器与推理强度 ===== */
 :root:root .ui-mdpc__card { border-radius: 0; }
@@ -842,20 +845,20 @@
 :root:root .ui-mdpc svg[data-kettu-theme-icon='WorkflowSquare01Icon'] { background: url('assets/icons/ui/rocket.svg') center / 100% 100% no-repeat; }
 :root:root .ui-mdpc svg[data-kettu-theme-icon='WorkflowSquare01Icon'] > image { display: none; }
 :root:root .ui-mdpc__toggle-icon { transition: transform 0.26s var(--isl-spring); }
-:root:root .ui-mdpc__toggle:hover .ui-mdpc__toggle-icon { transform: rotate(-12deg) scale(1.15); }
+:root:root .ui-mdpc__toggle:hover .ui-mdpc__toggle-icon { transform: var(--isl-quiet, rotate(-12deg) scale(1.15)); }
 :root:root .ui-mdpc__toggle-label { font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__seg-btn { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .ui-mdpc__fly-row { border-radius: var(--radius); }
 :root:root .ui-mdpc__search { background: none; }
 :root:root .kettu-agent-picker__agent { border-radius: var(--radius); transition: transform 0.2s var(--isl-spring); }
-:root:root .kettu-agent-picker__agent:hover { transform: scale(1.08); }
+:root:root .kettu-agent-picker__agent:hover { transform: var(--isl-quiet, scale(1.08)); }
 :root:root .kettu-agent-picker__rail-sel { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-hover { border-radius: var(--radius); }
 :root:root .kettu-agent-picker__rail-bar { width: 5px; border-radius: var(--radius-pill); }
 :root:root .kettu-agent-picker__rtip { border-radius: var(--radius); font-weight: var(--isl-w7); }
 :root:root .k-ef-classic__track, :root:root .k-ef-morph__capsule { box-shadow: none; }
 :root:root .k-ef-set__card { transition: transform 0.2s var(--isl-ease); }
-:root:root .k-ef-set__card:hover { transform: translateY(-2px); }
+:root:root .k-ef-set__card:hover { transform: var(--isl-quiet, translateY(-2px)); }
 :root:root .kettu-ctx__tier { font-weight: var(--isl-w7); }
 :root:root .kettu-ctx__plan-view { border-radius: var(--radius-card); }
 
@@ -864,7 +867,7 @@
 :root:root .k-hit { border-radius: var(--radius-card); }
 :root:root .k-row:hover > .ui-sg-row > .ui-sg-label { color: var(--text-primary); }
 :root:root .k-end .k-chevron { transition: transform 0.2s var(--isl-spring); }
-:root:root .k-row:hover .k-end .k-chevron { transform: translateX(3px); }
+:root:root .k-row:hover .k-end .k-chevron { transform: var(--isl-quiet, translateX(3px)); }
 :root:root .kettu-theme-row { border-radius: var(--radius-card); }
 :root:root .k-numfield__open { border-radius: 0 var(--radius) var(--radius) 0; }
 :root:root .k-numfield-menu__range { border-radius: var(--radius-pill); }
@@ -893,7 +896,7 @@
 :root:root .k-ov-cmd { border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border-default); }
 :root:root .k-ov-plan-diff, :root:root .k-ov-diff-file { border-radius: var(--radius); }
 :root:root .k-ov-variant { border-radius: var(--radius-card); transition: transform 0.2s var(--isl-ease); }
-:root:root .k-ov-variant:hover { transform: translateY(-3px); }
+:root:root .k-ov-variant:hover { transform: var(--isl-quiet, translateY(-3px)); }
 :root:root .k-ov-q-row__check { border-width: 2px; border-radius: var(--radius-sm); }
 
 /* ===== 36. 会话里的其余零件 ===== */
@@ -911,10 +914,10 @@
 
 /* ===== 37. 市场详情与主题商店 ===== */
 :root:root .mx-theme-card, :root:root .mx-drow, :root:root .mk4-tc, :root:root .mk4-fc { border-radius: var(--radius-card); transition: transform 0.22s var(--isl-ease), background-color 0.15s; }
-:root:root .mx-theme-card:hover, :root:root .mk4-tc:hover, :root:root .mk4-fc:hover { transform: translateY(-3px); }
+:root:root .mx-theme-card:hover, :root:root .mk4-tc:hover, :root:root .mk4-fc:hover { transform: var(--isl-quiet, translateY(-3px)); }
 :root:root .mk4-fc__tile, :root:root .k-mkt-tile, :root:root .mx-theme-tile, :root:root .mk4-rail__ic { border-radius: 42% !important; }
 :root:root .k-mkt-tile__logo { transition: transform 0.26s var(--isl-spring); }
-:root:root .k-mkt-tile:hover .k-mkt-tile__logo { transform: rotate(-6deg) scale(1.08); }
+:root:root .k-mkt-tile:hover .k-mkt-tile__logo { transform: var(--isl-quiet, rotate(-6deg) scale(1.08)); }
 :root:root .mk4-rail__add { border-radius: var(--radius); }
 :root:root .mk4-offline-bar { border-radius: var(--radius-card); font-weight: var(--isl-w7); }
 :root:root .mk4-grp { border-top-color: transparent; }
@@ -976,7 +979,7 @@
 :root:root svg[viewBox='0 0 24 24'][fill='none'][color]:not([data-kettu-theme-icon]) > [stroke-width='2.5'] { stroke-width: 3.6px; }
 
 /* ===== 68. 活动栏 ===== */
-:root:root .kettu-ab-btn:hover > svg:first-child:not(.size-5) { transform: scale(1.08) rotate(-3deg); }
+:root:root .kettu-ab-btn:hover > svg:first-child:not(.size-5) { transform: var(--isl-still, scale(1.08) rotate(-3deg)); }
 :root:root .kettu-ab-btn:active > svg:first-child:not(.size-5) { transform: scale(0.94); }
 :root:root .kettu-ab-btn:is([aria-current='page'], [data-open]) > svg:first-child:not(.size-5) { box-shadow: 0 0 0 2px var(--bg-sidebar), 0 0 0 4px var(--isl-ring); }
 :root:root .kettu-ab-btn:focus-visible { box-shadow: 0 0 0 2px var(--text-primary); }
@@ -1199,7 +1202,7 @@
 :root:root .kettu-ab-ring::before { transition: background-color 0.4s ease; }
 /* 按钮里的彩色图案：悬停时轻轻一歪 */
 :root:root :is(button, [role='button']) > svg[data-kettu-theme-icon] { transition: transform 0.24s var(--isl-spring), box-shadow 0.15s var(--isl-ease); }
-:root:root :is(button, [role='button']):not(:disabled, .kettu-ab-btn, .kettu-agent-picker__agent):hover > svg[data-kettu-theme-icon] { transform: scale(1.1) rotate(-5deg); }
+:root:root :is(button, [role='button']):not(:disabled, .kettu-ab-btn, .kettu-agent-picker__agent):hover > svg[data-kettu-theme-icon] { transform: var(--isl-quiet, scale(1.1) rotate(-5deg)); }
 @media (prefers-reduced-motion: reduce) {
   :root:root svg[data-project-folder] path, :root:root svg[data-project-folder] circle, :root:root :is(button, [role='button']) > svg[data-kettu-theme-icon] { transition: none !important; }
   :root:root :is(button, [role='button']):hover > svg[data-kettu-theme-icon] { transform: none !important; }
@@ -1264,13 +1267,13 @@
   :root:root:not([data-reduce-motion='always']) .pf-vis__card { transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.2s ease; }
   :root:root:not([data-reduce-motion='always']) .ksi-steps > *, :root:root:not([data-reduce-motion='always']) .mx-ic__n { transition: color 0.2s ease; }
   /* 换页、换设置分区、换标签：新内容轻轻浮上来 */
-  :root:root:not([data-reduce-motion='always']) [data-kettu-region='overview'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='usage'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='marketplace'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='artifacts'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='routines'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='task'] { animation: isl-page 0.3s var(--isl-ease); }
-  :root:root:not([data-reduce-motion='always']) [data-kettu-region='settings-body'] section[aria-labelledby^='settings-'] { animation: isl-page 0.26s var(--isl-ease); }
-  :root:root:not([data-reduce-motion='always']) [role='tabpanel']:not(.mx-space-panel--enter) > * { animation: isl-fade 0.22s ease; }
+  :root:root:not([data-reduce-motion='always']) [data-kettu-region='overview'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='usage'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='marketplace'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='artifacts'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='routines'], :root:root:not([data-reduce-motion='always']) [data-kettu-region='task'] { animation: var(--isl-still, isl-page 0.3s var(--isl-ease)); }
+  :root:root:not([data-reduce-motion='always']) [data-kettu-region='settings-body'] section[aria-labelledby^='settings-'] { animation: var(--isl-still, isl-page 0.26s var(--isl-ease)); }
+  :root:root:not([data-reduce-motion='always']) [role='tabpanel']:not(.mx-space-panel--enter) > * { animation: var(--isl-still, isl-fade 0.22s ease); }
   /* 展开项目：会话列表落下来 */
-  :root:root:not([data-reduce-motion='always']) .ui-as-chat-folder__chats { animation: isl-drop 0.26s var(--isl-ease); }
+  :root:root:not([data-reduce-motion='always']) .ui-as-chat-folder__chats { animation: var(--isl-still, isl-drop 0.26s var(--isl-ease)); }
   /* 勾选、单选、菜单打勾：弹出来 */
-  :root:root:not([data-reduce-motion='always']) :is([data-slot='checkbox'], [data-kettu-slot='checkbox']):is([data-checked], [data-indeterminate]) [data-slot='checkbox-indicator'] > *, :root:root:not([data-reduce-motion='always']) :is([data-slot='menu-check'], [data-slot='dropdown-menu-checkbox-item-indicator'], [data-slot='dropdown-menu-radio-item-indicator']) > svg { animation: isl-pop 0.26s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) :is([data-slot='checkbox'], [data-kettu-slot='checkbox']):is([data-checked], [data-indeterminate]) [data-slot='checkbox-indicator'] > *, :root:root:not([data-reduce-motion='always']) :is([data-slot='menu-check'], [data-slot='dropdown-menu-checkbox-item-indicator'], [data-slot='dropdown-menu-radio-item-indicator']) > svg { animation: var(--isl-still, isl-pop 0.26s var(--isl-spring)); }
   /* 原生折叠块 */
   :root { interpolate-size: allow-keywords; }
   :root:root:not([data-reduce-motion='always']) details::details-content { height: 0; overflow: clip; transition: height 0.26s var(--isl-ease), content-visibility 0.26s allow-discrete; }
@@ -1403,8 +1406,8 @@
 :root:root .ui-ccc__menu-fill { background: var(--isl-menu-mark) !important; }
 /* 荧光条划过去，小手弹出来 */
 @media (prefers-reduced-motion: no-preference) {
-  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before { transform-origin: left; animation: isl-mark 0.3s var(--isl-ease); }
-  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page']::after { animation: isl-hand 0.32s var(--isl-spring); }
+  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page'] .ui-as-side__text::before { transform-origin: left; animation: var(--isl-still, isl-mark 0.3s var(--isl-ease)); }
+  :root:root:not([data-reduce-motion='always']) .ui-as.ui-as .ui-as-side__item[aria-current='page']::after { animation: var(--isl-still, isl-hand 0.32s var(--isl-spring)); }
   :root:root:not([data-reduce-motion='always']) .kp-stab { transition: background-color 0.2s var(--isl-ease); }
 }
 @keyframes isl-mark { from { transform: scaleX(0); } }
@@ -1455,9 +1458,9 @@
   transition: background-position 0.55s var(--isl-ease);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas-wrap::before { animation: isl-sea calc(var(--isl-sea-t) * 1.7) linear calc(var(--isl-sea-t) * -0.85) infinite; }
-  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas-wrap::after { animation: isl-sea var(--isl-sea-t) linear infinite; }
-  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas { transform-origin: calc(var(--isl-at) * 100%) 85%; animation: isl-rock calc(var(--isl-sea-t) * 0.5 + 0.8s) ease-in-out infinite; }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas-wrap::before { animation: var(--isl-still, isl-sea calc(var(--isl-sea-t) * 1.7) linear calc(var(--isl-sea-t) * -0.85) infinite); }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas-wrap::after { animation: var(--isl-still, isl-sea var(--isl-sea-t) linear infinite); }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-wave__canvas { transform-origin: calc(var(--isl-at) * 100%) 85%; animation: var(--isl-still, isl-rock calc(var(--isl-sea-t) * 0.5 + 0.8s) ease-in-out infinite); }
 }
 @media (prefers-reduced-motion: reduce) { :root:root .k-ef-wave__canvas, :root:root .k-ef-wave__canvas-wrap::before, :root:root .k-ef-wave__canvas-wrap::after { transition: none; } }
 :root:root[data-reduce-motion='always'] .k-ef-wave__canvas::before, :root:root[data-reduce-motion='always'] .k-ef-wave__canvas-wrap::before, :root:root[data-reduce-motion='always'] .k-ef-wave__canvas-wrap::after, :root:root[data-reduce-motion='always'] .k-ef-wave__canvas { transition: none; }
@@ -1594,7 +1597,7 @@
 /* 悬停不垫方块，图标自己放大 */
 :root:root .ui-mac__btn, :root:root .ui-mac__btn:hover, :root:root .ui-mac__btn[aria-pressed='true'] { background: transparent; box-shadow: none; }
 :root:root .ui-mac__icon { transition: transform 0.24s var(--isl-spring); }
-:root:root .ui-mac__btn:hover .ui-mac__icon { transform: scale(1.2) rotate(-6deg); }
+:root:root .ui-mac__btn:hover .ui-mac__icon { transform: var(--isl-quiet, scale(1.2) rotate(-6deg)); }
 :root:root .ui-mac__btn:active .ui-mac__icon { transform: scale(0.92); }
 @media (prefers-reduced-motion: reduce) { :root:root .ui-mac__icon { transition: none; } :root:root .ui-mac__btn:hover .ui-mac__icon { transform: none; } }
 :root:root[data-reduce-motion='always'] .ui-mac__icon { transition: none; }
@@ -1676,6 +1679,8 @@
   pointer-events: none;
   will-change: transform;
 }
+/* 左下角弹出更新卡片时会盖住船，只露出桅杆：先不画船，卡片关掉就回来 */
+:root:root [data-kettu-region='sidebar']:has([data-update-card]) { --isl-side-w: 0px; }
 /* 窗口窄于 760 时 Kettu 自己收起侧栏，不带 data-collapsed；风景从窄条右边铺起，抽屉打开时才画船 */
 @container ui-as (max-width: 759px) {
   :root:root .ui-as-app:not([data-drawer]) [data-kettu-region='sidebar'] { --isl-side-w: 0px; }
@@ -1784,7 +1789,7 @@
 :root:root .k-ef-morph__icon { width: 30px; height: 22px; margin-inline: -5px; background: var(--isl-ship) no-repeat center / contain; }
 :root:root .k-ef-morph__icon > * { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-classic::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-vernier::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-spec::before { animation: isl-bob 2.6s ease-in-out infinite; }
+  :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-classic::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-vernier::before, :root:root:not([data-reduce-motion='always'], [data-window-blurred], [data-page-hidden]) :is(.ui-mdpc[data-open], .k-ef-set) .k-ef-spec::before { animation: var(--isl-still, isl-bob 2.6s ease-in-out infinite); }
 }
 :root:root[data-reduce-motion='always'] .k-ef-classic::before, :root:root[data-reduce-motion='always'] .k-ef-vernier::before, :root:root[data-reduce-motion='always'] .k-ef-spec::before { transition: none; }
 /* ===== 74 结束 ===== */
@@ -2149,7 +2154,7 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 /* 装图标的小格子会裁掉超出的部分，放大的图标四边各被切掉一条：放开 */
 :root:root:root .ui-buttonc__icon, :root:root:root .ui-segc__icon { overflow: visible; }
 /* 侧栏大图标悬停时放大得少一点，头尾两颗不会被栏的边切到 */
-:root:root:root .kettu-ab-btn:hover > svg:first-child { transform: scale(1.06); }
+:root:root:root .kettu-ab-btn:hover > svg:first-child { transform: var(--isl-still, scale(1.06)); }
 /* ===== 106 结束 ===== */
 
 /* ===== 107. 分段筛选条 =====
@@ -2274,3 +2279,20 @@ body { --isl-run: url('assets/run/turnip.webp'); --isl-run-still: url('assets/ru
 :root:root .kb-ctx-pill[data-level='warn'] .kb-meter > i { background: var(--isl-gauge-high) !important; }
 :root:root .kb-ctx-pill[data-level='full'] .kb-meter > i { background: var(--isl-gauge-full) !important; }
 /* ===== 109 结束 ===== */
+
+/* ===== 110. 动效三档 =====
+ * 热闹（默认）、安静、静止。档位借 --motion-scale 传进来（1 / 1.001 / 1.002，快慢看不出差别），只在 body 上判断一次。
+ * 默认档什么都不设，各处写成 var(--isl-quiet, 原来的动作)，用的就是逗号后面那份：
+ *   --isl-quiet  安静、静止两档都关：步骤图标跳动、按钮和卡片的悬停位移
+ *   --isl-still  只有静止档关：小船、海浪、入场、主导航和文件夹的悬停
+ * 部件模板里的动画名会被 Kettu 改名，写进 var() 就找不到了，所以那边的海浪用 --isl-sea-play 暂停。
+ * 位移关掉后，靠 --isl-tint 让指着的卡片变深一点（夜里变亮一点）。
+ */
+@container style(--motion-scale: 1.001) { body { --isl-quiet: none; --isl-tint: brightness(0.965); --isl-tint-bg: var(--bg-hover); } }
+@container style(--motion-scale: 1.002) { body { --isl-quiet: none; --isl-still: none; --isl-sea-play: paused; --isl-tint-nav: var(--isl-tint); --isl-tint: brightness(0.965); --isl-tint-bg: var(--bg-hover); --isl-run: var(--isl-run-still); } }
+@container style(--motion-scale: 1.001) { :root[data-theme='dark'] body { --isl-tint: brightness(1.14); } }
+@container style(--motion-scale: 1.002) { :root[data-theme='dark'] body { --isl-tint: brightness(1.14); } }
+:root:root :is([data-kettu-slot='marketplace-card'], [data-kettu-slot='artifact-card'], button[data-kettu-slot='overview-card'], .k-rex__card, .mx-fcard, .mx-feat, .k-arts__make-tile, .mx-bi-card, .mx-pubcard, .k-bi-pkg-card, .mk4-card, .mx-acard, .mx-md-card, .ks-botcard, .k-ov-pulse-card, .mx-theme-card, .mk4-tc, .mk4-fc, .k-ov-variant, .k-ef-set__card, .kettu-pickup__row, .kettu-agent-picker__agent):hover { filter: var(--isl-tint, none); }
+:root:root .ui-mac__btn:hover { background: var(--isl-tint-bg, transparent); }
+:root:root .kettu-ab-btn:hover > svg:first-child { filter: var(--isl-tint-nav, none); }
+/* ===== 110 结束 ===== */

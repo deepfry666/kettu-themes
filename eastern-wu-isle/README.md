@@ -2,21 +2,12 @@
 
 A cozy island theme: daytime in light mode, night in dark mode.
 
-- Three original sceneries: island, forest camp and snow cabin, all fitted to wide and narrow windows, plus an indigo starry night for the island
-- 201 hand-drawn icons on pastel tiles, each inked in a deeper shade of its own tile, shared by light and dark
-- Matte surfaces with one set of soft shadows, wavy dividers and empty-state drawings
-- Small marks at the end of a sidebar row: a flag when it waits for you, a letter when there is something to read
-- Replies carry a name tag with the agent's name, steps are stops along a path, and changed files come on a receipt
-- The usage page draws its charts in the theme's colors with rounded bars, and plan limits turn orange and red as they run out
-- The overview, sub-agents, notices and confirmations start with a picture of what they are
-- A boat sails along the composer while an agent works, and the thinking level picks which one: from a bottle and a paper boat to a liner and an airship (stops with Reduce motion)
-- While an agent works, the sidebar and thread show a turnip being pulled, or a balloon gift, a shaking tree or plain dots
-- Phone-style colored nav tiles, speech bubbles for the agent, yellow marker selection with a little hand, and a folded ribbon title
-- Eight options: accent, pattern, scenery, working animation, corners, code colors, density and system font
-- Rounded Chinese type, puffy superellipse dialogs and panels, one corner scale throughout
-- Every toggle animates: folders open and sprout, selections slide, pages float in
-- Built to stay light: typing and switching are not slowed, and looping motion pauses when the window or menu is not in use
-- Five mallet notification sounds
+- **Scenery**: a hand-drawn island, forest camp and snow cabin, each by day and by night, plus a starry night for the island
+- **Icons**: 201 hand-drawn icons in color, with rounded Chinese type and mallet notification sounds
+- **Little animations**: while an agent works, a boat sails along the composer and a turnip gets pulled in the sidebar and thread; the higher the thinking level, the bigger the ship
+- **Make it yours**: eight options for accent, pattern, scenery, working animation, motion, corners, code colors and density
+
+Too much movement? Set Motion to Calm or Still; Reduce motion stops it too. To replace the rounded font, pick another one in Settings > Appearance > Text.
 
 Kettu on iPhone uses it too: colors, home scenery and the thread pattern follow the theme, while icons and type stay the app's own.
 

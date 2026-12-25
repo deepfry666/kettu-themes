@@ -947,6 +947,10 @@
         "zh-CN": "对话区底纹",
         "en": "Thread pattern"
       },
+      "description": {
+        "zh-CN": "会话背景上的花纹，嫌花就选「干净」",
+        "en": "Background behind your messages; pick Plain for none"
+      },
       "default": "dots",
       "choices": [
         {
@@ -1241,11 +1245,61 @@
       ]
     },
     {
+      "id": "motion",
+      "type": "choice",
+      "label": {
+        "zh-CN": "动效",
+        "en": "Motion"
+      },
+      "description": {
+        "zh-CN": "小船、海浪和悬停时的小动作，嫌闹就选「安静」",
+        "en": "The boat, the waves and hover moves; pick Calm if it feels busy"
+      },
+      "default": "lively",
+      "choices": [
+        {
+          "value": "lively",
+          "label": {
+            "zh-CN": "热闹",
+            "en": "Lively"
+          }
+        },
+        {
+          "value": "calm",
+          "label": {
+            "zh-CN": "安静",
+            "en": "Calm"
+          },
+          "patch": {
+            "tokens": {
+              "motion-scale": 1.001
+            }
+          }
+        },
+        {
+          "value": "still",
+          "label": {
+            "zh-CN": "静止",
+            "en": "Still"
+          },
+          "patch": {
+            "tokens": {
+              "motion-scale": 1.002
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "corners",
       "type": "choice",
       "label": {
         "zh-CN": "圆角",
         "en": "Corners"
+      },
+      "description": {
+        "zh-CN": "按钮、卡片和弹窗的边角有多圆",
+        "en": "How round buttons, cards and dialogs are"
       },
       "default": "round",
       "choices": [
@@ -1298,6 +1352,10 @@
         "zh-CN": "代码配色",
         "en": "Code colors"
       },
+      "description": {
+        "zh-CN": "代码文字的颜色，不影响界面",
+        "en": "Colors for code only"
+      },
       "default": "island",
       "choices": [
         {
@@ -1340,6 +1398,10 @@
         "zh-CN": "疏密",
         "en": "Density"
       },
+      "description": {
+        "zh-CN": "列表和按钮的高矮，选「紧凑」一屏能看更多",
+        "en": "Height of rows and buttons; Compact fits more on screen"
+      },
       "default": "cozy",
       "choices": [
         {
@@ -1372,26 +1434,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "system-font",
-      "type": "toggle",
-      "label": {
-        "zh-CN": "使用系统字体",
-        "en": "Use system font"
-      },
-      "description": {
-        "zh-CN": "不喜欢圆体时打开",
-        "en": "Turn on if you prefer the platform font"
-      },
-      "default": false,
-      "whenTrue": {
-        "fonts": {
-          "ui": "system",
-          "prose": "system",
-          "heading": "system"
-        }
-      }
     }
   ],
   "light": {
